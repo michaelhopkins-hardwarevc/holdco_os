@@ -1,5 +1,9 @@
 import { NextResponse, type NextRequest } from "next/server";
 import { runWithUser } from "@/db/rls";
+import { weeklyTimeCsv } from "@/lib/assignments";
+import { weeklyTimeRows } from "@/lib/assignments-db";
+import { getContext, getEntityRole, MANAGER_ROLES } from "@/lib/auth";
+import { getWeek, toISODate } from "@/lib/timesheet";
 import { csvResponse, resolveReportRequest } from "@/lib/report-request";
 import {
   clientsCsv,
@@ -38,7 +42,28 @@ const EXPORTS: Record<
 export async function GET(request: NextRequest) {
   const r = await resolveReportRequest(request);
   if (!r.ok) return r.response;
-  const type = new URL(request.url).searchParams.get("type") ?? "";
+  const url = new URL(request.url);
+  const type = url.searchParams.get("type") ?? "";
+
+  // The weekly time file (time tracker MVP): every person's actual and
+  // expected hours for one Monday-to-Sunday week, with value. It carries the
+  // whole team's rates, so it is manager+ only, unlike the list exports.
+  if (type === "weekly-time") {
+    const ctx = await getContext();
+    const role = ctx ? await getEntityRole(ctx.appUser.id, r.entityId) : null;
+    if (!role || !MANAGER_ROLES.includes(role)) {
+      return NextResponse.json({ error: "forbidden" }, { status: 403 });
+    }
+    const asked = url.searchParams.get("week") ?? "";
+    const week = getWeek(
+      /^\d{4}-\d{2}-\d{2}$/.test(asked) ? asked : toISODate(new Date()),
+    );
+    const rows = await runWithUser(r.authUserId, (tx) =>
+      weeklyTimeRows(tx, r.entityId, week.start),
+    );
+    return csvResponse(weeklyTimeCsv(rows), `time-week-ending-${week.end}.csv`);
+  }
+
   const spec = EXPORTS[type];
   if (!spec) {
     return NextResponse.json({ error: `Unknown export type "${type}"` }, { status: 400 });

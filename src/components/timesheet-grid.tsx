@@ -12,6 +12,7 @@ import {
   SelectValue,
 } from "@/components/ui/select";
 import { saveTimesheet } from "@/lib/actions/timesheet";
+import { spreadPlannedHours } from "@/lib/assignments";
 import { centsToDollars, dollarsToCentsOrZero } from "@/lib/money";
 
 export type GridRow = {
@@ -42,6 +43,7 @@ export function TimesheetGrid({
   resourceBillRate,
   resourceCostRate,
   initialRows,
+  planned = {},
   projects,
   phases,
   indirectCodes,
@@ -56,6 +58,8 @@ export function TimesheetGrid({
   resourceBillRate: number;
   resourceCostRate: number;
   initialRows: GridRow[];
+  /** The week's plan by row key: expected hours and where they came from. */
+  planned?: Record<string, { hours: number; scopeRef: string | null }>;
   projects: ProjectOpt[];
   phases: PhaseOpt[];
   indirectCodes: IndirectOpt[];
@@ -89,6 +93,15 @@ export function TimesheetGrid({
     setRows((prev) =>
       prev.map((r) => (r.key === rowKey ? { ...r, ...patch } : r)),
     );
+  }
+
+  // Start an empty planned row from its plan: the expected hours spread over
+  // Monday to Friday. It only fills the boxes. The person adjusts to what
+  // actually happened, and nothing is logged until they save the week.
+  function fillAsPlanned(rowKey: string) {
+    const plan = planned[rowKey];
+    if (!plan) return;
+    patchRow(rowKey, { hours: spreadPlannedHours(plan.hours, days.slice(0, 5)) });
   }
 
   function addProjectRow() {
@@ -197,6 +210,7 @@ export function TimesheetGrid({
             ) : (
               rows.map((r) => {
                 const rowTotal = days.reduce((s, d) => s + (r.hours[d] ?? 0), 0);
+                const plan = planned[r.key];
                 return (
                   <tr key={r.key} className="border-b border-dashed border-line">
                     <td className="px-3 py-2 whitespace-nowrap">
@@ -210,7 +224,38 @@ export function TimesheetGrid({
                                 : "bg-cyan"
                           }`}
                         />
-                        <span className="text-[13.5px] text-bone">{r.label}</span>
+                        <span className="flex flex-col">
+                          <span className="text-[13.5px] text-bone">{r.label}</span>
+                          {plan && (
+                            <span className="flex items-center gap-2 font-mono text-[10.5px] text-alum-2">
+                              <span>
+                                plan {plan.hours}h
+                                {rowTotal > 0 && (
+                                  <span
+                                    className={
+                                      rowTotal > plan.hours ? "text-blaze" : "text-alum"
+                                    }
+                                  >
+                                    {" · "}
+                                    {rowTotal > plan.hours ? "+" : ""}
+                                    {Math.round((rowTotal - plan.hours) * 100) / 100}h
+                                  </span>
+                                )}
+                                {plan.scopeRef ? ` · ${plan.scopeRef}` : ""}
+                              </span>
+                              {editable && rowTotal === 0 && plan.hours > 0 && (
+                                <button
+                                  type="button"
+                                  disabled={pending}
+                                  onClick={() => fillAsPlanned(r.key)}
+                                  className="text-cyan underline-offset-2 hover:underline"
+                                >
+                                  fill as planned
+                                </button>
+                              )}
+                            </span>
+                          )}
+                        </span>
                       </span>
                     </td>
                     {days.map((d) => (

@@ -2,6 +2,38 @@
 
 Short notes on non-obvious choices. Newest first.
 
+## 2026-12-01 — Time tracker MVP: plan, actual, one weekly file
+
+Operator scope, December 1: launch a cut-down time tracker this week beside
+manual timesheets. Inputs person, date, program, phase, hours, billable. One
+weekly CSV out. No approvals, timers, invoicing links or dashboards. The longer
+aim is a log of work normalized from hours to value, which other modules read.
+
+- **Most of the inputs already existed.** The timesheet has captured all six
+  since §7.3. The missing half was the expectation, so the build is one table
+  (`assignment`, migrations 0018 and 0019), not a new tracker.
+- **An assignment is person, program phase, week, expected hours.** A phase is
+  required, because `time-and-margin` budgets and flags by phase. The scope or
+  plan line it came from is free text (`scope_ref`), not a link, until there is
+  a scope record to link to.
+- **Value is fixed when the plan is written.** `bill_rate` is a snapshot and
+  `expected_value` is hours times that rate, for billable and non-billable
+  lines alike. A later rate change does not rewrite a past week. Copying a plan
+  forward reads the rate fresh.
+- **The person validates on the timesheet they already use.** Planned lines
+  appear as rows before any time exists, with the plan and the variance beside
+  them. "Fill as planned" spreads the expected hours over Monday to Friday on
+  screen only. Nothing is logged until the person saves.
+- **One file, two row types.** `actual` rows are time entries and `expected`
+  rows are assignments, so plan and actual never get summed together by
+  accident. Contract in `docs/WEEKLY-TIME-EXPORT.md`.
+- **No approval gate.** The export counts time at any status. Approvals,
+  invoicing and the dashboards are untouched and simply not required.
+- **Staff see hours, managers see dollars.** Same rule the timesheet already
+  follows for rates. The weekly file is manager and above for the same reason.
+- **Not done here:** indirect time cannot be planned, assignments ignore
+  `rate_override`, and no browser test walks the flow.
+
 ## 2026-09-06 — Going live: entity consolidation, cron fix, and source rules
 
 Applied against production after Supabase was restored (migrations 0015 to
