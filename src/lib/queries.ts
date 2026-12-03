@@ -384,6 +384,7 @@ export function getWeekEntries(
       status: timeEntry.status,
       notes: timeEntry.notes,
       projectCode: project.code,
+      projectName: project.name,
       phaseName: phase.name,
       indirectCodeLabel: indirectCode.code,
     })
@@ -425,6 +426,7 @@ export function listOpenSignals(
       proposedHours: signal.proposedHours,
       confidence: signal.confidence,
       projectCode: project.code,
+      projectName: project.name,
       phaseName: phase.name,
       indirectCodeLabel: indirectCode.code,
     })
@@ -464,6 +466,7 @@ export function listPeerChargesForSharedIds(
       phaseId: signal.phaseId,
       indirectCodeId: signal.indirectCodeId,
       projectCode: project.code,
+      projectName: project.name,
       phaseName: phase.name,
       indirectCodeLabel: indirectCode.code,
     })

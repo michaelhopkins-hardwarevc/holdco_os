@@ -2,6 +2,44 @@
 
 Short notes on non-obvious choices. Newest first.
 
+## 2026-12-03: Only owners and admins see rates or dollars
+
+- **One rule, one place.** `lib/access.ts` holds `canSeeMoney(role)`: owner and
+  admin, nobody else. Operator instruction, December 3, 2026: "non-admin views,
+  no one should see rates or $." Managers are non-admins, so a manager now works
+  in hours too. Changing who sees money is a one-line edit to `MONEY_ROLE_NAMES`.
+- **What a staff or manager login no longer gets.** Their own bill and cost rate
+  on the dashboard; the Bill and Cost columns on Resources; contract value and
+  budget amounts on Projects; open WIP on Clients; value columns on
+  Assignments; the firm dashboard and profitability report (Reports sends them
+  to utilization, which is hours only); Invoices and Expenses (404, and gone
+  from the sidebar); every CSV that carries a rate or amount (403).
+- **Hidden means not sent.** The timesheet grid is a client component, so its
+  rows used to carry `billRate` and `costRate` to every browser. They are now
+  left out of the page data unless the viewer may see money. The save action
+  drops any rate a non-admin sends (`withoutRates`), and `applyTimesheet` keeps
+  the rate already on an entry when a cell carries none, so an admin's per-row
+  override survives the person's next save.
+- **Managers keep the Billable checkbox.** Billable is not a dollar figure, and
+  setting it is a manager job. Only the rate inputs moved behind the money rule.
+- **Not closed by this change: the database.** RLS still lets any entity member
+  read `resource.bill_rate` and the amount columns, because policies are row
+  level, not column level. The app never offers that data to a non-admin now,
+  but a member with their own session token and the public API key could still
+  query it directly. Closing that needs a migration (column grants or a
+  rate-free view), which is a decision for the operator.
+- **A guard test.** `lib/money-gate.test.ts` scans every screen file: one that
+  formats money without asking the gate fails the suite.
+- **Project names lead.** `lib/labels.ts` renders a project as
+  `Name (P-6025)` on the timesheet: grid rows, signals, charge pickers, daily
+  notes. The number alone meant nothing to the people logging time.
+- **Dropdowns showed internal ids.** The Base UI `Select` shows the raw value
+  unless it is given `items`. The timesheet pickers and the entity switcher now
+  pass them. Other admin screens still have this and are not changed here.
+- **White-on-white lists.** The app is dark only but never said so to the
+  browser, so native `<select>` lists drew white under near-white text.
+  `color-scheme: dark` on `:root` fixes every native control at once.
+
 ## 2026-12-02 — Xero is the master list of projects
 
 Operator decision, December 2: the options on the Xero `Project` tracking

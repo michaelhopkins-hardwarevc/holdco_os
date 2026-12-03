@@ -6,6 +6,7 @@ import {
   deriveWeekStatus,
   getWeek,
   isWeekEditable,
+  withoutRates,
 } from "@/lib/timesheet";
 
 describe("getWeek (Monday-start)", () => {
@@ -92,5 +93,34 @@ describe("week lock/status", () => {
     expect(deriveWeekStatus(["draft", "draft"])).toBe("draft");
     expect(deriveWeekStatus(["submitted", "submitted"])).toBe("submitted");
     expect(deriveWeekStatus(["draft", "approved"])).toBe("mixed");
+  });
+});
+
+describe("withoutRates", () => {
+  it("drops rates a grid sent and keeps everything else", () => {
+    const out = withoutRates([
+      {
+        chargeType: "project",
+        projectId: "p1",
+        phaseId: "ph1",
+        date: "2026-07-27",
+        hours: 4,
+        billRate: 99900,
+        costRate: 100,
+        billable: true,
+      },
+    ]);
+    expect(out).toEqual([
+      {
+        chargeType: "project",
+        projectId: "p1",
+        phaseId: "ph1",
+        date: "2026-07-27",
+        hours: 4,
+        billable: true,
+      },
+    ]);
+    expect("billRate" in out[0]).toBe(false);
+    expect("costRate" in out[0]).toBe(false);
   });
 });

@@ -24,8 +24,10 @@ import {
   submitWeek,
 } from "@/lib/actions/timesheet";
 import { listAssignmentsForWeek } from "@/lib/assignments-db";
+import { canSeeMoney } from "@/lib/access";
 import { MANAGER_ROLES, requireActiveEntity } from "@/lib/auth";
 import { getOutlookConnection } from "@/lib/integrations/outlook-store";
+import { chargeLabel, projectLabel } from "@/lib/labels";
 import {
   getResource,
   getResourceForUser,
@@ -69,6 +71,9 @@ export default async function TimesheetPage({
   const sp = await searchParams;
   const week = getWeek(sp.week ?? toISODate(new Date()));
   const isManager = MANAGER_ROLES.includes(active.role);
+  // Rates and dollars are for owners and admins only. Nobody else's page
+  // carries them, not even hidden in the data the grid receives.
+  const showMoney = canSeeMoney(active.role);
 
   let syncMessage: string | null = null;
   let syncIsError = false;
@@ -193,7 +198,9 @@ export default async function TimesheetPage({
       if (!r.sharedId) continue;
       const label =
         r.chargeType === "project"
-          ? (r.projectCode ?? "a project")
+          ? r.projectId
+            ? projectLabel({ code: r.projectCode, name: r.projectName })
+            : "a project"
           : (r.indirectCodeLabel ?? "an indirect code");
       const list = bySharedId.get(r.sharedId) ?? [];
       list.push({
@@ -231,12 +238,12 @@ export default async function TimesheetPage({
   for (const p of projects) {
     chargeTargets.push({
       value: `project:${p.id}:`,
-      label: `${p.code} · ${p.name}`,
+      label: projectLabel(p),
     });
     for (const ph of phases.filter((x) => x.projectId === p.id)) {
       chargeTargets.push({
         value: `project:${p.id}:${ph.id}`,
-        label: `${p.code} · ${ph.name}`,
+        label: chargeLabel(p, ph.name),
       });
     }
   }
@@ -246,10 +253,20 @@ export default async function TimesheetPage({
       label: `${c.code} · ${c.category}`,
     });
   }
+  // A signal the matcher could not place has no project yet. It starts on the
+  // "Choose a charge" placeholder instead of a made-up value.
   const defaultCharge = (s: (typeof signals)[number]) =>
     s.chargeType === "project"
-      ? `project:${s.projectId}:${s.phaseId ?? ""}`
+      ? s.projectId
+        ? `project:${s.projectId}:${s.phaseId ?? ""}`
+        : undefined
       : `indirect:${s.indirectCodeId}`;
+  const signalChargeLabel = (s: (typeof signals)[number]) =>
+    s.chargeType === "project"
+      ? s.projectId
+        ? chargeLabel({ code: s.projectCode, name: s.projectName }, s.phaseName)
+        : "No project picked yet"
+      : (s.indirectCodeLabel ?? "Indirect");
 
   const rowMap = new Map<string, GridRow>();
   const statuses: TimeEntryStatus[] = [];
@@ -261,7 +278,10 @@ export default async function TimesheetPage({
         : `indirect:${e.indirectCodeId}`;
     const label =
       e.chargeType === "project"
-        ? `${e.projectCode ?? ""} · ${e.phaseName ?? ""}`
+        ? chargeLabel(
+            { code: e.projectCode, name: e.projectName },
+            e.phaseName,
+          )
         : (e.indirectCodeLabel ?? "Indirect");
     let row = rowMap.get(key);
     if (!row) {
@@ -273,8 +293,7 @@ export default async function TimesheetPage({
         phaseId: e.phaseId,
         indirectCodeId: e.indirectCodeId,
         hours: {},
-        billRate: e.billRate,
-        costRate: e.costRate,
+        ...(showMoney ? { billRate: e.billRate, costRate: e.costRate } : {}),
         billable: e.billable,
       };
       rowMap.set(key, row);
@@ -293,14 +312,18 @@ export default async function TimesheetPage({
     if (!rowMap.has(key)) {
       rowMap.set(key, {
         key,
-        label: `${a.projectCode} · ${a.phaseName}`,
+        label: chargeLabel(
+          { code: a.projectCode, name: a.projectName },
+          a.phaseName,
+        ),
         chargeType: "project",
         projectId: a.projectId,
         phaseId: a.phaseId,
         indirectCodeId: null,
         hours: {},
-        billRate: res.billRate,
-        costRate: res.costRate,
+        ...(showMoney
+          ? { billRate: res.billRate, costRate: res.costRate }
+          : {}),
         billable: a.billable,
       });
     }
@@ -367,11 +390,13 @@ export default async function TimesheetPage({
           >
             Next →
           </Link>
-          <ExportCsvButton
-            type="time-entries"
-            entityId={active.entityId}
-            label="Export time"
-          />
+          {showMoney && (
+            <ExportCsvButton
+              type="time-entries"
+              entityId={active.entityId}
+              label="Export time"
+            />
+          )}
         </div>
       </div>
 
@@ -483,10 +508,7 @@ export default async function TimesheetPage({
                   </div>
                   <div className="text-muted-foreground text-xs">
                     {s.provenance ? `${s.provenance} · ` : ""}
-                    {s.chargeType === "project"
-                      ? `${s.projectCode ?? ""} · ${s.phaseName ?? ""}`
-                      : (s.indirectCodeLabel ?? "Indirect")}{" "}
-                    · {s.confidence.toUpperCase()}
+                    {signalChargeLabel(s)} · {s.confidence.toUpperCase()}
                   </div>
                   {nudges.has(s.id) && (
                     <div className="mt-1 flex flex-wrap items-center gap-2 rounded-md border border-amber-300 bg-amber-50 px-2 py-1 text-xs text-amber-900 dark:border-amber-500/40 dark:bg-amber-500/10 dark:text-amber-200">
@@ -518,11 +540,16 @@ export default async function TimesheetPage({
                     className="flex items-center gap-2"
                   >
                     <input type="hidden" name="signalId" value={s.id} />
-                    <Select name="charge" defaultValue={defaultCharge(s)}>
-                      <SelectTrigger className="h-8 w-[200px]">
+                    <Select
+                      name="charge"
+                      items={chargeTargets}
+                      defaultValue={defaultCharge(s)}
+                      required
+                    >
+                      <SelectTrigger className="h-8 w-[300px]">
                         <SelectValue placeholder="Choose a charge" />
                       </SelectTrigger>
-                      <SelectContent>
+                      <SelectContent className="w-max max-w-[min(90vw,34rem)] min-w-(--anchor-width)">
                         {chargeTargets.map((t) => (
                           <SelectItem key={t.value} value={t.value}>
                             {t.label}
@@ -563,14 +590,14 @@ export default async function TimesheetPage({
         dayLabels={dayLabels}
         editable={editable}
         canOverride={canOverride}
-        resourceBillRate={res.billRate}
-        resourceCostRate={res.costRate}
+        showMoney={showMoney}
+        resourceBillRate={showMoney ? res.billRate : undefined}
+        resourceCostRate={showMoney ? res.costRate : undefined}
         initialRows={rows}
         planned={planned}
         projects={projects.map((p) => ({
           id: p.id,
-          code: p.code,
-          name: p.name,
+          label: projectLabel(p),
         }))}
         phases={phases}
         indirectCodes={codes.map((c) => ({ id: c.id, code: c.code }))}
@@ -602,9 +629,10 @@ export default async function TimesheetPage({
                   {dayEntries.map((e) => {
                     const label =
                       e.chargeType === "project"
-                        ? [e.projectCode, e.phaseName]
-                            .filter(Boolean)
-                            .join(" · ")
+                        ? chargeLabel(
+                            { code: e.projectCode, name: e.projectName },
+                            e.phaseName,
+                          )
                         : (e.indirectCodeLabel ?? "Indirect");
                     const evs = evidenceByEntry.get(e.id) ?? [];
                     const provenance = evs.find((x) => x.signalProvenance)
@@ -703,7 +731,7 @@ export default async function TimesheetPage({
             <select
               name="charge"
               required
-              className="h-9 rounded-md border bg-transparent px-2 text-sm"
+              className="border-line bg-carbon text-bone h-9 max-w-[340px] rounded-md border px-2 text-sm"
               defaultValue=""
             >
               <option value="" disabled>
@@ -720,7 +748,7 @@ export default async function TimesheetPage({
             <span className="text-muted-foreground text-xs">Day</span>
             <select
               name="date"
-              className="h-9 rounded-md border bg-transparent px-2 text-sm"
+              className="border-line bg-carbon text-bone h-9 max-w-[340px] rounded-md border px-2 text-sm"
               defaultValue={week.days[0]}
             >
               {week.days.map((d, i) => (

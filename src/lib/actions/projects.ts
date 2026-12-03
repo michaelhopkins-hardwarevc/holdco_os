@@ -4,7 +4,8 @@ import { and, eq } from "drizzle-orm";
 import { revalidatePath } from "next/cache";
 import { db } from "@/db";
 import { phase, project, projectStatus, projectType } from "@/db/schema";
-import { assertEntityRole, MANAGER_ROLES } from "@/lib/auth";
+import { canSeeMoney } from "@/lib/access";
+import { assertEntityRole, getEntityRole, MANAGER_ROLES } from "@/lib/auth";
 import { formEnum, formInt, formRequired, formStr } from "@/lib/form";
 import { dollarsToCents } from "@/lib/money";
 import { setProjectClient } from "@/lib/project-sync-db";
@@ -25,13 +26,22 @@ export async function updateProject(formData: FormData): Promise<void> {
   // manager, dates or notes, and a missing field must not blank a stored one.
   const optional = <T>(key: string, value: () => T) =>
     formData.has(key) ? value() : undefined;
+  // A manager who may not see money edits a form with no contract field, and
+  // a contract value sent anyway is ignored. The stored value stays.
+  const mayEditMoney = canSeeMoney(
+    await getEntityRole(ctx.appUser.id, entityId),
+  );
 
   await db
     .update(project)
     .set({
       type: formEnum(formData, "type", projectType.enumValues, "time_materials"),
       status: formEnum(formData, "status", projectStatus.enumValues, "active"),
-      contractValue: dollarsToCents(formStr(formData, "contractValue")),
+      contractValue: mayEditMoney
+        ? optional("contractValue", () =>
+            dollarsToCents(formStr(formData, "contractValue")),
+          )
+        : undefined,
       projectManagerId: optional("projectManagerId", () =>
         formStr(formData, "projectManagerId"),
       ),
@@ -51,6 +61,9 @@ export async function createPhase(formData: FormData): Promise<void> {
   const projectId = String(formData.get("projectId") ?? "");
   const ctx = await assertEntityRole(entityId, MANAGER_ROLES);
   const name = formRequired(formData, "name", "Phase name");
+  const mayEditMoney = canSeeMoney(
+    await getEntityRole(ctx.appUser.id, entityId),
+  );
 
   await db.insert(phase).values({
     organizationId: ctx.appUser.organizationId,
@@ -59,7 +72,9 @@ export async function createPhase(formData: FormData): Promise<void> {
     name,
     code: formStr(formData, "code"),
     budgetHours: formStr(formData, "budgetHours"),
-    budgetAmount: dollarsToCents(formStr(formData, "budgetAmount")),
+    budgetAmount: mayEditMoney
+      ? dollarsToCents(formStr(formData, "budgetAmount"))
+      : null,
     sortOrder: formInt(formData, "sortOrder", 0),
     createdBy: ctx.appUser.id,
     updatedBy: ctx.appUser.id,

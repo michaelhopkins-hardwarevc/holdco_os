@@ -3,6 +3,7 @@
 import { and, eq } from "drizzle-orm";
 import { revalidatePath } from "next/cache";
 import { db } from "@/db";
+import { canSeeMoney } from "@/lib/access";
 import { resource } from "@/db/schema";
 import {
   assertEntityRole,
@@ -17,7 +18,7 @@ import {
   transitionTimesheetWeek,
   updateEntry,
 } from "@/lib/timesheet-db";
-import type { SaveTimesheetInput } from "@/lib/timesheet";
+import { type SaveTimesheetInput, withoutRates } from "@/lib/timesheet";
 
 // Caller may edit a timesheet if it's their own resource, or they're a manager.
 async function authorizeTimesheet(entityId: string, resourceId: string) {
@@ -33,16 +34,24 @@ async function authorizeTimesheet(entityId: string, resourceId: string) {
   if (res.userId !== ctx.appUser.id && !MANAGER_ROLES.includes(role)) {
     throw new Error("You are not allowed to edit this timesheet.");
   }
-  return { ctx, res };
+  return { ctx, res, role };
 }
 
 export async function saveTimesheet(input: SaveTimesheetInput): Promise<void> {
-  const { ctx, res } = await authorizeTimesheet(input.entityId, input.resourceId);
+  const { ctx, res, role } = await authorizeTimesheet(
+    input.entityId,
+    input.resourceId,
+  );
+  // Only someone who may see money may set a rate. Anyone else's rates are
+  // ignored, whatever the browser sent.
+  const safe = canSeeMoney(role)
+    ? input
+    : { ...input, cells: withoutRates(input.cells) };
   await applyTimesheet(
     db,
     { orgId: ctx.appUser.organizationId, actorId: ctx.appUser.id },
     { billRate: res.billRate, costRate: res.costRate },
-    input,
+    safe,
   );
   revalidatePath("/timesheet");
 }

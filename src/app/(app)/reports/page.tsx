@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { redirect } from "next/navigation";
 import { Button, buttonVariants } from "@/components/ui/button";
 import {
   Card,
@@ -9,6 +10,7 @@ import {
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { runWithUser } from "@/db/rls";
+import { canSeeMoney } from "@/lib/access";
 import { requireActiveEntity } from "@/lib/auth";
 import { firmDashboard } from "@/lib/reports-db";
 import { formatCents } from "@/lib/money";
@@ -35,6 +37,9 @@ export default async function ReportsPage({
   const from = sp.from || def.from;
   const to = sp.to || def.to;
   const { ctx, active } = await requireActiveEntity();
+  // The firm dashboard is billable, cost, margin, WIP and AR. Anyone who may
+  // not see money goes to the one report that is hours only.
+  if (!canSeeMoney(active.role)) redirect("/reports/utilization");
   const asOf = new Date().toISOString().slice(0, 10);
 
   const d = await runWithUser(ctx.authUser.id, (tx) =>
