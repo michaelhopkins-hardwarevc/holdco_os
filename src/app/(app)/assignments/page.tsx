@@ -74,7 +74,9 @@ export default async function AssignmentsPage({
       resources: isManager
         ? await listResources(tx, active.entityId, { activeOnly: true })
         : [],
-      projects: isManager ? await listProjects(tx, active.entityId) : [],
+      projects: isManager
+        ? await listProjects(tx, active.entityId, { openOnly: true })
+        : [],
       phases: isManager ? await listEntityPhases(tx, active.entityId) : [],
     };
   });

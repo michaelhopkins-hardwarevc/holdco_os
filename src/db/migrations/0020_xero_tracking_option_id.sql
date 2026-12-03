@@ -1,0 +1,1 @@
+ALTER TABLE "crosswalk_project" ADD COLUMN "xero_tracking_option_id" text;

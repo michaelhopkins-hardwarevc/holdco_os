@@ -2,6 +2,47 @@
 
 Short notes on non-obvious choices. Newest first.
 
+## 2026-12-02 — Xero is the master list of projects
+
+Operator decision, December 2: the options on the Xero `Project` tracking
+category are the project list. Until now the app kept its own seven projects
+under its own numbers and pointed at Xero through a crosswalk.
+
+- **Xero owns the number and the name.** Both are read from the option name
+  (`P-6031 LeMans - Plow Platform`). The app owns client, type, status,
+  contract value, phases and budgets, and a sync never touches those on an
+  existing project.
+- **Projects are no longer created in the app.** The New Project form is gone.
+  A project is added in Xero and brought in with Sync from Xero
+  (`/projects/sync`), which shows every change before it is applied.
+- **The link is the Xero option id** (`crosswalk_project.xero_tracking_option_id`,
+  migration 0020), so a rename in Xero renames the project here instead of
+  orphaning it. First-time linking falls back to the stored option name, then
+  to the number.
+- **Existing projects are renumbered in place.** P-6055 becomes P-6031 and so
+  on. The row keeps its id, so time, phases, assignments and invoices stay
+  attached. This settles the two-numbering-schemes problem from October.
+- **A new option arrives as an active project with one `General` phase** and
+  no hour budget, so it can be planned the same day. The one-time backfill
+  (`npm run xero:projects -- --active ...`) is the exception: of the 29
+  projects it creates, only the current ones arrive active and the rest arrive
+  closed.
+- **Closed projects stay out of the pickers.** Timesheet, Assignments and Queue
+  list open projects only. Lists, reports and exports still show all of them.
+- **The client is a guess from the name.** Text before the first ` - ` is
+  matched to a client loosely (case, hyphens) or becomes a new client. A name
+  with no client lands under `Unassigned` for a person to move on the project
+  page. New projects default to time and materials for the same reason: Xero
+  does not say how a job is billed.
+- **An option archived in Xero closes the project.** An option that is simply
+  gone is reported and left alone, as is an app project Xero never had.
+- **Also fixed here:** saving the project edit form used to blank the project
+  manager, dates and notes, because the form does not carry them. It now only
+  writes the fields it carries. The sync sends people to that form to set the
+  client, so the bug had to go first.
+- **Not done:** the sync is a button, not a schedule. `xero:crosswalk` and its
+  code map are superseded by the sync and left in place.
+
 ## 2026-12-01 — Time tracker MVP: plan, actual, one weekly file
 
 Operator scope, December 1: launch a cut-down time tracker this week beside

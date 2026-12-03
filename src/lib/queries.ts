@@ -86,7 +86,13 @@ export function listContacts(db: QueryDb, entityId: string, clientId: string) {
     .orderBy(asc(contact.name));
 }
 
-export function listProjects(db: QueryDb, entityId: string) {
+/** `openOnly` leaves out closed projects. Use it for the pickers where time is
+ *  charged or planned; lists and reports still show every project. */
+export function listProjects(
+  db: QueryDb,
+  entityId: string,
+  opts?: { openOnly?: boolean },
+) {
   return db
     .select({
       id: project.id,
@@ -99,7 +105,13 @@ export function listProjects(db: QueryDb, entityId: string) {
     })
     .from(project)
     .innerJoin(client, eq(client.id, project.clientId))
-    .where(and(eq(project.entityId, entityId), isNull(project.deletedAt)))
+    .where(
+      and(
+        eq(project.entityId, entityId),
+        isNull(project.deletedAt),
+        opts?.openOnly ? ne(project.status, "closed") : undefined,
+      ),
+    )
     .orderBy(asc(project.code));
 }
 

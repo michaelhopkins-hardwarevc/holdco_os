@@ -29,7 +29,12 @@ import { projectStatus, projectType } from "@/db/schema";
 import { createPhase, updateProject } from "@/lib/actions/projects";
 import { MANAGER_ROLES, requireActiveEntity } from "@/lib/auth";
 import { centsToDollars, formatCents } from "@/lib/money";
-import { getProject, listPhases, summarizePhases } from "@/lib/queries";
+import {
+  getProject,
+  listClients,
+  listPhases,
+  summarizePhases,
+} from "@/lib/queries";
 
 export default async function ProjectDetailPage({
   params,
@@ -40,11 +45,17 @@ export default async function ProjectDetailPage({
   const { ctx, active } = await requireActiveEntity();
   const canManage = MANAGER_ROLES.includes(active.role);
 
-  const { row, phases } = await runWithUser(ctx.authUser.id, async (tx) => {
-    const [row] = await getProject(tx, active.entityId, projectId);
-    const phases = row ? await listPhases(tx, active.entityId, projectId) : [];
-    return { row, phases };
-  });
+  const { row, phases, clients } = await runWithUser(
+    ctx.authUser.id,
+    async (tx) => {
+      const [row] = await getProject(tx, active.entityId, projectId);
+      const phases = row
+        ? await listPhases(tx, active.entityId, projectId)
+        : [];
+      const clients = row ? await listClients(tx, active.entityId) : [];
+      return { row, phases, clients };
+    },
+  );
   if (!row) notFound();
 
   const summary = summarizePhases(phases);
@@ -142,9 +153,25 @@ export default async function ProjectDetailPage({
               <form action={updateProject} className="flex flex-col gap-4">
                 <input type="hidden" name="entityId" value={active.entityId} />
                 <input type="hidden" name="projectId" value={projectId} />
+                <p className="text-sm text-muted-foreground">
+                  The number and name come from Xero. Rename the project in
+                  Xero&apos;s Project tracking category, then use Sync from
+                  Xero on the Projects page.
+                </p>
                 <div className="flex flex-col gap-2">
-                  <Label htmlFor="name">Name</Label>
-                  <Input id="name" name="name" defaultValue={row.name} required />
+                  <Label>Client</Label>
+                  <Select name="clientId" defaultValue={row.clientId}>
+                    <SelectTrigger>
+                      <SelectValue />
+                    </SelectTrigger>
+                    <SelectContent>
+                      {clients.map((c) => (
+                        <SelectItem key={c.id} value={c.id}>
+                          {c.name}
+                        </SelectItem>
+                      ))}
+                    </SelectContent>
+                  </Select>
                 </div>
                 <div className="grid grid-cols-2 gap-3">
                   <div className="flex flex-col gap-2">

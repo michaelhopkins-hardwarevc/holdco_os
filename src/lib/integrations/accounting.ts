@@ -18,10 +18,21 @@ export type DraftInvoice = {
 
 export type DraftInvoiceResult = { externalId: string; status: string };
 
+/** One option on the accounting system's project tracking category. The
+ *  option list is the master list of projects (see lib/project-sync.ts). */
+export type TrackingOption = {
+  /** The accounting system's own id. Stable when the option is renamed. */
+  id: string;
+  name: string;
+  status: "active" | "archived";
+};
+
 export interface AccountingProvider {
   readonly name: string;
   /** Create a DRAFT invoice; returns the external id + status. */
   createDraftInvoice(invoice: DraftInvoice): Promise<DraftInvoiceResult>;
+  /** Every option on the project tracking category, archived ones included. */
+  listTrackingOptions(): Promise<TrackingOption[]>;
 }
 
 /**

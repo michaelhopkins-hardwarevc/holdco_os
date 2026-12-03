@@ -38,8 +38,9 @@ export const sourceRefRule = pgTable(
 // ---------------------------------------------------------------------------
 // Crosswalks (WIS Day-One Activity Layer §4).
 //
-// One home per fact: Xero owns money, HubSpot owns customers, Monday owns
-// projects, this app owns time. Crosswalks reference those external records by
+// One home per fact: Xero owns money and the project list (number and name,
+// since December 2026), HubSpot owns customers, Monday owns the work board,
+// this app owns time. Crosswalks reference those external records by
 // ID and map them onto the masters that already live in this repo:
 //   plan's `person`  -> resource
 //   plan's `party`   -> client
@@ -134,6 +135,10 @@ export const crosswalkProject = pgTable(
     hubspotDealId: text("hubspot_deal_id"),
     // The tracking-category option written to Xero on export (M4).
     xeroTrackingOption: text("xero_tracking_option"),
+    // Xero's own id for that option. The option list is the master list of
+    // projects (lib/project-sync.ts); the id is what keeps a project linked
+    // when somebody renames the option in Xero.
+    xeroTrackingOptionId: text("xero_tracking_option_id"),
     ...auditColumns(),
   },
   (t) => [

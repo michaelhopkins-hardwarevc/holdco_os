@@ -40,7 +40,7 @@ export default async function QueuePage() {
     async (tx) => ({
       refs: await listUnresolvedRefs(tx, active.entityId),
       blocks: await listUnresolvedSignals(tx, active.entityId),
-      projects: await listProjects(tx, active.entityId),
+      projects: await listProjects(tx, active.entityId, { openOnly: true }),
       codes: await listIndirectCodes(tx, active.entityId, { activeOnly: true }),
     }),
   );

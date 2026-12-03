@@ -2,61 +2,42 @@
 
 import { and, eq } from "drizzle-orm";
 import { revalidatePath } from "next/cache";
-import { redirect } from "next/navigation";
 import { db } from "@/db";
 import { phase, project, projectStatus, projectType } from "@/db/schema";
 import { assertEntityRole, MANAGER_ROLES } from "@/lib/auth";
 import { formEnum, formInt, formRequired, formStr } from "@/lib/form";
 import { dollarsToCents } from "@/lib/money";
+import { setProjectClient } from "@/lib/project-sync-db";
 
-export async function createProject(formData: FormData): Promise<void> {
-  const entityId = String(formData.get("entityId") ?? "");
-  const ctx = await assertEntityRole(entityId, MANAGER_ROLES);
-  const clientId = formRequired(formData, "clientId", "Client");
-  const code = formRequired(formData, "code", "Project code");
-  const name = formRequired(formData, "name", "Project name");
-
-  const [created] = await db
-    .insert(project)
-    .values({
-      organizationId: ctx.appUser.organizationId,
-      entityId,
-      clientId,
-      code,
-      name,
-      type: formEnum(formData, "type", projectType.enumValues, "time_materials"),
-      status: formEnum(formData, "status", projectStatus.enumValues, "active"),
-      contractValue: dollarsToCents(formStr(formData, "contractValue")),
-      projectManagerId: formStr(formData, "projectManagerId"),
-      startDate: formStr(formData, "startDate"),
-      endDate: formStr(formData, "endDate"),
-      notes: formStr(formData, "notes"),
-      createdBy: ctx.appUser.id,
-      updatedBy: ctx.appUser.id,
-    })
-    .returning({ id: project.id });
-
-  revalidatePath("/projects");
-  redirect(`/projects/${created.id}`);
-}
-
+// Projects are not created here. Xero's Project tracking category is the
+// master list: lib/actions/project-sync.ts brings a project in, and its number
+// and name are Xero's. This action edits what the app owns.
 export async function updateProject(formData: FormData): Promise<void> {
   const entityId = String(formData.get("entityId") ?? "");
   const projectId = String(formData.get("projectId") ?? "");
   const ctx = await assertEntityRole(entityId, MANAGER_ROLES);
-  const name = formRequired(formData, "name", "Project name");
+  const actor = { orgId: ctx.appUser.organizationId, actorId: ctx.appUser.id };
+
+  const clientId = formStr(formData, "clientId");
+  if (clientId) await setProjectClient(db, actor, entityId, projectId, clientId);
+
+  // Only touch a field the form actually carries. The edit form does not show
+  // manager, dates or notes, and a missing field must not blank a stored one.
+  const optional = <T>(key: string, value: () => T) =>
+    formData.has(key) ? value() : undefined;
 
   await db
     .update(project)
     .set({
-      name,
       type: formEnum(formData, "type", projectType.enumValues, "time_materials"),
       status: formEnum(formData, "status", projectStatus.enumValues, "active"),
       contractValue: dollarsToCents(formStr(formData, "contractValue")),
-      projectManagerId: formStr(formData, "projectManagerId"),
-      startDate: formStr(formData, "startDate"),
-      endDate: formStr(formData, "endDate"),
-      notes: formStr(formData, "notes"),
+      projectManagerId: optional("projectManagerId", () =>
+        formStr(formData, "projectManagerId"),
+      ),
+      startDate: optional("startDate", () => formStr(formData, "startDate")),
+      endDate: optional("endDate", () => formStr(formData, "endDate")),
+      notes: optional("notes", () => formStr(formData, "notes")),
       updatedBy: ctx.appUser.id,
     })
     .where(and(eq(project.id, projectId), eq(project.entityId, entityId)));
