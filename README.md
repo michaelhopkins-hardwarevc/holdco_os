@@ -22,7 +22,7 @@ deploy pipeline are set up, but no features are built yet.
 | Framework  | Next.js 15 (App Router) + React 19                |
 | UI         | Tailwind CSS v4 + shadcn/ui                        |
 | Database   | PostgreSQL on Supabase, via Drizzle ORM           |
-| Auth       | Supabase Auth (email + Google) — added in Phase 1 |
+| Auth       | Supabase Auth (email + Microsoft)                 |
 | Unit tests | Vitest + Testing Library                          |
 | E2E tests  | Playwright                                         |
 | Formatting | Prettier + ESLint                                 |
@@ -134,15 +134,44 @@ The schema and seed are verified by `npm test` against an in-process Postgres
 
 ### Authentication & access control
 
-- Login uses Supabase Auth (email/password + Google) via `@supabase/ssr`.
-  Enable providers in the Supabase dashboard under **Authentication → Providers**.
-  Google additionally needs an OAuth client configured in Google Cloud.
+- Login uses Supabase Auth via `@supabase/ssr`: "Continue with Microsoft"
+  (the company Microsoft 365 account) or email and password as the fallback.
+  Microsoft needs the one-time setup below. Until it is done, the button
+  shows "provider is not enabled" and email sign-in still works.
 - Row-level security scopes every read by `membership`: a user only sees rows
   for entities they belong to. Reads run through `runWithUser()`, which enforces
   RLS; privileged writes run behind role-checked server actions.
 - To run locally with real auth: fill `.env.local` (see above), then
   `npm run dev` and open http://localhost:3000. You'll be redirected to
   `/login`.
+
+### Sign in with Microsoft (one-time setup)
+
+Two places, about ten minutes. No code or environment variable changes.
+
+**1. Azure Portal → Microsoft Entra ID → App registrations.** Open the app
+already registered for Outlook (or make a new one, "My organization only").
+
+- **Authentication → Add a platform → Web.** Add this redirect URI, where
+  `<project-ref>` is the first part of `NEXT_PUBLIC_SUPABASE_URL`:
+  `https://<project-ref>.supabase.co/auth/v1/callback`
+- **Certificates & secrets → New client secret.** Copy the **Value** (not the
+  Secret ID). Note the expiry date: sign-in stops the day it lapses.
+- **Manifest → `optionalClaims`.** Add `email` and `xms_edov` to `idToken`, and
+  `xms_edov` to `accessToken`, each with `"essential": false`. This lets
+  Supabase confirm the email address is verified.
+- From **Overview**, copy the **Application (client) ID** and the
+  **Directory (tenant) ID**.
+
+**2. Supabase dashboard → Authentication → Providers → Azure.** Turn it on and
+paste the client ID and the secret value. Set **Azure Tenant URL** to
+`https://login.microsoftonline.com/<tenant-id>`. That limits sign-in to this
+one company tenant. Leaving the default (`/common`) would accept any
+Microsoft account.
+
+**Who gets in.** Signing in creates a user, but a user sees nothing until an
+admin adds them to an entity (Entities → Members). A person already in the app
+is matched by email address, so their timesheet and role carry over.
 
 ### Deploying (Vercel)
 

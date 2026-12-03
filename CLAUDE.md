@@ -11,7 +11,7 @@ This file governs how you (Claude Code) build this project. Read it before every
 - TypeScript (strict mode on) · Next.js 15 App Router · React 19
 - Tailwind CSS · shadcn/ui
 - PostgreSQL on Supabase · Drizzle ORM (all schema changes via migrations)
-- Supabase Auth (email + Google) with Row-Level Security
+- Supabase Auth (email + Microsoft) with Row-Level Security
 - Vitest (unit) · Playwright (e2e)
 - Hosting: Vercel (app) + Supabase (data). Email: Resend. Errors: Sentry.
 
