@@ -708,6 +708,7 @@ export function listCrosswalkProjects(db: QueryDb, entityId: string) {
       clientName: client.name,
       mondayBoardId: crosswalkProject.mondayBoardId,
       hubspotDealId: crosswalkProject.hubspotDealId,
+      miroBoardId: crosswalkProject.miroBoardId,
       sharepointFolder: crosswalkProject.sharepointFolder,
       xeroTrackingOption: crosswalkProject.xeroTrackingOption,
     })
