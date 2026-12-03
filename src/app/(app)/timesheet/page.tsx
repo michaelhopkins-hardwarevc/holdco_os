@@ -107,7 +107,9 @@ export default async function TimesheetPage({
         week.end,
       ),
       plan: await listAssignmentsForWeek(tx, active.entityId, week.start, res.id),
-      projects: await listProjects(tx, active.entityId),
+      // Closed projects take no new time. Time already on one still shows,
+      // because its row comes from the entry, not from this list.
+      projects: await listProjects(tx, active.entityId, { openOnly: true }),
       phases: await listEntityPhases(tx, active.entityId),
       codes: await listIndirectCodes(tx, active.entityId, { activeOnly: true }),
       signals: await listOpenSignals(

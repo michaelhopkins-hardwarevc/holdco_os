@@ -3,7 +3,7 @@ import {
   type DraftInvoice,
   reconcileDraftCents,
 } from "@/lib/integrations/accounting";
-import { buildXeroPayload } from "@/lib/integrations/xero";
+import { buildXeroPayload, parseTrackingOptions } from "@/lib/integrations/xero";
 
 const draft: DraftInvoice = {
   reference: "INV-1001",
@@ -50,5 +50,50 @@ describe("buildXeroPayload", () => {
     expect(
       Math.round(p.LineItems[0].Quantity * p.LineItems[0].UnitAmount * 100),
     ).toBe(45000);
+  });
+});
+
+describe("parseTrackingOptions", () => {
+  const response = {
+    TrackingCategories: [
+      {
+        TrackingCategoryID: "cat-1",
+        Name: "Region",
+        Status: "ACTIVE",
+        Options: [{ TrackingOptionID: "r1", Name: "North", Status: "ACTIVE" }],
+      },
+      {
+        TrackingCategoryID: "cat-2",
+        Name: "Project",
+        Status: "ACTIVE",
+        Options: [
+          {
+            TrackingOptionID: "o1",
+            Name: " P-6031 LeMans - Plow Platform ",
+            Status: "ACTIVE",
+          },
+          { TrackingOptionID: "o2", Name: "P-5900 Old Job", Status: "ARCHIVED" },
+          { TrackingOptionID: "o3", Name: "  ", Status: "ACTIVE" },
+        ],
+      },
+    ],
+  };
+
+  it("returns the project category's options with id, name and status", () => {
+    expect(parseTrackingOptions(response, "Project")).toEqual([
+      { id: "o1", name: "P-6031 LeMans - Plow Platform", status: "active" },
+      { id: "o2", name: "P-5900 Old Job", status: "archived" },
+    ]);
+  });
+
+  it("matches the category name loosely on case", () => {
+    expect(parseTrackingOptions(response, "project")).toHaveLength(2);
+  });
+
+  it("throws when the category is missing, instead of returning no projects", () => {
+    expect(() => parseTrackingOptions(response, "Job")).toThrow(
+      /no active tracking category named "Job"/,
+    );
+    expect(() => parseTrackingOptions({}, "Project")).toThrow(/Found: none/);
   });
 });

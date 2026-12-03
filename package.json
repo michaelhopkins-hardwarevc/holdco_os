@@ -23,7 +23,8 @@
     "xero:crosswalk": "tsx scripts/backfill-xero-crosswalk.ts",
     "xero:options": "tsx scripts/xero-create-tracking-options.ts",
     "xero:invoice": "tsx scripts/xero-push-invoice.ts",
-    "xero:rename": "tsx scripts/xero-rename-tracking-options.ts"
+    "xero:rename": "tsx scripts/xero-rename-tracking-options.ts",
+    "xero:projects": "tsx scripts/xero-sync-projects.ts"
   },
   "dependencies": {
     "@base-ui/react": "^1.6.0",

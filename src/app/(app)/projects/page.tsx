@@ -1,20 +1,5 @@
 import Link from "next/link";
-import { Button } from "@/components/ui/button";
-import {
-  Card,
-  CardContent,
-  CardHeader,
-  CardTitle,
-} from "@/components/ui/card";
-import { Input } from "@/components/ui/input";
-import { Label } from "@/components/ui/label";
-import {
-  Select,
-  SelectContent,
-  SelectItem,
-  SelectTrigger,
-  SelectValue,
-} from "@/components/ui/select";
+import { buttonVariants } from "@/components/ui/button";
 import {
   Table,
   TableBody,
@@ -26,12 +11,10 @@ import {
 import { PageHeader } from "@/components/brand";
 import { ExportCsvButton } from "@/components/export-csv-button";
 import { runWithUser } from "@/db/rls";
-import { projectStatus, projectType } from "@/db/schema";
-import { createProject } from "@/lib/actions/projects";
 import { MANAGER_ROLES, requireActiveEntity } from "@/lib/auth";
 import { formatCents } from "@/lib/money";
 import { projectProfitability } from "@/lib/reports-db";
-import { listClients, listEntityMembers, listProjects } from "@/lib/queries";
+import { listProjects } from "@/lib/queries";
 
 const TYPE_LABEL: Record<string, string> = {
   time_materials: "T & M",
@@ -45,12 +28,10 @@ export default async function ProjectsPage() {
   const { ctx, active } = await requireActiveEntity();
   const canManage = MANAGER_ROLES.includes(active.role);
 
-  const { projects, clients, members, profit } = await runWithUser(
+  const { projects, profit } = await runWithUser(
     ctx.authUser.id,
     async (tx) => ({
       projects: await listProjects(tx, active.entityId),
-      clients: await listClients(tx, active.entityId),
-      members: await listEntityMembers(tx, active.entityId),
       profit: await projectProfitability(tx, active.entityId),
     }),
   );
@@ -71,7 +52,19 @@ export default async function ProjectsPage() {
         eyebrow="projects"
         title="Projects"
         blurb={`${active.entityName} · engagements and their burn against budget.`}
-        actions={<ExportCsvButton type="projects" entityId={active.entityId} />}
+        actions={
+          <>
+            {canManage && (
+              <Link
+                href="/projects/sync"
+                className={buttonVariants({ size: "sm" })}
+              >
+                Sync from Xero
+              </Link>
+            )}
+            <ExportCsvButton type="projects" entityId={active.entityId} />
+          </>
+        }
       />
 
       <Table>
@@ -90,7 +83,7 @@ export default async function ProjectsPage() {
           {projects.length === 0 ? (
             <TableRow>
               <TableCell colSpan={7} className="text-alum-2">
-                No projects yet.
+                No projects yet. Use Sync from Xero to bring them in.
               </TableCell>
             </TableRow>
           ) : (
@@ -134,109 +127,13 @@ export default async function ProjectsPage() {
         </TableBody>
       </Table>
 
-      {canManage &&
-        (clients.length === 0 ? (
-          <p className="text-sm text-muted-foreground">
-            Create a client first, then you can add projects.
-          </p>
-        ) : (
-          <Card className="max-w-lg">
-            <CardHeader>
-              <CardTitle>New project</CardTitle>
-            </CardHeader>
-            <CardContent>
-              <form action={createProject} className="flex flex-col gap-4">
-                <input type="hidden" name="entityId" value={active.entityId} />
-                <div className="flex flex-col gap-2">
-                  <Label>Client</Label>
-                  <Select name="clientId" defaultValue={clients[0].id}>
-                    <SelectTrigger>
-                      <SelectValue />
-                    </SelectTrigger>
-                    <SelectContent>
-                      {clients.map((c) => (
-                        <SelectItem key={c.id} value={c.id}>
-                          {c.name}
-                        </SelectItem>
-                      ))}
-                    </SelectContent>
-                  </Select>
-                </div>
-                <div className="grid grid-cols-2 gap-3">
-                  <div className="flex flex-col gap-2">
-                    <Label htmlFor="code">Code</Label>
-                    <Input id="code" name="code" required placeholder="P-1001" />
-                  </div>
-                  <div className="flex flex-col gap-2">
-                    <Label htmlFor="name">Name</Label>
-                    <Input id="name" name="name" required />
-                  </div>
-                </div>
-                <div className="grid grid-cols-2 gap-3">
-                  <div className="flex flex-col gap-2">
-                    <Label>Type</Label>
-                    <Select name="type" defaultValue="time_materials">
-                      <SelectTrigger>
-                        <SelectValue />
-                      </SelectTrigger>
-                      <SelectContent>
-                        {projectType.enumValues.map((t) => (
-                          <SelectItem key={t} value={t}>
-                            {t}
-                          </SelectItem>
-                        ))}
-                      </SelectContent>
-                    </Select>
-                  </div>
-                  <div className="flex flex-col gap-2">
-                    <Label>Status</Label>
-                    <Select name="status" defaultValue="active">
-                      <SelectTrigger>
-                        <SelectValue />
-                      </SelectTrigger>
-                      <SelectContent>
-                        {projectStatus.enumValues.map((s) => (
-                          <SelectItem key={s} value={s}>
-                            {s}
-                          </SelectItem>
-                        ))}
-                      </SelectContent>
-                    </Select>
-                  </div>
-                </div>
-                <div className="grid grid-cols-2 gap-3">
-                  <div className="flex flex-col gap-2">
-                    <Label htmlFor="contractValue">Contract value ($)</Label>
-                    <Input
-                      id="contractValue"
-                      name="contractValue"
-                      inputMode="decimal"
-                      placeholder="125000"
-                    />
-                  </div>
-                  <div className="flex flex-col gap-2">
-                    <Label>Project manager</Label>
-                    <Select name="projectManagerId">
-                      <SelectTrigger>
-                        <SelectValue placeholder="Unassigned" />
-                      </SelectTrigger>
-                      <SelectContent>
-                        {members.map((m) => (
-                          <SelectItem key={m.userId} value={m.userId}>
-                            {m.name}
-                          </SelectItem>
-                        ))}
-                      </SelectContent>
-                    </Select>
-                  </div>
-                </div>
-                <Button type="submit" className="w-fit">
-                  Create project
-                </Button>
-              </form>
-            </CardContent>
-          </Card>
-        ))}
+      <p className="max-w-[80ch] text-[13px] text-alum-2">
+        Projects come from Xero. To add one, add it to the Project tracking
+        category in Xero with a name such as{" "}
+        <span className="font-mono text-bone">P-6042 Client - Job name</span>
+        {canManage ? ", then use Sync from Xero." : ", then ask a manager to sync."}{" "}
+        Closed projects stay on this list and out of the timesheet.
+      </p>
     </div>
   );
 }

@@ -214,6 +214,25 @@ docs/DECISIONS.md  # short notes on non-obvious choices
 Non-obvious engineering choices are logged in
 [`docs/DECISIONS.md`](./docs/DECISIONS.md).
 
+## Where projects come from (Dec 2026)
+
+Xero is the master list of projects. Each option on the Xero `Project`
+tracking category is one project, named `P-6042 Client - Job name`.
+
+- **To add a project:** add the option in Xero (Accounting, Advanced, Tracking
+  categories, Project). Then open Projects, click **Sync from Xero**, read the
+  preview, and click **Apply**.
+- **To rename or renumber one:** change the option in Xero and sync again.
+- **To retire one:** archive the option in Xero and sync. The project closes
+  here and keeps its history.
+- The number and name are read-only in the app. Client, type, status, contract
+  value, phases and budgets are edited on the project page.
+- Closed projects stay on the Projects list and out of the Timesheet,
+  Assignments and Queue pickers.
+
+A developer can run the same sync from the command line: `npm run
+xero:projects` (dry run) and `npm run xero:projects -- --apply`.
+
 ## How time reaches Xero now (Sept 2026 re-plan)
 
 HoldCo OS is the time-and-effort ledger between the systems where work happens

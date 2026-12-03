@@ -92,6 +92,9 @@ function fakeProvider() {
       calls.push(d);
       return { externalId: "XERO-INV-1", status: "DRAFT" };
     },
+    async listTrackingOptions() {
+      return [];
+    },
   };
   return { provider, calls };
 }

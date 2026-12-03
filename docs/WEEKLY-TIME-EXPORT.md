@@ -38,8 +38,8 @@ rows with no matching `expected` row.
 | Week Start, Week Ending | Monday and Sunday, `YYYY-MM-DD` |
 | Person | Resource name |
 | Date | See the table above |
-| Program Code | Project code, or the indirect code for indirect time |
-| Program | Project name, or the indirect code's description |
+| Program Code | Project number, or the indirect code for indirect time. Since December 2, 2026 the number is the Xero one (`P-6031`), because Xero is the master list of projects |
+| Program | Project name as Xero has it, client first (`LeMans - Plow Platform`), or the indirect code's description |
 | Client | Blank for indirect time |
 | Phase | Blank for indirect time |
 | Charge Type | `project` or `indirect` |
