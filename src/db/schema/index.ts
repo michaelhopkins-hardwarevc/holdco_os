@@ -7,3 +7,4 @@ export * from "./later";
 export * from "./signals";
 export * from "./crosswalks";
 export * from "./activity";
+export * from "./assignments";

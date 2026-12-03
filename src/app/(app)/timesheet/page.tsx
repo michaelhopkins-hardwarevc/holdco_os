@@ -23,6 +23,7 @@ import {
   saveEntryDetail,
   submitWeek,
 } from "@/lib/actions/timesheet";
+import { listAssignmentsForWeek } from "@/lib/assignments-db";
 import { MANAGER_ROLES, requireActiveEntity } from "@/lib/auth";
 import { getOutlookConnection } from "@/lib/integrations/outlook-store";
 import {
@@ -105,6 +106,7 @@ export default async function TimesheetPage({
         week.start,
         week.end,
       ),
+      plan: await listAssignmentsForWeek(tx, active.entityId, week.start, res.id),
       projects: await listProjects(tx, active.entityId),
       phases: await listEntityPhases(tx, active.entityId),
       codes: await listIndirectCodes(tx, active.entityId, { activeOnly: true }),
@@ -149,6 +151,7 @@ export default async function TimesheetPage({
     signals,
     evidence,
     teamResources,
+    plan,
   } =
     data;
   const isOwn = res.userId === ctx.appUser.id;
@@ -160,7 +163,7 @@ export default async function TimesheetPage({
   const gridKey = `${week.start}|${entries
     .map((e) => `${e.id}:${e.hours}:${e.status}`)
     .sort()
-    .join(",")}`;
+    .join(",")}|${plan.map((a) => `${a.id}:${a.expectedHours}`).join(",")}`;
 
   // The connected-tool trail, grouped under the entry it produced, so a daily
   // note shows the meetings/emails/board items behind it instead of standing
@@ -275,6 +278,30 @@ export default async function TimesheetPage({
       rowMap.set(key, row);
     }
     row.hours[e.workDate] = (row.hours[e.workDate] ?? 0) + Number(e.hours);
+  }
+
+  // The week's plan (time tracker MVP). Every assigned program phase gets a
+  // row even before any time is logged, so the person answers the plan rather
+  // than starting from a blank sheet. `planned` carries the expected hours the
+  // grid shows beside what is logged.
+  const planned: Record<string, { hours: number; scopeRef: string | null }> = {};
+  for (const a of plan) {
+    const key = `project:${a.projectId}:${a.phaseId}`;
+    planned[key] = { hours: Number(a.expectedHours), scopeRef: a.scopeRef };
+    if (!rowMap.has(key)) {
+      rowMap.set(key, {
+        key,
+        label: `${a.projectCode} · ${a.phaseName}`,
+        chargeType: "project",
+        projectId: a.projectId,
+        phaseId: a.phaseId,
+        indirectCodeId: null,
+        hours: {},
+        billRate: res.billRate,
+        costRate: res.costRate,
+        billable: a.billable,
+      });
+    }
   }
 
   const rows = [...rowMap.values()];
@@ -537,6 +564,7 @@ export default async function TimesheetPage({
         resourceBillRate={res.billRate}
         resourceCostRate={res.costRate}
         initialRows={rows}
+        planned={planned}
         projects={projects.map((p) => ({
           id: p.id,
           code: p.code,

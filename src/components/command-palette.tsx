@@ -15,6 +15,7 @@ type Command = {
 const NAV: { label: string; href: string }[] = [
   { label: "Dashboard", href: "/dashboard" },
   { label: "Timesheet", href: "/timesheet" },
+  { label: "Assignments (weekly plan)", href: "/assignments" },
   { label: "Approvals", href: "/approvals" },
   { label: "Expenses", href: "/expenses" },
   { label: "Projects", href: "/projects" },

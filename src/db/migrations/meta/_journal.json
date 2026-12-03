@@ -127,6 +127,20 @@
       "when": 1788669186608,
       "tag": "0017_source_ref_rule_rls",
       "breakpoints": true
+    },
+    {
+      "idx": 18,
+      "version": "7",
+      "when": 1796190136293,
+      "tag": "0018_assignment",
+      "breakpoints": true
+    },
+    {
+      "idx": 19,
+      "version": "7",
+      "when": 1796190146057,
+      "tag": "0019_assignment_rls",
+      "breakpoints": true
     }
   ]
 }
