@@ -26,7 +26,7 @@ import {
 import { ExportCsvButton } from "@/components/export-csv-button";
 import { runWithUser } from "@/db/rls";
 import { generateInvoice } from "@/lib/actions/invoices";
-import { MANAGER_ROLES, requireActiveEntity } from "@/lib/auth";
+import { MANAGER_ROLES, requireMoneyAccess } from "@/lib/auth";
 import { computeWip } from "@/lib/invoicing-db";
 import { formatCents } from "@/lib/money";
 import { listInvoices, listProjects } from "@/lib/queries";
@@ -51,7 +51,7 @@ function StatusBadge({ status }: { status: string }) {
 }
 
 export default async function InvoicesPage() {
-  const { ctx, active } = await requireActiveEntity();
+  const { ctx, active } = await requireMoneyAccess();
   const canManage = MANAGER_ROLES.includes(active.role);
   const { invoices, projects, wip } = await runWithUser(
     ctx.authUser.id,

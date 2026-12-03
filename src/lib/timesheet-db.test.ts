@@ -99,6 +99,40 @@ async function setup() {
 }
 
 describe("applyTimesheet", () => {
+  it("keeps an overridden rate when a later save carries no rates", async () => {
+    // An admin sets a special rate on a row. The person then saves their week
+    // from a grid that never receives rates. The override must survive.
+    const s = await setup();
+    const cell = {
+      chargeType: "project" as const,
+      projectId: s.projectId,
+      phaseId: s.phaseId,
+      date: "2026-07-27",
+    };
+    await applyTimesheet(db, s.actor, s.rates, {
+      entityId: s.entityId,
+      resourceId: s.resourceId,
+      weekStart: WEEK_START,
+      cells: [{ ...cell, hours: 2, billRate: 50000, costRate: 10000 }],
+    });
+    await applyTimesheet(db, s.actor, s.rates, {
+      entityId: s.entityId,
+      resourceId: s.resourceId,
+      weekStart: WEEK_START,
+      cells: [{ ...cell, hours: 3 }],
+    });
+
+    const [row] = await db
+      .select()
+      .from(timeEntry)
+      .where(eq(timeEntry.resourceId, s.resourceId));
+    expect(Number(row.hours)).toBe(3);
+    expect(row.billRate).toBe(50000);
+    expect(row.costRate).toBe(10000);
+    expect(row.billableAmount).toBe(150000);
+    expect(row.costAmount).toBe(30000);
+  });
+
   it("computes billable/cost amounts; indirect never bills", async () => {
     const s = await setup();
     await applyTimesheet(db, s.actor, s.rates, {

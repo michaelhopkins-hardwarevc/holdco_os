@@ -7,7 +7,13 @@ import type { DateRange } from "@/lib/reports-db";
 export async function resolveReportRequest(
   request: NextRequest,
 ): Promise<
-  | { ok: true; authUserId: string; entityId: string; range: DateRange }
+  | {
+      ok: true;
+      authUserId: string;
+      entityId: string;
+      role: string;
+      range: DateRange;
+    }
   | { ok: false; response: NextResponse }
 > {
   const ctx = await getContext();
@@ -27,8 +33,14 @@ export async function resolveReportRequest(
     ok: true,
     authUserId: ctx.authUser.id,
     entityId,
+    role,
     range: { from: url.searchParams.get("from"), to: url.searchParams.get("to") },
   };
+}
+
+/** The 403 for a CSV that carries rates or dollars. */
+export function moneyForbidden(): NextResponse {
+  return NextResponse.json({ error: "forbidden" }, { status: 403 });
 }
 
 export function csvResponse(csv: string, filename: string): NextResponse {

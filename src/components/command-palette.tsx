@@ -2,6 +2,7 @@
 
 import { useEffect, useMemo, useRef, useState } from "react";
 import { useRouter } from "next/navigation";
+import { canOpenNav } from "@/lib/access";
 import { selectEntity } from "@/lib/actions/active-entity";
 import type { MembershipInfo } from "@/lib/auth";
 
@@ -33,7 +34,13 @@ const NAV: { label: string; href: string }[] = [
   { label: "Account", href: "/account" },
 ];
 
-export function CommandPalette({ memberships }: { memberships: MembershipInfo[] }) {
+export function CommandPalette({
+  memberships,
+  role,
+}: {
+  memberships: MembershipInfo[];
+  role: string;
+}) {
   const router = useRouter();
   const [open, setOpen] = useState(false);
   const [q, setQ] = useState("");
@@ -71,7 +78,7 @@ export function CommandPalette({ memberships }: { memberships: MembershipInfo[] 
       setOpen(false);
       router.push(href);
     };
-    const nav: Command[] = NAV.map((n) => ({
+    const nav: Command[] = NAV.filter((n) => canOpenNav(n.href, role)).map((n) => ({
       kind: "GO",
       label: n.label,
       hint: n.href,
@@ -87,7 +94,7 @@ export function CommandPalette({ memberships }: { memberships: MembershipInfo[] 
       },
     }));
     return [...nav, ...entities];
-  }, [memberships, router]);
+  }, [memberships, role, router]);
 
   const filtered = useMemo(() => {
     const s = q.trim().toLowerCase();
