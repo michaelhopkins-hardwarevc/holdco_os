@@ -88,7 +88,9 @@ async function mapRefToProjectCrosswalk(
       ? "mondayBoardId"
       : parsed.kind === "hubspot_deal"
         ? "hubspotDealId"
-        : "sharepointFolder";
+        : parsed.kind === "miro_board"
+          ? "miroBoardId"
+          : "sharepointFolder";
   const all = await db
     .select()
     .from(crosswalkProject)

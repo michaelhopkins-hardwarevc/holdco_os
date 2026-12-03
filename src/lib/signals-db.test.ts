@@ -3,6 +3,7 @@ import { eq } from "drizzle-orm";
 import { afterEach, beforeEach, describe, expect, it } from "vitest";
 import {
   client,
+  crosswalkProject,
   entity,
   indirectCode,
   organization,
@@ -11,6 +12,7 @@ import {
   resource,
   signal,
   signalRule,
+  sourceRefRule,
   timeEntry,
 } from "@/db/schema";
 import { createTestDb, type TestDb } from "@/db/test-helpers";
@@ -390,5 +392,39 @@ describe("acceptSignal notes", () => {
       .where(eq(timeEntry.id, id1!));
     expect(Number(entry.hours)).toBe(3);
     expect(entry.notes).toBe("Standup");
+  });
+});
+
+describe("acceptSignal, what a confirmed block teaches", () => {
+  it("does not bind a Miro board to the project a person confirmed", async () => {
+    const s = await setup();
+    const sig = await makeSignal(s, {
+      provider: "activity",
+      chargeType: "project",
+      projectId: s.proj.id,
+      proposedHours: "1.50",
+      evidence: '3 minutes of Miro edits · "sprint planning"',
+      learnHints: ["miro_board:shared-board"],
+    });
+    const entryId = await acceptSignal(db, s.actor, s.rates, sig);
+    // The time still posts.
+    expect(entryId).not.toBeNull();
+    // Nothing is remembered about the board.
+    expect(await db.select().from(sourceRefRule)).toHaveLength(0);
+    expect(await db.select().from(crosswalkProject)).toHaveLength(0);
+  });
+
+  it("still learns the other sources on the same block", async () => {
+    const s = await setup();
+    const sig = await makeSignal(s, {
+      provider: "activity",
+      chargeType: "project",
+      projectId: s.proj.id,
+      proposedHours: "1.50",
+      learnHints: ["monday_board:777", "miro_board:shared-board"],
+    });
+    await acceptSignal(db, s.actor, s.rates, sig);
+    const rules = await db.select().from(sourceRefRule);
+    expect(rules.map((r) => r.sourceRef)).toEqual(["monday_board:777"]);
   });
 });

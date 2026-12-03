@@ -29,6 +29,7 @@ export type ProjectCrosswalk = {
   mondayBoardId: string | null;
   sharepointFolder: string | null;
   hubspotDealId: string | null;
+  miroBoardId?: string | null;
 };
 
 export type Crosswalks = {
@@ -44,6 +45,7 @@ export type WorkEvent = {
   sourceUserId: string;
   mondayBoardId?: string | null;
   hubspotDealId?: string | null;
+  miroBoardId?: string | null;
   sharepointFolder?: string | null;
   // The counterparty on an email/meeting, used to reach a client when no
   // project id is present.
@@ -105,7 +107,12 @@ function resolveProject(
     const row = projects.find((p) => p.hubspotDealId === event.hubspotDealId);
     if (row) return { row, confidence: "high", matchedBy: "hubspot_deal" };
   }
-  // 3. SharePoint folder — exact folder is High, a prefix match is Med.
+  // 3. Miro board id: a board a manager mapped to this project.
+  if (event.miroBoardId) {
+    const row = projects.find((p) => p.miroBoardId === event.miroBoardId);
+    if (row) return { row, confidence: "high", matchedBy: "miro_board" };
+  }
+  // 4. SharePoint folder: exact folder is High, a prefix match is Med.
   if (event.sharepointFolder) {
     const folder = normalizeFolder(event.sharepointFolder);
     const exact = projects.find(

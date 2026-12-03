@@ -458,6 +458,7 @@ export async function seed(db: SeedDb) {
         projectId: projects[0].id,
         clientId: clients[0].id,
         mondayBoardId: "monday-board-6041",
+        miroBoardId: "miro-board-6041",
         sharepointFolder: "/clients/microlumix/germpass",
         hubspotDealId: "hs-deal-6041",
         xeroTrackingOption: "P-6041 GermPass",

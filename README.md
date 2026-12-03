@@ -192,6 +192,31 @@ Tokens live only in `source_connection`, which is readable by the server-role
 connection only (never through the API), and are AES-256-GCM encrypted with
 `TOKEN_ENCRYPTION_KEY`.
 
+### Signals: connect Miro (one-time setup)
+
+Board edits by our people become proposed time on their timesheets. The app
+reads which board, who, and when. It never keeps what is on a board.
+
+**1.** In Vercel, open the project, then **Settings → Environment Variables**.
+Add `MIRO_API_TOKEN` with the same value that is in `.env.local`, for
+Production and Preview. Redeploy.
+
+**2.** In the app, open **Crosswalks**. In the **Miro** panel, pick each person
+under "Person in Miro", pick who they are here, and press **Match person**.
+Only matched people are read.
+
+**3.** In the same panel, pick a board, pick its project, and press **Match
+board**. Leave a board that several projects share (a sprint board) unmatched:
+its edits still arrive, and each person picks the project when confirming.
+
+**4.** Open **Connections** and press **Sync now**. With Miro connected this can
+take up to two minutes, because Miro has no "changed since" filter and each
+edited board is read whole. The nightly run does the same thing by itself.
+
+Success looks like: the Sources table on Connections shows Miro as connected
+with a count of events, and the matched person sees a line such as
+`14 minutes of Miro edits · "MicroLumix"` in Signals on their timesheet.
+
 ## Project layout
 
 ```
@@ -241,8 +266,9 @@ confirmed billable time becomes a draft invoice in Xero.
 
 1. **Capture** runs nightly for every entity (`/api/capture/sync`, Vercel cron)
    and on demand from Connections → Sync now. Sources: each connected Microsoft
-   365 mailbox (sent mail + calendar), Monday (`MONDAY_API_TOKEN`) and HubSpot
-   (`HUBSPOT_SERVICE_KEY`). Read-only. Looks back 7 days; re-syncs are safe.
+   365 mailbox (sent mail + calendar), Monday (`MONDAY_API_TOKEN`), HubSpot
+   (`HUBSPOT_SERVICE_KEY`) and Miro (`MIRO_API_TOKEN`). Read-only. Looks back
+   7 days (Miro 2 days); re-syncs are safe.
 2. **Resolve** attributes each event to a person and a project via the
    crosswalks (`/crosswalks`). Connecting Outlook registers your Microsoft
    identity automatically. Anything the crosswalks cannot place shows up in the
