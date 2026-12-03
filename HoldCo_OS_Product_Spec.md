@@ -102,7 +102,7 @@ Phases 2–5 are **scaffolded** in the data model now (Section 6.4) so the schem
 | UI | **Tailwind CSS + shadcn/ui** | Clean, accessible components; fast to build; consistent look. |
 | Database | **PostgreSQL via Supabase** | Managed Postgres + Auth + Storage + row-level security in one dashboard. No servers to run. |
 | ORM / migrations | **Drizzle ORM** | Type-safe schema; migration files are readable and versioned. |
-| Auth | **Supabase Auth** (email + Google SSO) | Built in; roles enforced with row-level security. |
+| Auth | **Supabase Auth** (email + Microsoft SSO; changed from Google on December 3, 2026) | Built in; roles enforced with row-level security. |
 | Background jobs | **Vercel Cron + Route Handlers** | Scheduled syncs (e.g., nightly QBO pull) without extra infra. |
 | Hosting | **Vercel** (app) + **Supabase** (data) | Both have simple dashboards a non-engineer can manage; cheap at this scale. |
 | Email | **Resend** | Invoices, invites, notifications. |
