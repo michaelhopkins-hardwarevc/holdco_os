@@ -1,0 +1,53 @@
+name: CI
+
+# Runs the typecheck, the linter and the unit tests on every pull request and
+# on every push to main. Before this file existed, the only checks on a pull
+# request were the Vercel deployment checks, which prove the preview built and
+# nothing else.
+#
+# No secrets are needed: the Vitest suite runs against an in-process Postgres
+# (PGlite). Playwright e2e is deliberately not part of this workflow.
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+# The job only reads the code. It never writes to the repository.
+permissions:
+  contents: read
+
+# A new push to the same pull request cancels the run it replaces. Runs on
+# main are never cancelled, so every merged commit gets a full result.
+concurrency:
+  group: ci-${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+
+jobs:
+  checks:
+    name: Typecheck, lint, unit tests
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - name: Check out the code
+        uses: actions/checkout@v7
+
+      # The repo states no Node version (no "engines" in package.json, no
+      # .nvmrc, nothing in vercel.json), so this pins the current LTS line.
+      - name: Set up Node
+        uses: actions/setup-node@v7
+        with:
+          node-version: 26
+          cache: npm
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Typecheck
+        run: npm run typecheck
+
+      - name: Lint
+        run: npm run lint
+
+      - name: Unit tests
+        run: npm test
