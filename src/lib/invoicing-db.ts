@@ -413,7 +413,7 @@ export async function voidInvoice(
 // These two run under the caller's login as well as on the server's own
 // connection, so they read dollars the way every read does: time amounts from
 // the time_entry_money view, expenses and invoices under their owner-and-admin
-// row policy (migration 0021). For anyone else both come back as zero.
+// row policy (migration 0022). For anyone else both come back as zero.
 
 export async function computeWip(
   db: QueryDb,

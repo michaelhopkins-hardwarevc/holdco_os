@@ -546,7 +546,7 @@ describe("assignment row-level security", () => {
     });
 
     // Hours only: a login cannot select the rate or value columns at all
-    // (migration 0021), so `select *` on this table is refused.
+    // (migration 0022), so `select *` on this table is refused.
     const hoursOnly = { expectedHours: assignment.expectedHours };
     const seen = await db.transaction(async (tx) => {
       await applyUserContext(tx, staffAuthId);

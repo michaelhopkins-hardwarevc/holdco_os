@@ -55,7 +55,7 @@ export type QueryDb = PgDatabase<
   ExtractTablesWithRelations<FullSchema>
 >;
 
-// --- Money columns (migration 0021) ----------------------------------------
+// --- Money columns (migration 0022) ----------------------------------------
 //
 // The database refuses a rate or dollar column of project, phase, resource,
 // time_entry and assignment to every login. A loader that wants one left-joins
@@ -761,6 +761,7 @@ export function listCrosswalkProjects(db: QueryDb, entityId: string) {
       clientName: client.name,
       mondayBoardId: crosswalkProject.mondayBoardId,
       hubspotDealId: crosswalkProject.hubspotDealId,
+      miroBoardId: crosswalkProject.miroBoardId,
       sharepointFolder: crosswalkProject.sharepointFolder,
       xeroTrackingOption: crosswalkProject.xeroTrackingOption,
     })

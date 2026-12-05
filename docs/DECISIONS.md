@@ -2,7 +2,7 @@
 
 Short notes on non-obvious choices. Newest first.
 
-## 2026-12-03: The database enforces the money rule (migration 0021)
+## 2026-12-03: The database enforces the money rule (migration 0022)
 
 Operator approval, December 3, 2026: column grants plus owner-only money views
 ("A plus C"). This closes the gap the entry below left open.
@@ -90,7 +90,7 @@ Operator approval, December 3, 2026: column grants plus owner-only money views
   setting it is a manager job. Only the rate inputs moved behind the money rule.
 - **The database was closed the same day.** This change alone left rates and
   amounts readable straight from the database by any entity member. Migration
-  0021 closes that. See the entry above.
+  0022 closes that. See the entry above.
 - **A guard test.** `lib/money-gate.test.ts` scans every screen file: one that
   formats money without asking the gate fails the suite.
 - **Project names lead.** `lib/labels.ts` renders a project as
@@ -102,6 +102,51 @@ Operator approval, December 3, 2026: column grants plus owner-only money views
 - **White-on-white lists.** The app is dark only but never said so to the
   browser, so native `<select>` lists drew white under near-white text.
   `color-scheme: dark` on `:root` fixes every native control at once.
+
+## 2026-12-03: Miro board edits become proposed time
+
+Ryan Hahn manages work on Miro boards. Michael chose (December 3, 2026) that
+edits there become Signals on the timesheet to confirm, the same way Outlook
+does. He approved three things with it: migration `0021_miro_source`, a new
+line on "What is not tracked", and matching Miro people in Crosswalks.
+
+- **Built as one more capture source** (`integrations/miro.ts`) feeding the
+  existing capture, draft and signal pipeline. No new tables. Migration 0021
+  adds `miro` to the `source_system` enum and `crosswalk_project.miro_board_id`.
+- **What is kept:** board id, board name, person, and the minute. Nothing
+  written or drawn on a board is stored, not even in `raw_payload`. A test
+  fails if item content ever reaches the captured events.
+- **One event per person, board and minute.** Pasting 200 items is one moment
+  of work, not 200. The minute is also the event's id, so a re-sync refreshes
+  the same row. A minute in which something new was made is a hard signal;
+  moving or changing things is soft. The evidence line counts minutes
+  ("14 minutes of Miro edits"), and Draft turns the first-to-last span into
+  proposed hours.
+- **Limits that come from Miro, not from us** (checked against the live
+  account). Miro keeps only the LAST change to each item, so repeat edits to
+  one item collapse, and hours are a coarse estimate that the person corrects
+  when confirming. There is no "changed since" filter and no newest-first
+  order, so a board edited in the window is read whole. The real project
+  boards hold 4,483 and 6,616 items; a full read is about 90 seconds. Full
+  edit history is Enterprise-only.
+- **So Miro looks back 2 days, not 7,** and the sync routes allow 300 seconds.
+  If a board cannot be read in time, the sync says so beside its errors
+  (the items missed would be the newest ones, so silence would hide the very
+  edits we want).
+- **A person confirming a block does NOT bind a Miro board to that project.**
+  Every other source learns from one confirmation ("tap once, never asks
+  twice"). A Miro board can hold several projects ("sprint planning" has a
+  frame per sprint, not per project), and one confirmation would have bound it
+  for everyone, for good. A manager maps a board on purpose instead, on
+  Crosswalks or in the Queue. Unmapped boards still arrive; the person picks
+  the project each time.
+- **Crosswalks matches by name.** The Miro panel lists the people and the 50
+  most recently edited boards by the names Miro shows, so nobody pastes an id.
+  Its "match board" action sets only the Miro board. The older project form
+  rewrites every column, which would blank a project's Xero link.
+- **Not done:** the timesheet's own intro sentence still lists only mail,
+  calendar, Monday and HubSpot (that file is being changed in another open
+  PR). The contract page is correct.
 
 ## 2026-12-02 — Xero is the master list of projects
 

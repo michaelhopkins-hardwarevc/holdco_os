@@ -145,7 +145,7 @@ export type ProjectBurn = {
  *
  * Owners and admins see the share of the fee consumed. Nobody else can: the
  * fee and the billed value are dollars, and the database does not give them
- * to any other role (migration 0021). They see the share of budgeted hours
+ * to any other role (migration 0022). They see the share of budgeted hours
  * logged instead, which is the same question in the unit they work in.
  */
 export function projectBurn(role: string, projects: BurnInput[]): ProjectBurn {

@@ -158,3 +158,24 @@ describe("learnFromAcceptance", () => {
     expect(rows[0].projectId).toBe(s.p1.id);
   });
 });
+
+describe("mapSourceRef, Miro board", () => {
+  it("a manager's Queue answer maps the board to the project and re-files its events", async () => {
+    const s = await setup();
+    await s.ev("mi-a", "miro_board:uXjVPL2jGxE=");
+    const out = await mapSourceRef(db, s.actor, s.ent.id, "miro_board:uXjVPL2jGxE=", {
+      kind: "project",
+      projectId: s.p1.id,
+    });
+    expect(out.mapped).toEqual(["miro_board:uXjVPL2jGxE="]);
+    expect(out.reResolved).toBe(1);
+    const [xw] = await db
+      .select()
+      .from(crosswalkProject)
+      .where(and(eq(crosswalkProject.entityId, s.ent.id), eq(crosswalkProject.projectId, s.p1.id)));
+    expect(xw.miroBoardId).toBe("uXjVPL2jGxE=");
+    // The board id never lands in another system's column.
+    expect(xw.sharepointFolder).toBeNull();
+    expect(xw.mondayBoardId).toBeNull();
+  });
+});

@@ -29,7 +29,7 @@ function timeInRange(entityId: string, range?: DateRange) {
 
 // Reusable SQL sums over time_entry. Hours are numeric; cents are integers.
 //
-// Dollars come from the time_entry_money view (migration 0021), which a query
+// Dollars come from the time_entry_money view (migration 0022), which a query
 // must join to use these sums. The view has rows only for an owner or admin
 // of the entity (or the server's own connection), so for anyone else every
 // dollar sum is 0 while the hour sums are unaffected.

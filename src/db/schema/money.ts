@@ -1,7 +1,7 @@
 import { integer, pgView, uuid } from "drizzle-orm/pg-core";
 
 // ---------------------------------------------------------------------------
-// The money views (migration 0021_money_privacy.sql).
+// The money views (migration 0022_money_privacy.sql).
 //
 // Only an owner or admin of an entity may read its rates and dollar amounts.
 // The login role cannot select those columns from resource, time_entry,

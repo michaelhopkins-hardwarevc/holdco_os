@@ -86,7 +86,7 @@ describe("projectBurn", () => {
     { code: "P3", name: "Lock", contractValue: 100000, pctFeeUsed: 10, actualHours: 45, budgetHours: 50 },
   ];
   // What the loader returns for anyone but an owner or admin: the database
-  // gives them no contract value and no billed value (migration 0021).
+  // gives them no contract value and no billed value (migration 0022).
   const withoutMoney = projects.map((p) => ({
     ...p,
     contractValue: null,
