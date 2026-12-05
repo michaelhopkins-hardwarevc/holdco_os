@@ -7,6 +7,7 @@ import type { RawActivity } from "@/lib/integrations/capture";
 import { graphCalendarSource } from "@/lib/integrations/graph-calendar";
 import { graphMailSource } from "@/lib/integrations/graph-mail";
 import { hubspotSource } from "@/lib/integrations/hubspot";
+import { miroSource } from "@/lib/integrations/miro";
 import { mondaySource } from "@/lib/integrations/monday";
 import type { QueryDb } from "@/lib/queries";
 
@@ -79,6 +80,13 @@ export type AssembleInput = {
   // Our people's Monday user ids — capture their activity across all boards.
   mondayMemberUserIds: string[];
   hubspotToken?: string | null;
+  miroToken?: string | null;
+  // Our people's Miro user ids: only their board edits are captured.
+  miroMemberUserIds?: string[];
+  // Miro reads whole boards, so it looks back a shorter time than the rest.
+  miroWindow?: CaptureWindow;
+  // Told when a source returned less than everything (a board read in part).
+  onWarning?: (message: string) => void;
   outlook: OutlookBinding[];
   internalDomains: string[];
 };
@@ -87,7 +95,8 @@ export type AssembleInput = {
  * Turn the available tokens/connections into bound fetchers for runCapture.
  * A source is included only when it can actually run: Monday needs a token AND
  * at least one of our people's user ids (to scope to our team's activity);
- * HubSpot needs its Service Key; Outlook adds one fetcher per connected mailbox.
+ * HubSpot needs its Service Key; Miro needs a token AND at least one of our
+ * people matched to a Miro user; Outlook adds one fetcher per connected mailbox.
  */
 export function assembleFetchers(input: AssembleInput): Fetcher[] {
   const w = input.window;
@@ -110,6 +119,20 @@ export function assembleFetchers(input: AssembleInput): Fetcher[] {
     fetchers.push({
       label: "hubspot",
       run: () => hubspotSource().fetch(token, w.startISO, w.endISO),
+    });
+  }
+  if (input.miroToken && (input.miroMemberUserIds?.length ?? 0) > 0) {
+    const token = input.miroToken;
+    const memberUserIds = input.miroMemberUserIds ?? [];
+    const mw = input.miroWindow ?? w;
+    fetchers.push({
+      label: "miro",
+      run: () =>
+        miroSource({ memberUserIds, onWarning: input.onWarning }).fetch(
+          token,
+          mw.startISO,
+          mw.endISO,
+        ),
     });
   }
   for (const o of input.outlook) {

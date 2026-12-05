@@ -53,8 +53,8 @@ export const activityEvent = pgTable(
     subject: text("subject"),
     counterparty: text("counterparty"), // e.g. the external email domain
     // The strongest external hint this event carried, as one token
-    // ("monday_board:123" | "hubspot_deal:456" | "email_domain:acme.com" |
-    // "sharepoint:/path"). A confirm-time correction maps this token to a
+    // ("monday_board:123" | "hubspot_deal:456" | "miro_board:uXj..." |
+    // "email_domain:acme.com" | "sharepoint:/path"). A confirm-time correction maps this token to a
     // project or client so the same pattern never asks twice.
     sourceRef: text("source_ref"),
     // The drafted signal this event was folded into (set by Draft). Plain uuid,

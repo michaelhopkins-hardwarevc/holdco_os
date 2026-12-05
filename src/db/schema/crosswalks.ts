@@ -110,8 +110,8 @@ export const crosswalkParty = pgTable(
   ],
 ).enableRLS();
 
-// Maps a project's external footprint (Monday board, SharePoint folder, HubSpot
-// deal, Xero tracking option) onto a project and the client it bills to (the
+// Maps a project's external footprint (Monday board, Miro board, SharePoint
+// folder, HubSpot deal, Xero tracking option) onto a project and the client it bills to (the
 // plan's crosswalk_project). A hard external id here is the strongest project
 // signal the resolver can find.
 export const crosswalkProject = pgTable(
@@ -133,6 +133,10 @@ export const crosswalkProject = pgTable(
     mondayBoardId: text("monday_board_id"),
     sharepointFolder: text("sharepoint_folder"),
     hubspotDealId: text("hubspot_deal_id"),
+    // The Miro board where this project's work is managed. One board maps to
+    // at most one project (lib/miro-db.ts keeps it so); a board shared by
+    // several projects is left unmapped and the person places each block.
+    miroBoardId: text("miro_board_id"),
     // The tracking-category option written to Xero on export (M4).
     xeroTrackingOption: text("xero_tracking_option"),
     // Xero's own id for that option. The option list is the master list of
