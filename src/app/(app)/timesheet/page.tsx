@@ -293,7 +293,13 @@ export default async function TimesheetPage({
         phaseId: e.phaseId,
         indirectCodeId: e.indirectCodeId,
         hours: {},
-        ...(showMoney ? { billRate: e.billRate, costRate: e.costRate } : {}),
+        // Money is null from the database for anyone but an owner or admin.
+        ...(showMoney
+          ? {
+              billRate: e.billRate ?? undefined,
+              costRate: e.costRate ?? undefined,
+            }
+          : {}),
         billable: e.billable,
       };
       rowMap.set(key, row);
@@ -322,7 +328,10 @@ export default async function TimesheetPage({
         indirectCodeId: null,
         hours: {},
         ...(showMoney
-          ? { billRate: res.billRate, costRate: res.costRate }
+          ? {
+              billRate: res.billRate ?? undefined,
+              costRate: res.costRate ?? undefined,
+            }
           : {}),
         billable: a.billable,
       });
@@ -591,8 +600,8 @@ export default async function TimesheetPage({
         editable={editable}
         canOverride={canOverride}
         showMoney={showMoney}
-        resourceBillRate={showMoney ? res.billRate : undefined}
-        resourceCostRate={showMoney ? res.costRate : undefined}
+        resourceBillRate={showMoney ? (res.billRate ?? undefined) : undefined}
+        resourceCostRate={showMoney ? (res.costRate ?? undefined) : undefined}
         initialRows={rows}
         planned={planned}
         projects={projects.map((p) => ({

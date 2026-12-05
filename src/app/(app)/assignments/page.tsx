@@ -84,6 +84,8 @@ export default async function AssignmentsPage({
     };
   });
 
+  // Rates are null from the database for anyone but an owner or admin. The
+  // hour comparison does not need them, and the value columns are not shown.
   const result = planVsActual(
     data.plan.map((a) => ({
       assignmentId: a.id,
@@ -91,14 +93,14 @@ export default async function AssignmentsPage({
       projectId: a.projectId,
       phaseId: a.phaseId,
       expectedHours: Number(a.expectedHours),
-      billRate: a.billRate,
+      billRate: a.billRate ?? 0,
     })),
     data.actuals.map((e) => ({
       resourceId: e.resourceId,
       projectId: e.projectId,
       phaseId: e.phaseId,
       hours: Number(e.hours),
-      billRate: e.billRate,
+      billRate: e.billRate ?? 0,
     })),
   );
   const lineById = new Map(result.lines.map((l) => [l.assignmentId, l]));

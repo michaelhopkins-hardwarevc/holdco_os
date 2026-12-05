@@ -140,6 +140,9 @@ The schema and seed are verified by `npm test` against an in-process Postgres
 - Row-level security scopes every read by `membership`: a user only sees rows
   for entities they belong to. Reads run through `runWithUser()`, which enforces
   RLS; privileged writes run behind role-checked server actions.
+- Rates and dollar amounts are readable by owners and admins of an entity
+  only, and the database enforces it (migration 0021). A read that needs money
+  joins a `<table>_money` view. See `docs/DECISIONS.md`, December 3, 2026.
 - To run locally with real auth: fill `.env.local` (see above), then
   `npm run dev` and open http://localhost:3000. You'll be redirected to
   `/login`.

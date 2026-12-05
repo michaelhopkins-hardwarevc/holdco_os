@@ -123,3 +123,47 @@ export function dashboardView(d: DashboardInput): DashboardView {
     burnTitle: "My projects",
   };
 }
+
+// --- Project burn -----------------------------------------------------------
+
+export type BurnInput = {
+  code: string;
+  name: string;
+  contractValue: number | null;
+  pctFeeUsed: number | null;
+  actualHours: number;
+  budgetHours: number | null;
+};
+
+export type ProjectBurn = {
+  basis: "fee" | "hours";
+  rows: { code: string; name: string; pct: number; figure: string }[];
+};
+
+/**
+ * How far along each project is, highest first.
+ *
+ * Owners and admins see the share of the fee consumed. Nobody else can: the
+ * fee and the billed value are dollars, and the database does not give them
+ * to any other role (migration 0021). They see the share of budgeted hours
+ * logged instead, which is the same question in the unit they work in.
+ */
+export function projectBurn(role: string, projects: BurnInput[]): ProjectBurn {
+  const byFee = canSeeMoney(role);
+  const rows = projects
+    .map((p) => {
+      let pct: number | null = null;
+      if (byFee) {
+        pct = p.contractValue && p.contractValue > 0 ? p.pctFeeUsed : null;
+      } else if (p.budgetHours && p.budgetHours > 0) {
+        // Guarded divide: a zero or missing hour budget has no burn to show.
+        pct = Math.round((p.actualHours / p.budgetHours) * 100);
+      }
+      return pct === null
+        ? null
+        : { code: p.code, name: p.name, pct, figure: `${pct}%` };
+    })
+    .filter((r): r is ProjectBurn["rows"][number] => r !== null)
+    .sort((a, b) => b.pct - a.pct);
+  return { basis: byFee ? "fee" : "hours", rows };
+}

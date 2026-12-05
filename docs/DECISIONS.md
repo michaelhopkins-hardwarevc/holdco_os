@@ -2,6 +2,72 @@
 
 Short notes on non-obvious choices. Newest first.
 
+## 2026-12-03: The database enforces the money rule (migration 0021)
+
+Operator approval, December 3, 2026: column grants plus owner-only money views
+("A plus C"). This closes the gap the entry below left open.
+
+- **Why the app rule was not enough.** Every login is the same Postgres role
+  (`authenticated`), and migration 0001 granted it SELECT on whole tables. Row
+  policies filter rows, not columns. A member with their own session token and
+  the public API key could read `resource.bill_rate` from the Supabase REST API.
+  The browser never does this (it uses Supabase for sign-in and file storage
+  only), but nothing stopped it.
+- **Shared tables: column grants.** On `resource`, `time_entry`, `assignment`,
+  `project` and `phase` the login role keeps SELECT on every column except the
+  rates and dollar amounts. Selecting one of those, or `select *`, is refused
+  for every login, owners included.
+- **Money is read through five views.** `resource_money`, `time_entry_money`,
+  `assignment_money`, `project_money`, `phase_money`. Each returns a row only
+  where the caller is owner or admin of the row's entity
+  (`app_money_entity_ids()`). Loaders left-join the view on `id`, so a
+  non-admin gets the row with null money and the page still loads. The views
+  are read-only for logins and closed to visitors who are not signed in.
+- **One loader, two connections.** The views also return every row to a caller
+  who could read the column directly, which is the server's own connection.
+  Without that, a loader shared by a page and a server job would silently
+  return blanks on the server side.
+- **Money-only tables: role-aware row policy.** `invoice`, `invoice_line`,
+  `payment`, `expense` and `rate_override` are readable by owners and admins of
+  the entity only. A staff member cannot read an expense row, their own
+  included. The app already answers 404 on those pages for them.
+- **The rule is per entity.** Admin in one entity and staff in another sees
+  money for the first only.
+- **New columns are closed by default.** A column added to one of the five
+  shared tables is not readable by a login until a migration grants it.
+  `db/money-privacy.test.ts` fails with the table and column name when a grant
+  is missing, and when the database's role list drifts from `MONEY_ROLE_NAMES`.
+- **Rule for new reads.** Never select a rate or dollar column of those five
+  tables from the base table in a read. Join the money view
+  (`db/schema/money.ts`; the column sets at the top of `lib/queries.ts` show
+  the pattern). Writes run on the server's connection and are unaffected.
+- **Dollar sums are 0, not an error, for a non-admin.** `projectProfitability`,
+  `firmDashboard`, `openWipByClient` and `computeWip` still run for any member:
+  hours are real, dollar sums are 0, contract values and dollar budgets are
+  null. Pages hide those figures already.
+- **Dashboard burn is in hours for non-admins.** Percent of fee is made of
+  dollars, so a manager or staff dashboard can no longer compute it. Their burn
+  panel and "needs attention" list now show percent of budgeted hours
+  (`projectBurn` in `lib/dashboard-view.ts`). Owners and admins still see
+  percent of fee. On the Projects list, a project with no hour budget shows a
+  dash for a non-admin instead of a fee percentage.
+- **"Security definer view" warnings are expected.** Supabase's advisor will
+  flag the five views. They are meant to read with their owner's rights: the
+  login role cannot read the columns itself, so the view's WHERE clause is the
+  only door. They are `security_barrier` views.
+- **Not verified from here: production grants.** Supabase can also grant new
+  tables to the logged-out role (`anon`) by default. The migration revokes
+  from `anon` as well as `authenticated`. Check
+  `information_schema.role_table_grants` for the five tables before and after
+  applying it.
+- **Ship the code and the migration together.** The old loaders are refused
+  once the grants are revoked, and the new loaders need the views. Apply the
+  migration as the new build goes live, at a quiet hour. Pages that read the
+  five shared tables fail during any gap between the two.
+- **Not changed.** INSERT, UPDATE and DELETE privileges. Row-level security
+  already blocks them for logins (there are no write policies), and all writes
+  go through role-checked server actions.
+
 ## 2026-12-03: Only owners and admins see rates or dollars
 
 - **One rule, one place.** `lib/access.ts` holds `canSeeMoney(role)`: owner and
@@ -22,12 +88,9 @@ Short notes on non-obvious choices. Newest first.
   override survives the person's next save.
 - **Managers keep the Billable checkbox.** Billable is not a dollar figure, and
   setting it is a manager job. Only the rate inputs moved behind the money rule.
-- **Not closed by this change: the database.** RLS still lets any entity member
-  read `resource.bill_rate` and the amount columns, because policies are row
-  level, not column level. The app never offers that data to a non-admin now,
-  but a member with their own session token and the public API key could still
-  query it directly. Closing that needs a migration (column grants or a
-  rate-free view), which is a decision for the operator.
+- **The database was closed the same day.** This change alone left rates and
+  amounts readable straight from the database by any entity member. Migration
+  0021 closes that. See the entry above.
 - **A guard test.** `lib/money-gate.test.ts` scans every screen file: one that
   formats money without asking the gate fails the suite.
 - **Project names lead.** `lib/labels.ts` renders a project as

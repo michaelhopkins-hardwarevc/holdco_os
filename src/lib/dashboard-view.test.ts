@@ -1,5 +1,9 @@
 import { describe, expect, it } from "vitest";
-import { type DashboardInput, dashboardView } from "@/lib/dashboard-view";
+import {
+  type DashboardInput,
+  dashboardView,
+  projectBurn,
+} from "@/lib/dashboard-view";
 
 const base: Omit<DashboardInput, "role"> = {
   entityName: "Brooks Stevens",
@@ -71,5 +75,49 @@ describe("dashboardView", () => {
       week: { ...base.week, billableHours: 0 },
     });
     expect(v.stats.find((s) => s.label === "Effective rate")!.value).toBe("—");
+  });
+});
+
+describe("projectBurn", () => {
+  const projects = [
+    { code: "P1", name: "Plow", contractValue: 500000, pctFeeUsed: 92.5, actualHours: 30, budgetHours: 40 },
+    // Time and materials: no fee and no hour budget.
+    { code: "P2", name: "Lamp", contractValue: null, pctFeeUsed: null, actualHours: 10, budgetHours: null },
+    { code: "P3", name: "Lock", contractValue: 100000, pctFeeUsed: 10, actualHours: 45, budgetHours: 50 },
+  ];
+  // What the loader returns for anyone but an owner or admin: the database
+  // gives them no contract value and no billed value (migration 0021).
+  const withoutMoney = projects.map((p) => ({
+    ...p,
+    contractValue: null,
+    pctFeeUsed: null,
+  }));
+
+  it("an owner sees percent of fee, highest first", () => {
+    expect(projectBurn("owner", projects)).toEqual({
+      basis: "fee",
+      rows: [
+        { code: "P1", name: "Plow", pct: 92.5, figure: "92.5%" },
+        { code: "P3", name: "Lock", pct: 10, figure: "10%" },
+      ],
+    });
+  });
+
+  it("a manager or staff member sees percent of budgeted hours instead", () => {
+    for (const role of ["manager", "staff"]) {
+      expect(projectBurn(role, withoutMoney)).toEqual({
+        basis: "hours",
+        rows: [
+          { code: "P3", name: "Lock", pct: 90, figure: "90%" },
+          { code: "P1", name: "Plow", pct: 75, figure: "75%" },
+        ],
+      });
+    }
+  });
+
+  it("never divides by a zero hour budget", () => {
+    expect(
+      projectBurn("manager", [{ ...withoutMoney[0], budgetHours: 0 }]).rows,
+    ).toEqual([]);
   });
 });

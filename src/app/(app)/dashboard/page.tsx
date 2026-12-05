@@ -11,7 +11,7 @@ import {
   projectProfitability,
   utilizationByResource,
 } from "@/lib/reports-db";
-import { dashboardView } from "@/lib/dashboard-view";
+import { dashboardView, projectBurn } from "@/lib/dashboard-view";
 import {
   getResourceForUser,
   listOpenSignals,
@@ -107,23 +107,18 @@ export default async function DashboardPage() {
   ).size;
   const hoursById = new Map(data.weekHours.map((w) => [w.resourceId, w.total]));
   const missingTime = data.activeResources.filter((r) => (hoursById.get(r.id) ?? 0) < 40).length;
-  // Burn: projects with a fee, by % of fee consumed.
-  const burn = data.profit
-    .filter((p) => p.contractValue && p.contractValue > 0)
-    .map((p) => ({
-      code: p.code,
-      name: p.name,
-      pct: p.pctFeeUsed ?? 0,
-      figure: `${p.pctFeeUsed ?? 0}%`,
-    }))
-    .sort((a, b) => b.pct - a.pct)
-    .slice(0, 6);
+  // Burn: % of fee consumed for owners and admins, % of budgeted hours for
+  // everyone else. The database gives nobody else the dollars a fee
+  // percentage is made of (lib/dashboard-view.ts).
+  const burnAll = projectBurn(role, data.profit);
+  const burn = burnAll.rows.slice(0, 6);
+  const burnOf = burnAll.basis === "fee" ? "fee" : "budgeted hours";
 
   // Needs attention.
   const attention: { color: "cyan" | "blaze" | "acid"; text: string; tag: string }[] = [];
-  for (const p of data.profit) {
-    if (p.pctFeeUsed !== null && p.pctFeeUsed >= 90) {
-      attention.push({ color: "blaze", text: `${p.code} ${p.name} is at ${p.pctFeeUsed}% of its fee.`, tag: "OVER" });
+  for (const b of burnAll.rows) {
+    if (b.pct >= 90) {
+      attention.push({ color: "blaze", text: `${b.code} ${b.name} is at ${b.figure} of its ${burnOf}.`, tag: "OVER" });
     }
   }
   for (const r of data.util4) {
@@ -164,10 +159,12 @@ export default async function DashboardPage() {
       </div>
 
       <div className="grid gap-[13px] lg:grid-cols-[1.45fr_1fr]">
-        <Panel title={burnTitle} right="% of fee">
+        <Panel title={burnTitle} right={burnAll.basis === "fee" ? "% of fee" : "% of hours"}>
           {burn.length === 0 ? (
             <div className="px-4 py-6 text-[13px] text-alum-2">
-              No fee-based projects with logged time yet.
+              {burnAll.basis === "fee"
+                ? "No fee-based projects with logged time yet."
+                : "No projects with an hour budget yet."}
             </div>
           ) : (
             burn.map((b) => (
