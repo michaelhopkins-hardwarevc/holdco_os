@@ -1,6 +1,7 @@
 import { and, asc, eq, gte, isNull, lte } from "drizzle-orm";
 import {
   assignment,
+  assignmentMoney,
   auditLog,
   client,
   indirectCode,
@@ -8,6 +9,7 @@ import {
   project,
   resource,
   timeEntry,
+  timeEntryMoney,
 } from "@/db/schema";
 import { expectedValueCents, type WeeklyRow } from "@/lib/assignments";
 import type { QueryDb } from "@/lib/queries";
@@ -244,7 +246,8 @@ export async function copyAssignmentsForward(
 }
 
 /** The live plan for a week, with the labels a screen needs. Optionally one
- *  person's lines only. */
+ *  person's lines only. The rate and value come from the assignment_money
+ *  view, so they are null unless the caller is owner or admin of the entity. */
 export function listAssignmentsForWeek(
   db: QueryDb,
   entityId: string,
@@ -266,11 +269,12 @@ export function listAssignmentsForWeek(
       weekStart: assignment.weekStart,
       expectedHours: assignment.expectedHours,
       billable: assignment.billable,
-      billRate: assignment.billRate,
-      expectedValue: assignment.expectedValue,
+      billRate: assignmentMoney.billRate,
+      expectedValue: assignmentMoney.expectedValue,
       scopeRef: assignment.scopeRef,
     })
     .from(assignment)
+    .leftJoin(assignmentMoney, eq(assignmentMoney.id, assignment.id))
     .innerJoin(resource, eq(resource.id, assignment.resourceId))
     .innerJoin(project, eq(project.id, assignment.projectId))
     .innerJoin(client, eq(client.id, project.clientId))
@@ -287,7 +291,9 @@ export function listAssignmentsForWeek(
 }
 
 /** Every live time entry in a week, with labels. Any status counts: the MVP
- *  has no approval step, so a draft hour is a worked hour. */
+ *  has no approval step, so a draft hour is a worked hour. The rate and amount
+ *  come from the time_entry_money view: null unless the caller is owner or
+ *  admin of the entity. */
 export function listWeekActuals(
   db: QueryDb,
   entityId: string,
@@ -313,12 +319,13 @@ export function listWeekActuals(
       indirectDescription: indirectCode.description,
       hours: timeEntry.hours,
       billable: timeEntry.billable,
-      billRate: timeEntry.billRate,
-      billableAmount: timeEntry.billableAmount,
+      billRate: timeEntryMoney.billRate,
+      billableAmount: timeEntryMoney.billableAmount,
       status: timeEntry.status,
       notes: timeEntry.notes,
     })
     .from(timeEntry)
+    .leftJoin(timeEntryMoney, eq(timeEntryMoney.id, timeEntry.id))
     .innerJoin(resource, eq(resource.id, timeEntry.resourceId))
     .leftJoin(project, eq(project.id, timeEntry.projectId))
     .leftJoin(client, eq(client.id, project.clientId))
@@ -340,7 +347,11 @@ const num = (v: string | null): number | null =>
   v === null ? null : Number(v);
 
 /** The weekly file: one `actual` row per time entry and one `expected` row per
- *  assignment, for the Monday-to-Sunday week containing `weekStart`. */
+ *  assignment, for the Monday-to-Sunday week containing `weekStart`.
+ *
+ *  A money file: the export route serves it to owners and admins only, and the
+ *  database gives rates to nobody else. For any other caller the rate and
+ *  value columns are 0, never another person's numbers. */
 export async function weeklyTimeRows(
   db: QueryDb,
   entityId: string,
@@ -367,10 +378,10 @@ export async function weeklyTimeRows(
       chargeType: e.chargeType,
       hours,
       billable: e.billable,
-      billRate: e.billRate,
-      standardValue: expectedValueCents(hours, e.billRate),
+      billRate: e.billRate ?? 0,
+      standardValue: expectedValueCents(hours, e.billRate ?? 0),
       // The stored amount, not a recomputation: the file must tie to the record.
-      billableValue: e.billableAmount,
+      billableValue: e.billableAmount ?? 0,
       phaseBudgetHours: num(e.phaseBudgetHours),
       status: e.status,
       note: e.notes ?? "",
@@ -391,9 +402,9 @@ export async function weeklyTimeRows(
       chargeType: "project",
       hours: Number(a.expectedHours),
       billable: a.billable,
-      billRate: a.billRate,
-      standardValue: a.expectedValue,
-      billableValue: a.billable ? a.expectedValue : 0,
+      billRate: a.billRate ?? 0,
+      standardValue: a.expectedValue ?? 0,
+      billableValue: a.billable ? (a.expectedValue ?? 0) : 0,
       phaseBudgetHours: num(a.phaseBudgetHours),
       status: "planned",
       note: a.scopeRef ?? "",

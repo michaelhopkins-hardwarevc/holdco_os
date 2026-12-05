@@ -25,14 +25,14 @@ import {
 import { ExportCsvButton } from "@/components/export-csv-button";
 import { runWithUser } from "@/db/rls";
 import { createExpense } from "@/lib/actions/expenses";
-import { requireActiveEntity } from "@/lib/auth";
+import { requireMoneyAccess } from "@/lib/auth";
 import { EXPENSE_CATEGORIES, expenseBillableValue } from "@/lib/expenses";
 import { formatCents } from "@/lib/money";
 import { listExpenses, listProjects } from "@/lib/queries";
 import { signedReceiptUrl } from "@/lib/receipts";
 
 export default async function ExpensesPage() {
-  const { ctx, active } = await requireActiveEntity();
+  const { ctx, active } = await requireMoneyAccess();
 
   const { expenses, projects } = await runWithUser(ctx.authUser.id, async (tx) => ({
     expenses: await listExpenses(tx, active.entityId),

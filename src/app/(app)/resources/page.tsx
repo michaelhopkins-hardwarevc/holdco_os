@@ -27,6 +27,7 @@ import { PageHeader } from "@/components/brand";
 import { ExportCsvButton } from "@/components/export-csv-button";
 import { runWithUser } from "@/db/rls";
 import { createResource, setResourceActive } from "@/lib/actions/resources";
+import { canSeeMoney } from "@/lib/access";
 import { ADMIN_ROLES, requireActiveEntity } from "@/lib/auth";
 import { formatCents } from "@/lib/money";
 import { utilizationByResource } from "@/lib/reports-db";
@@ -36,6 +37,7 @@ import { listEntityMembers, listResources } from "@/lib/queries";
 export default async function ResourcesPage() {
   const { ctx, active } = await requireActiveEntity();
   const canManage = ADMIN_ROLES.includes(active.role);
+  const showMoney = canSeeMoney(active.role);
   const today = new Date().toISOString().slice(0, 10);
   const range4 = { from: getWeek(addWeeks(today, -3)).start, to: today };
   const { resources, members, util } = await runWithUser(
@@ -48,15 +50,19 @@ export default async function ResourcesPage() {
   );
   const memberName = new Map(members.map((m) => [m.userId, m.name]));
   const utilById = new Map(util.map((u) => [u.resourceId, u]));
-  const colCount = canManage ? 9 : 8;
+  const colCount = 6 + (showMoney ? 2 : 0) + (canManage ? 1 : 0);
 
   return (
     <div className="flex flex-col gap-7">
       <PageHeader
         eyebrow="resources"
         title="Resources"
-        blurb={`${active.entityName} · billable people, their rates, and utilization over the last four weeks. Link a resource to a user so that person can enter time.`}
-        actions={<ExportCsvButton type="resources" entityId={active.entityId} />}
+        blurb={`${active.entityName} · billable people${showMoney ? ", their rates," : ""} and utilization over the last four weeks. Link a resource to a user so that person can enter time.`}
+        actions={
+          showMoney ? (
+            <ExportCsvButton type="resources" entityId={active.entityId} />
+          ) : undefined
+        }
       />
 
       <Table>
@@ -65,8 +71,12 @@ export default async function ResourcesPage() {
             <TableHead>Name</TableHead>
             <TableHead>Title</TableHead>
             <TableHead>Linked user</TableHead>
-            <TableHead className="text-right">Bill</TableHead>
-            <TableHead className="text-right">Cost</TableHead>
+            {showMoney && (
+              <>
+                <TableHead className="text-right">Bill</TableHead>
+                <TableHead className="text-right">Cost</TableHead>
+              </>
+            )}
             <TableHead className="text-right">Target</TableHead>
             <TableHead className="text-right">Util 4wk</TableHead>
             <TableHead>Status</TableHead>
@@ -101,8 +111,12 @@ export default async function ResourcesPage() {
                 <TableCell className="text-alum-2">
                   {r.userId ? (memberName.get(r.userId) ?? "—") : "—"}
                 </TableCell>
-                <TableCell className="text-right font-mono">{formatCents(r.billRate)}</TableCell>
-                <TableCell className="text-right font-mono text-alum">{formatCents(r.costRate)}</TableCell>
+                {showMoney && (
+                  <>
+                    <TableCell className="text-right font-mono">{formatCents(r.billRate)}</TableCell>
+                    <TableCell className="text-right font-mono text-alum">{formatCents(r.costRate)}</TableCell>
+                  </>
+                )}
                 <TableCell className="text-right font-mono text-alum-2">
                   {r.targetUtilization ? `${r.targetUtilization}%` : "—"}
                 </TableCell>
