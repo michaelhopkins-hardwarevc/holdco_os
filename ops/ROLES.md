@@ -1,0 +1,114 @@
+# ROLES
+
+**The operations team roster. Twelve roles, four layers, one human seat.**
+
+Written 2026-12-07. Read `OPS_OS.md` first. Each role has a full buildable spec in `roles/<name>/SKILL.md` and a scheduled-task prompt in `roles/<name>/TASK.md`. This file is the one-page view.
+
+---
+
+## The human seat
+
+**Operations Lead.** One augmented seat owns the whole team. It answers the daily digest, holds the yes on every A2 proposal, and is who every role escalates to.
+
+Holder: Michael Hopkins, interim, from 2026-12-07. This is the seat an executive assistant or operations hire takes over. It is designed so that hand-off is a one-line edit: every role escalates to "Operations Lead" and never to a name (design rule 12). Where the Operations Lead and the Commercial Lead or Engagement Lead are the same person, their items arrive in one digest, not three.
+
+Three things stay with a Lead by title and do not move to the Operations Lead: price and anything sent to a prospect (Commercial Lead), client commitments and sign-off on status sent to a client (Engagement Lead), design and technical sign-off (Technical Lead).
+
+---
+
+## The roster
+
+| # | Role | Layer | Tier | One-sentence scope | Trigger | Writes to |
+|---|---|---|---|---|---|---|
+| 1 | `ops-intake` | L0 | AI-native observer | Enumerate every evidence surface since the last run and write one classified event ledger | Weekdays 05:10, 12:40, 17:40. Saturday 08:10 | `ledger/` |
+| 2 | `meeting-scribe` | L1 | AI-native observer | Turn each held meeting into dated events: decisions, commitments, figures, scope changes, new parties, next steps | Weekdays 13:10 and 18:10, after intake | `ledger/` |
+| 3 | `crm-recorder` | L2 | Augmented doer | Keep HubSpot contacts, companies, deals and activities matching what actually happened | Weekdays 05:40 and 18:40 | HubSpot |
+| 4 | `board-recorder` | L2 | Augmented doer | Keep Monday items, statuses, dates and updates matching what actually happened on each program | Weekdays 05:50 and 18:50 | Monday |
+| 5 | `books-recorder` | L2 | Augmented doer | Make sure every bill, invoice trigger and payment that occurred is in front of the books, drafted and matched | Weekdays 06:00. Month end plus two | Xero, by draft and proposal |
+| 6 | `records-clerk` | L2 | AI-native doer | File every document that matters where it belongs, index it, and keep the contract register | Weekdays 06:10. Friday sweep stays | OneDrive |
+| 7 | `calendar-keeper` | L2 | Augmented doer | Get meetings scheduled, keep agreed next meetings on the calendar, and place holds ahead of deadlines | Weekdays 06:20 and 13:20 | Outlook calendar, drafts |
+| 8 | `loop-tracker` | L2 | AI-native doer, outbound exposure | Keep the register of every promise made and owed, and draft the message that closes each one | Weekdays 06:30 | `OPEN_LOOPS.md`, Outlook drafts |
+| 9 | `obligations-keeper` | L2 | AI-native doer | Keep the register of recurring obligations for every entity and surface what falls due | Weekdays 06:35. First of month full review | `OBLIGATIONS.md` |
+| 10 | `ops-lead` | L3 | Manager, L1 in the doctrine's numbering | Check closure, start chains, assemble the one daily approval queue, carry the answers back | Weekdays 06:50. Friday 15:50 weekly closure report | `OPS_DIGEST`, `answers/` |
+| 11 | `ops-architect` | L3 | AI-native observer | Find work a human did by hand three times and events nobody could route, and propose the next job or rule | Friday 16:20 | `ROUTING_RULES.md` proposals, `OPS_REGISTRY.md` proposals |
+| 12 | `auditor` | L3 | Existing role | Sample the recorders' writes and grade any figure they carried | Monday 09:10, existing | its own audit file |
+
+Times are US Central and are set so each role's input exists before it runs. The morning block finishes before 07:00 so the digest is waiting when the day starts. The evening block exists so that a meeting held at 14:00 is on the record before the next morning.
+
+---
+
+## Decision rights at a glance
+
+What each role may do without asking, what it drafts for a yes, and what it never touches. Levels are per write type and move with the measured record; this is where each starts after the shadow week.
+
+| Role | Acts (A1) | Drafts for a yes (A2) | Never (A3) |
+|---|---|---|---|
+| `ops-intake` | Writes the ledger | A routing rule for an unknown counterparty | Any system of record. Any conclusion |
+| `meeting-scribe` | Writes extracted events | Nothing | Quoting a figure from a degraded transcript. Paraphrase in quotation marks |
+| `crm-recorder` | Log an activity or note. Create a contact or company from a real exchange. Associate an orphan deal to its evident company | New deal. Stage, amount, close date, owner, next step | Closed won or lost. Merge. Delete. Any pipeline figure. Any message |
+| `board-recorder` | Post an update on an item | New item. Status, date, owner, timeline. New board or workspace | Delete or archive. Reassign a person without the Technical Lead. Notify a client |
+| `books-recorder` | Nothing in Xero until write access exists and is earned | Draft invoice. Draft bill. Payment match. Contact or tracking option to add | Approve, send, pay, void, reconcile, journal. Anything in payroll |
+| `records-clerk` | Copy a document into its program folder. Manifest addendum. Register row | Move or rename an original. File anything whose program is not evident | Delete. Overwrite. Edit a `MANIFEST.md` in place. Send a document out |
+| `calendar-keeper` | A tentative hold on Michael's own calendar with no attendees | Any event with attendees. Any reply with times. Any reschedule | Accept or decline for him. Touch another person's event. Touch a Ride block |
+| `loop-tracker` | Add, update and close loops on evidence | Every drafted message | Sending. Closing a loop on age. Stating a price not on the record |
+| `obligations-keeper` | Add and update register rows | A calendar hold through `calendar-keeper`. A change of owner | Paying, renewing, filing, cancelling |
+| `ops-lead` | Start a chain. Write the digest. Transcribe answers | Rank and hold items past the cap | Recording. Computing a figure. Making the call |
+| `ops-architect` | Its own findings file | A new job, a new rule, a promotion or demotion on the ladder | Changing a role. Changing a schedule |
+
+---
+
+## What each role is measured on
+
+| Role | Metric | Fired when |
+|---|---|---|
+| `ops-intake` | Events a human later surfaced that were already on the ledger | Under 90 percent two weeks running |
+| `meeting-scribe` | Meetings with an extract inside one working day. Extract items a human corrected | Under 80 percent coverage of meetings that had a note. Any invented figure |
+| `crm-recorder` | Proposals accepted unchanged. Open deals with no company, no next step, close date in the past | Any reversed write. Counts not falling in a month |
+| `board-recorder` | Proposals accepted unchanged. Items with a past date and not done | Any reversed write. Technical Lead says the board got noisier |
+| `books-recorder` | Bills and payments seen in mail that were matched within two days. Invoice triggers caught against invoices raised late | A missed bill that drew a late notice |
+| `records-clerk` | Signed instruments filed and registered within a day. Age of oldest item in `_REVIEW` | A signed contract found unfiled by anyone else |
+| `calendar-keeper` | Scheduling threads closed with one drafted reply. Agreed meetings missing from the calendar | A double booking it caused |
+| `loop-tracker` | Loops closed on evidence. Promises that passed their date unflagged | A promise missed that was on a surface it read |
+| `obligations-keeper` | Obligations met before the due date. Notices that arrived for something not on the register | A penalty or lapse on a registered obligation |
+| `ops-lead` | Closure rate. Minutes on the digest | Digest unanswered five working days. Closure not rising |
+| `ops-architect` | Proposed jobs that were built and kept | Three proposals in a row declined |
+
+---
+
+## How this maps to what already exists
+
+| Existing | Relationship |
+|---|---|
+| `delivery-scribe` | Keeps running. Becomes a ledger consumer after intake has ten clean days. Its `STATE.md` write is unchanged |
+| Morning brief, inbox triage | Keep running. The digest is built to absorb them. Retired only on Michael's word |
+| Daily canon sync, Friday roll-up, Friday sweep, Friday drain | Unchanged. `records-clerk` works the days between sweeps and never touches the inbox furniture the sweep protects |
+| `commercial-hygiene`, `account-growth`, `commercial-lead`, `time-and-margin` | Analysts. They read records and do not record. They improve as records do |
+| `follow-up-drafter` (Compound, designed) | Built as the drafting half of `loop-tracker`. Not built twice |
+| `cash-view` (Compound, designed) | Not part of this team. It reads Xero and `OBLIGATIONS.md`. It is the first consumer of `books-recorder` and `obligations-keeper` output |
+| `founder-scorecard` (Compound, designed) | Not part of this team. Reads artifacts only, including the weekly closure report |
+| `engagement-kickoff` | A link in chain C5, started by `ops-lead` |
+| `client-status`, `engagement-rollup`, `engagement-closeout` | Engagement Lead's substrate. They read the board `board-recorder` keeps current |
+| Studio Coordinator (deferred) | `board-recorder` is its recording half, built now. Its unblocking half stays deferred |
+| `decision-capture` | Unchanged. Receives candidates from `meeting-scribe` through `ops-lead` |
+| `auditor` | Gains the recorders' run logs as a sampled input |
+| HoldCo OS capture and `/today` | The structured form of intake and of the digest. Both pairs are held open until one proves better |
+| BD funnel meter, BD message audit | Unchanged. Separate program with its own rules file |
+
+---
+
+## Build order
+
+One role, prove it, next role, then the manager. Tonight builds all the specs and runs every recorder once in backfill, which is the verification the doctrine requires before a role ships. Scheduling follows the order below, each started only when the one before it has a clean week.
+
+1. `ops-intake`. Nothing downstream works without the ledger.
+2. `meeting-scribe`. The largest source of unrecorded commitments.
+3. `loop-tracker`. First visible relief: nothing promised gets forgotten.
+4. `crm-recorder`. The system with the most known rot.
+5. `records-clerk`. Signed paper stops sitting in a staging folder.
+6. `board-recorder`. Needs the Technical Lead's agreement on write authority first.
+7. `books-recorder`. Needs the Xero write question answered first.
+8. `obligations-keeper`, `calendar-keeper`.
+9. `ops-lead`. The manager comes after the roles it manages have run, per doctrine.
+10. `ops-architect`.
+
+Until `ops-lead` is scheduled, each role's own run log carries its proposals and the digest is assembled by hand on request.
