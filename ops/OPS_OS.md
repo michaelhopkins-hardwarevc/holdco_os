@@ -118,9 +118,9 @@ So authority is set per write type, by one question: **can this be put back from
 |---|---|---|---|
 | A0 | Observe | Read. Write only the role's own log and the ledger | Every role during backfill |
 | A1 | Act and report | Adds something and changes no existing value | A note or logged activity on a HubSpot record. An update on a Monday item. A copy of a signed PDF in the project folder with a manifest addendum. A row in a register. A missing contact or company created from a real exchange. A tentative hold on the holder's own calendar |
-| A2 | Act unless stopped | Changes an existing value inside the firm, and the log holds the value before, so one line puts it back | Deal next step, close date, amount with its basis stated. Associating an orphan deal to its evident company. Board status and date. A new board item. A new deal at the entry stage |
-| A3 | Ask | Cannot be put back, or leaves the firm, or commits money | Any message to a counterparty. A draft invoice or bill becoming real. Marking a deal won or lost. Changing an owner. Creating a board or workspace. Anything a client can see |
-| A4 | Never | Not available to any agent at any stage | Sending. Signing. Paying. Approving payroll. Deleting or merging records. Voiding. Setting a price. Confirming a decision in the ledger. Typing banking details into anything |
+| A2 | Act unless stopped | Changes an existing value inside the firm, and the log holds the value before, so one line puts it back | Deal next step, close date, amount with its basis stated. Associating an orphan deal to its evident company. Board status and date. A new deal at the entry stage |
+| A3 | Ask | Cannot be put back, or leaves the firm, or commits money | Any message to a counterparty. A draft invoice or bill becoming real. Marking a deal won or lost. Changing an owner. A new board item or sprint. Anything a client can see |
+| A4 | Never | Not available to any agent at any stage | Sending. Signing. Paying. Approving payroll. Deleting or merging records. Creating a board or workspace. Voiding. Setting a price. Confirming a decision in the ledger. Typing banking details into anything |
 
 **How each level reaches a human.**
 

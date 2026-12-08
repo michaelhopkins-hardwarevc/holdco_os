@@ -15,7 +15,7 @@ The fixed vocabulary `ops-intake` and `meeting-scribe` use in the `Kind` field. 
 | Group | Kinds |
 |---|---|
 | Relationship | `contact.new`, `intro.made`, `lead.inbound`, `meeting.booked`, `meeting.held`, `relationship.quiet` |
-| Sale | `proposal.requested`, `proposal.sent`, `proposal.response`, `deal.verbal-yes`, `agreement.sent`, `agreement.signed`, `deal.lost` |
+| Sale | `proposal.requested`, `proposal.sent`, `proposal.response`, `deal.verbal-yes`, `agreement.sent`, `agreement.signed`, `po.received`, `deal.lost` |
 | Delivery | `program.kickoff`, `deliverable.sent`, `client.feedback`, `review.held`, `date.moved`, `scope.change`, `blocker.raised`, `program.on-hold`, `program.resumed`, `phase.complete`, `program.closed` |
 | Money in | `invoice.due`, `invoice.sent`, `payment.received`, `invoice.overdue` |
 | Money out | `bill.received`, `bill.due`, `payment.made`, `expense.receipt`, `payment.failed` |
@@ -72,12 +72,12 @@ This chain exists because of 11 August: a price set in a meeting with no artifac
 
 ## C5. An agreement is signed
 
-**Trigger:** `agreement.signed`. A completed DocuSign envelope, or a countersigned PDF arriving by mail or in `_INBOX`. Weight `commitment`. Clock: one working day.
+**Trigger:** `agreement.signed` or `po.received`. A completed DocuSign envelope, a countersigned PDF arriving by mail or in `_INBOX`, or a client purchase order. Weight `commitment`. Clock: one working day.
 
 1. `records-clerk` files the executed copy in the program folder, writes the manifest addendum, and adds the row to `CONTRACT_REGISTER.md`: parties, type, executed date, term, renewal, fee, where filed. OneDrive. **A1.**
 2. `crm-recorder` asks the Commercial Lead to mark the deal closed-won with amount basis `contracted`, the filed agreement as evidence. HubSpot. **A3.** Won and lost are never applied on a default.
 3. `ops-lead` starts `engagement-kickoff` with the filed document as its proof of commitment. That role produces the engagement record, phase hour budgets, task plan and invoice schedule as drafts.
-4. `board-recorder` proposes the client workspace board and the summary item on the sprint board from the kickoff's task plan. Monday. **A2.**
+4. `board-recorder` proposes the summary item on the sprint board from the kickoff's task plan, and the change of any provisional wording to live. Monday. **A3**, to the Technical Lead. A new board is made by a person; the role names that it is needed.
 5. `books-recorder` writes the invoice schedule into its posting packet: each milestone or month with amount and date. **A1** for the packet line. Anything that becomes a draft in Xero is **A3** and is keyed by the person who keeps the books, because the connector is read-only.
 6. `books-recorder` checks the client exists as a Xero contact with billing details, and the project exists as a tracking option. Proposes what is missing. **A2.**
 7. `obligations-keeper` adds any term, renewal or notice date to `OBLIGATIONS.md`. **A1.**
@@ -100,7 +100,7 @@ For an NDA only: steps 1 and 7.
 **Trigger:** `scope.change`, `date.moved`, `client.feedback` that implies rework, `blocker.raised`. Clock: one working day.
 
 1. `board-recorder` posts the request or the blocker as an update on the program item. Monday. **A1.**
-2. `board-recorder` proposes the new item, the new date, or the blocked status. Monday. **A2.**
+2. `board-recorder` proposes the new date or the blocked status. Monday. **A2.** A new item is **A3**, to the Technical Lead.
 3. `ops-lead` compares against the SOW in the contract register. If the request is outside the written scope, it goes to **Only you** as a change-order candidate, with the SOW clause beside it.
 4. `loop-tracker` opens a loop for any answer we owe. **A1.**
 5. `time-and-margin` is not triggered. It reads the board and the hours on its own Friday run.

@@ -89,6 +89,7 @@ What each role may do without asking, what it proposes, and what it never touche
 | `engagement-kickoff` | A link in chain C5, started by `ops-lead` |
 | `client-status`, `engagement-rollup`, `engagement-closeout` | Engagement Lead's substrate. They read the board `board-recorder` keeps current |
 | Studio Coordinator (deferred) | `board-recorder` is its recording half, built now. Its unblocking half stays deferred |
+| `sprint-planning` | Keeps writing the sprint board in the Technical Lead's planning session: new sprints, copied rows, removed duplicates. `board-recorder` records what happened between sessions and never plans. Both sign their writes, because both appear under one login |
 | `decision-capture` | Unchanged. Receives candidates from `meeting-scribe` through `ops-lead` |
 | `auditor` | Gains the recorders' run logs as a sampled input |
 | HoldCo OS capture and `/today` | The structured form of intake and of the digest. Both pairs are held open until one proves better |
