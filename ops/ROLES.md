@@ -49,7 +49,7 @@ What each role may do without asking, what it proposes, and what it never touche
 | `board-recorder` | Post an update on an item | New item. Status, date, owner, timeline. New board or workspace | Delete or archive. Reassign a person without the Technical Lead. Notify a client |
 | `books-recorder` | Nothing in Xero until write access exists and is earned | Draft invoice. Draft bill. Payment match. Contact or tracking option to add | Approve, send, pay, void, reconcile, journal. Anything in payroll |
 | `records-clerk` | Copy a document into its program folder. Manifest addendum. Register row | Move or rename an original. File anything whose program is not evident | Delete. Overwrite. Edit a `MANIFEST.md` in place. Send a document out |
-| `calendar-keeper` | A tentative hold on Michael's own calendar with no attendees | Any event with attendees. Any reply with times. Any reschedule | Accept or decline for him. Touch another person's event. Touch a Ride block |
+| `calendar-keeper` | A tentative hold on the seat holder's own calendar with no attendees | Any event with attendees. Any reply with times. Any reschedule | Accept or decline for the seat holder. Touch another person's event. Touch a Ride block |
 | `loop-tracker` | Add, update and close loops on evidence | Every drafted message | Sending. Closing a loop on age. Stating a price not on the record |
 | `obligations-keeper` | Add and update register rows | A calendar hold through `calendar-keeper`. A change of owner | Paying, renewing, filing, cancelling |
 | `ops-lead` | Start a chain. Write the digest. Transcribe answers | Rank and hold items past the cap | Recording. Computing a figure. Making the call |

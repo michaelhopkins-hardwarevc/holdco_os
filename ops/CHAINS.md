@@ -46,7 +46,7 @@ Not in this chain: vendors, recruiters, sales pitches to the firm. Those route t
 4. `board-recorder` posts client feedback as an update on the program item. Monday. **A1.** A date or status change that follows from dated evidence is proposed. **A2.** A change that rests on a decision waits until that decision is confirmed, per C16 step 3.
 5. `loop-tracker` adds every promise made and promise received to `OPEN_LOOPS.md`. **A1.**
 6. `loop-tracker` drafts the recap email to the outside party. Outlook draft. **A3**, human sends.
-7. `calendar-keeper` checks the agreed next meeting is on the calendar. If not, proposes it. **A2.**
+7. `calendar-keeper` checks the agreed next meeting is on the calendar. If not, it places a hold with no attendees, **A1**, and asks before any invite goes out. **A3.**
 8. `decision-capture` receives anything that reads as a decision of record, as an `RD-PROPOSED` candidate. **A2** through the existing channel.
 
 ## C3. A proposal goes out
@@ -81,7 +81,7 @@ This chain exists because of 11 August: a price set in a meeting with no artifac
 5. `books-recorder` writes the invoice schedule into its posting packet: each milestone or month with amount and date. **A1** for the packet line. Anything that becomes a draft in Xero is **A3** and is keyed by the person who keeps the books, because the connector is read-only.
 6. `books-recorder` checks the client exists as a Xero contact with billing details, and the project exists as a tracking option. Proposes what is missing. **A2.**
 7. `obligations-keeper` adds any term, renewal or notice date to `OBLIGATIONS.md`. **A1.**
-8. `calendar-keeper` proposes the kickoff meeting. **A2.**
+8. `calendar-keeper` proposes the kickoff meeting. **A3**, since it carries attendees.
 
 For an NDA only: steps 1 and 7.
 
@@ -145,7 +145,7 @@ Overdue:
 
 1. `obligations-keeper` adds or updates the row in `OBLIGATIONS.md`: what, entity, due date, amount, owner, source. **A1.**
 2. `obligations-keeper` lists what falls due in the next 30 days in the Monday digest.
-3. `calendar-keeper` proposes a hold two weeks before any date with a penalty. **A2.**
+3. `calendar-keeper` places a hold two weeks before any date with a penalty, or on the next working day where less than two weeks remain. No attendees. **A1.**
 4. `records-clerk` files the notice. OneDrive. **A1.**
 5. Anything from a tax authority, a lender or a court goes to **Only you** the same morning and is never summarised away.
 
@@ -170,10 +170,10 @@ Banking details go out only on a human send. No agent types an account number in
 
 ## C14. A meeting needs scheduling
 
-**Trigger:** `meeting.needs-scheduling`. A thread where a time is being negotiated, or a next step that names a meeting with no date. Clock: same day.
+**Trigger:** `meeting.needs-scheduling`. A thread where a time is being negotiated, or a next step that names a meeting with no date. Clock: the role's next run, which is at most half a working day.
 
-1. `calendar-keeper` reads the calendar, proposes three slots that respect travel days and the ride blocks, and drafts the reply with the Calendly link for that meeting type. Outlook draft. **A2.**
-2. When the time is agreed: proposes the event with the right attendees and location. **A2.** A hold on Michael's own calendar with no attendees is **A1.**
+1. `calendar-keeper` reads the calendar, proposes three slots that respect travel days and the ride blocks, and drafts the reply with the Calendly link for that meeting type, once Calendly is confirmed live at the start of the run. Outlook draft. **A3**, human sends.
+2. When the time is agreed: proposes the event with the right attendees and location. **A3.** A hold on the seat holder's own calendar with no attendees is **A1.**
 3. `ops-intake` picks up the booked meeting on its next sweep and the day before it, `ops-lead` adds a prep line to the digest from HubSpot and the last ledger events for that counterparty.
 
 ## C15. A document arrives
