@@ -54,7 +54,7 @@ Rules:
 
 ## 4. Quick-accept writes
 
-On your `yes` in that conversation, the run applies exactly that change, signs it `[ops: role, date, evidence]`, and logs it in `answers/`. Your reply is the approval for that one write. It approves nothing else.
+On your `yes` in that conversation, the run applies exactly that change, signs it `[ops: role, date, evidence]`, and logs it in `answers/`. Your reply is the approval for that one write. It approves nothing else. `ops-lead` is the exception: it applies nothing and carries the yes to the role that owns the write.
 
 Only these may be offered as an urgent change:
 
@@ -99,7 +99,7 @@ This replaces the time-based default. Nothing is applied because time passed. A 
 
 - `always` applies to the write type of that item, by its key in `OPS_REGISTRY.md`, not to the one record.
 - It can be given only to a Group A write type. A Group B item answers `always` with "not available for this type".
-- The registry records the key, the date and the digest line. From the next run that write type is done and reported in part 2 of the digest.
+- The registry records the key, the date and the digest line. `ops-lead` prints that line in the digest and a person applies it: no role writes the registry. From the next run after the line is in, that write type is done and reported in part 2 of the digest.
 - The auditor samples every `always` type each Monday. A reversed write takes the `always` back the same day.
 - `stop <key>` takes it back at once.
 

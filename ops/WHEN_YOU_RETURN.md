@@ -6,57 +6,28 @@ Where things are. Scheduled tasks: `claude.ai/code/routines`, or the Code tab of
 
 ---
 
-## 1. Switch on the four tasks that exist. About five minutes
+## 1 to 3. The thirteen scheduled tasks. Done 2026-12-08, five fixes left
 
-They are paused and hold no connectors. For each one: open it, open the menu beside its name, **Edit**, add the connectors in its row and remove any others, **Save changes**, turn the switch on.
+- [x] All 13 tasks exist and are on. Read 2026-12-08 11:00 Central.
+- [x] Nine ran on the morning of 2026-12-08 and every run ended as succeeded: `ops-intake` 05:10, `crm-recorder` 05:40, `board-recorder` 05:50, `books-recorder` 06:02, `records-clerk` 06:10, `calendar-keeper` 06:20, `loop-tracker` 06:32, `obligations-keeper` 06:35, the digest 06:50. The digest counted 8 runs due and 8 found, and was filed as `OPS_DIGEST_2026-12-08.md`.
+- [x] You answered the digest the same morning. Five answers are recorded. Five are copied and not carried: see section 8.
+- Not yet fired: `meeting-scribe` (13:10 the same day), `auditor` (Monday), the Friday closure and `ops-architect` (Friday).
 
-| Done | Task | Connectors |
-|---|---|---|
-| [ ] | `obligations-keeper (shadow)` | Microsoft 365 |
-| [ ] | `ops-intake (shadow)` | Microsoft 365, Granola, HubSpot, monday.com, Xero, DocuSign, Calendly, Miro |
-| [ ] | `meeting-scribe (shadow)` | Microsoft 365, Granola |
-| [ ] | `auditor Monday 09:10` | Microsoft 365, HubSpot, Xero, monday.com, Granola |
+Five things differ from the design. Each is one edit in the task's **Edit** screen, or say the word in the design session and it is set from there.
 
-- [ ] Test one. On `obligations-keeper (shadow)` click **Run now** and open the run when it ends.
+| Done | Task | Is | Should be |
+|---|---|---|---|
+| [ ] | `ops-lead Friday closure (shadow)` | Friday 17:50 | Friday 15:50. `ops-architect` reads the closure at 16:20 |
+| [ ] | `records-clerk (shadow)` | Every day 06:10 | Weekdays |
+| [ ] | `books-recorder (shadow)` | Every day 06:00 | Weekdays |
+| [ ] | `ops-lead daily digest (shadow)` | Every day 06:50 | Weekdays |
+| [ ] | `ops-intake (shadow)` | Seven connectors, no Xero | Add Xero. The sweep of 2026-12-08 could not reach it |
 
 What the last message of a run means. `QUIET:` and counts: it worked, nothing new is urgent. A block that starts `U1.`: it worked and found something urgent, answer `yes U1`, `no U1` or `later U1` there. `NOT RUN:` or `NOT FILED:`: Microsoft 365 did not attach. Say so in the design session.
 
-If **Edit** has nowhere to add a connector: delete the task and make it again by the steps in section 2, with the prompt of the same name.
+The digest arrives each morning as that run's last message. Reply in that conversation: `yes A`, `yes 1 3 5`, `no 2`, `later 4`, `why 6`, `always 3`. In shadow a yes is recorded and not applied.
 
----
-
-## 2. Create the digest task. About three minutes
-
-Approved 2026-12-07. Not created for you: the design session's permission check refused it. A task made in the app carries your connectors from the start, so this is the cleaner route.
-
-Steps for any new task: **New scheduled task**. Type the name. Set the schedule, US Central. Open the prompt file on OneDrive, copy all of it, paste it as the prompt. Under **Connectors** remove every connector not in the row. Save. Leave it on.
-
-| Done | Name | When, US Central | Prompt file | Connectors |
-|---|---|---|---|---|
-| [ ] | `ops-lead daily digest (shadow)` | Weekdays 06:50 | `ops-lead.md` | Microsoft 365 |
-| [ ] | `ops-lead Friday closure (shadow)` | Friday 15:50 | `ops-lead-closure.md` | Microsoft 365 |
-
-The digest arrives each weekday morning as that run's last message. Reply in that conversation: `yes A`, `yes 1 3 5`, `no 2`, `later 4`, `why 6`, `always 3`. In shadow a yes is recorded and not applied.
-
----
-
-## 3. Create the other seven. About fifteen minutes
-
-Same steps as section 2. All run in shadow: each reads, then writes only its own files in `_SHARED\OPS\`. The design puts them all on schedule in week one. Do them the same day as section 1, or after `ops-intake` has had one clean run.
-
-| Done | Name | When, US Central | Prompt file | Connectors |
-|---|---|---|---|---|
-| [ ] | `crm-recorder (shadow)` | Weekdays 05:40 and 18:40 | `crm-recorder.md` | Microsoft 365, HubSpot |
-| [ ] | `board-recorder (shadow)` | Weekdays 05:50 and 18:50 | `board-recorder.md` | Microsoft 365, monday.com |
-| [ ] | `books-recorder (shadow)` | Weekdays 06:00 | `books-recorder.md` | Microsoft 365, Xero, HubSpot |
-| [ ] | `records-clerk (shadow)` | Weekdays 06:10 | `records-clerk.md` | Microsoft 365, DocuSign |
-| [ ] | `calendar-keeper (shadow)` | Weekdays 06:20 and 13:20 | `calendar-keeper.md` | Microsoft 365, Calendly, Granola, HubSpot |
-| [ ] | `loop-tracker (shadow)` | Weekdays 06:30 | `loop-tracker.md` | Microsoft 365, HubSpot, Xero |
-| [ ] | `ops-architect (shadow)` | Friday 16:20 | `ops-architect.md` | Microsoft 365 |
-
-If the schedule box takes one time only, make two tasks for a role with two times, same prompt, and add "am" or "pm" to the name.
-
-Why so few connectors each. A run holds every tool of every connector attached to it. Fewer connectors means fewer ways a hostile message can do harm.
+Two things the first morning showed. The first digest took you 20 minutes against a ceiling of ten: its dated list ran to 35 lines. And each run is large: the five read back cost between about $5 and $10 at list price. Whether that counts against a plan limit cannot be established from here.
 
 ---
 
@@ -102,7 +73,7 @@ Search HubSpot for LOOKALIKE to find all three. An archived record sits in the r
 
 The roles write "cannot be established" until these exist. Give them in the design session and they are written to `OPS_REGISTRY.md`.
 
-- [ ] Who holds the Commercial Lead, Delivery Lead and Technical Lead seats.
+- [ ] Who holds the Commercial Lead, Engagement Lead and Technical Lead seats. **This one now blocks work.** Your yes to items 1, 7, 8, 9 and 10 of the 2026-12-08 digest is copied and not carried, because an answer counts only from the seat the ask names and those three seats have no holder.
 - [ ] The firm's holidays for the next twelve months.
 - [ ] The keep-current start date for the books. Before it is the catch-up, after it is daily entry.
 - [ ] Whether the Technical Lead agrees to `roles\board-recorder\TECHNICAL_LEAD_AGREEMENT.md`.

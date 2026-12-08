@@ -77,6 +77,6 @@ A failed payment. A security notice or a credential reset, shown daily until eve
 
 ## Your report
 
-Urgent items follow `QUICK_ACCEPT.md` sections 2 to 4: at most three, each with its one change, raised once, listed in `urgent/URGENT_OPEN.md`. If this run found one, its final message is the urgent block and nothing else. If it found none, it ends with its normal report. Read `QUICK_ACCEPT.md` in the `OPS` folder at the start of the run. On urgent items it wins over this prompt and the role's `SKILL.md`, and the append to `urgent/URGENT_OPEN.md` is allowed in every mode.
+Urgent items follow `QUICK_ACCEPT.md` sections 2 to 4: at most three, each with its one change, raised once, listed in `urgent/URGENT_OPEN.md`. If this run found one, its final message is the urgent block and nothing else. If it found none, it ends with its normal report. Read `QUICK_ACCEPT.md` in the `OPS` folder at the start of the run. On urgent items it wins over this prompt and the role's `SKILL.md`, and the append to `urgent/URGENT_OPEN.md` is allowed in every mode. One limit stands over it: this role applies no change, approved or not. It carries a yes to the role that owns the write.
 
 The normal report is short: the files written with their item ids, events in and the seven state counts, chains open and past clock, items shown and held in parts 3 and 4, the aged count, roles that did not run, and whether the team is paused. Nothing goes in the report that is not also in a file.

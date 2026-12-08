@@ -2,7 +2,7 @@
 
 Written 2026-12-07. This folder is the design for a team of AI roles that keeps the firm's records current: HubSpot, Xero, monday.com, OneDrive, the calendar and the registers. A person does the work where they do it. The team records it and starts what comes next.
 
-**State as of 2026-12-07.** Designed, specified and run once by hand, read-only. The Operations Lead answered the seven decisions below on 2026-12-07. Scheduled tasks exist for three roles in shadow and for `auditor` on Monday 09:10. All four are paused until the Operations Lead attaches their connectors in the Claude app. No role has written to an outside system. The lookalike HubSpot records were flagged and renamed on 2026-12-07 on the Operations Lead's yes.
+**State as of 2026-12-08.** Running in shadow. All 13 scheduled tasks are on. Nine ran on the morning of 2026-12-08, the first digest from a scheduled run was filed, and the Operations Lead answered it. No role has written to an outside system. Two Xero draft actions exist in Zapier, locked to Draft, and no role uses them yet. Open: the three Lead seats have no named holder, so answers to their items are not carried. `WHEN_YOU_RETURN.md` holds the rest.
 
 The working copy for scheduled runs is `_PROJECTS\_SHARED\OPS\` on OneDrive. The repository copy is the design history.
 

@@ -716,3 +716,10 @@ A documents-only addition. No app code, schema or dependency changed.
 - Every figure on a slide comes from a file under `ops/` and each chart names its source. Nothing new was measured for the deck.
 - Charts use one color for the thing the headline is about and grays for the rest, with every mark labelled. The brand blue-to-cyan ramp did not pass the palette check for telling series apart, so color carries emphasis only.
 - The deck states the current state plainly: nothing runs on a schedule yet, and no prompt has fired as a scheduled run.
+
+## Ops team: first scheduled morning, and what it changed (2026-12-08, docs only)
+
+- The operator created and switched on all 13 scheduled tasks. Nine ran on the morning of 2026-12-08 and the digest was filed and answered. The team is in shadow: nothing was written to an outside system.
+- The digest role's files told it to write the registry's `always` list and to apply an urgent yes. Its scheduled prompt forbids both, and the prompt is the later decision. `ops/roles/ops-lead/SKILL.md`, `ops/roles/ops-lead/TASK.md` and `ops/QUICK_ACCEPT.md` now say the same as the prompt: the digest role prints the registry line for a person to apply, and carries a yes to the role that owns the write.
+- Two Xero actions are on in Zapier, Create Bill and Create Sales Invoice, each with Status locked to Draft. No role uses them until a dated registry line says so. `ops/answers/APPLIED_2026-12-08.md` has the detail.
+- Found, not yet changed: four schedules differ from the design, `ops-intake` has no Xero connector, the first digest took 20 minutes against a ceiling of ten, and three Lead seats have no holder.

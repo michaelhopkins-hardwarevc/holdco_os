@@ -120,7 +120,7 @@ Applied: pending | <the recorder's log line>
 |---|---|---|---|
 | Digest, chains file, start lines, run log, closure report, pause notice | `_SHARED\OPS\` | A1 | None. Own files |
 | Copy a reply into `## Carried` | answers file | A1 | None. One wrong copy: the person types the file |
-| Add or remove a line of the `always` list | `OPS_REGISTRY.md` | A1, only on the Operations Lead's typed `always` or `stop` | None |
+| Print the line an `always` or `stop` needs | The digest and the answers file. Never `OPS_REGISTRY.md` | A1, on the Operations Lead's typed word. A person applies the line | None |
 | Rank, bundle and hold past the cap | digest | A2 `ASK`: the held list is shown, `pull` overrides | None. The rule changes on the Operations Lead's word |
 | Any system of record. Any message | all | A4 | None |
 
@@ -195,7 +195,7 @@ A single-step kind is closed on its route and counted. A chain closes when every
 4. A yes and a no on one item, or an item not in that digest: not carried, shown tomorrow as unreadable.
 5. The recorder applies on its next run and logs the `ANS-` id. The lead then fills `Applied`. Still pending: a header line "an answer was not applied". The person is never asked twice.
 6. `no` closes the block until the evidence changes. `later` shows it once more tomorrow, then holds it. `why` shows the evidence next morning and applies nothing. `undo` and `wrong` go to the recorder and count as a reversal under that write-type key. In `SHADOW` answers are carried and nothing is applied.
-7. `always <n>`, per `QUICK_ACCEPT.md` section 6. Group A only. Carry the yes, record the write type's key in the `always` list of `OPS_REGISTRY.md` as `key | date | digest line`, and report that type in part 2 from the next run. On a Group B item: "not available for this type". `stop <key>` removes the line at once.
+7. `always <n>`, per `QUICK_ACCEPT.md` section 6. Group A only. Carry the yes, record it in the answers file, and print the registry line `key | date | digest line` in the digest for a person to apply. On a Group B item: "not available for this type". `stop <key>` is printed the same way.
 
 ### 6.5 Assembling and ranking
 
