@@ -19,7 +19,7 @@ The fixed vocabulary `ops-intake` and `meeting-scribe` use in the `Kind` field. 
 | Delivery | `program.kickoff`, `deliverable.sent`, `client.feedback`, `review.held`, `date.moved`, `scope.change`, `blocker.raised`, `phase.complete`, `program.closed` |
 | Money in | `invoice.due`, `invoice.sent`, `payment.received`, `invoice.overdue` |
 | Money out | `bill.received`, `bill.due`, `payment.made`, `expense.receipt`, `payment.failed` |
-| Admin | `obligation.notice`, `vendor.form-request`, `contractor.engaged`, `subscription.change`, `hr.notice` |
+| Admin | `obligation.notice`, `vendor.form-request`, `contractor.engaged`, `subscription.change`, `hr.notice`, `security.notice`, `credential.reset` |
 | Cross-cutting | `decision.made`, `promise.made`, `promise.received`, `request.received`, `meeting.needs-scheduling`, `document.arrived` |
 
 ---
@@ -28,7 +28,8 @@ The fixed vocabulary `ops-intake` and `meeting-scribe` use in the `Kind` field. 
 
 **Trigger:** `contact.new` or `intro.made`. A real two-way exchange with someone outside the firm who is not in HubSpot. Clock: one working day.
 
-1. `crm-recorder` creates the contact and company from the signature block and the thread. HubSpot. **A1.** Source line names the evidence.
+1. `crm-recorder` creates the contact from the signature block and the thread, matched on the full email address and never on the display name. HubSpot. **A1** only where the email domain already belongs to a company on record. A domain not on record is **A3**, shown beside the nearest known domain so a lookalike is visible. Source line names the evidence.
+   The reason: on 2026-11-20 HubSpot auto-created two contacts and a company from `sumnhydraton.com`, a lookalike of a client domain, one under a real contact's name. A record the role suspects is junk is flagged, never deleted or merged.
 2. `crm-recorder` logs the exchange as an activity on the contact. HubSpot. **A1.**
 3. `ops-intake` adds the counterparty to `ROUTING_RULES.md` as unrouted if the entity or program is not evident. `ops-architect` proposes the rule. **A2.**
 4. If the exchange is evidently about work for hire: `crm-recorder` proposes a deal at the entry stage with amount basis stated per `pipeline-precision`. HubSpot. **A2.**
@@ -125,7 +126,7 @@ Received:
 3. `crm-recorder` logs it on the deal. HubSpot. **A1.**
 
 Overdue:
-1. `loop-tracker` drafts the reminder at 7, 21 and 45 days past due, each firmer, naming the invoice number and amount. Outlook draft. **A2**, human sends.
+1. `loop-tracker` drafts the reminder at 7, 21 and 45 days past due, each firmer, naming the invoice number and amount as Xero holds them. Outlook draft. **A3**, human sends. No draft carries bank or payment details. Payment instructions go out only from the locked template, to an address on the client record, on a human send.
 2. `ops-lead` lists receivables past 45 days in **Only you** once a week.
 
 ## C10. A bill arrives
@@ -136,7 +137,7 @@ Overdue:
 2. `records-clerk` files the bill PDF. OneDrive. **A1.**
 3. `books-recorder` lists bills due in the next seven days in the digest, once a week, with the total.
 4. **Human:** payment is approved and made by a person. No agent pays.
-5. A failed payment or expiring card goes straight to **Only you** the same morning.
+5. A failed payment or expiring card goes straight to **Dated and at risk** the same morning, once, with the service it will cut off and the date. Repeat notices for the same bill update that one line. Nine unread notices for one invoice is the failure this step exists to end.
 
 ## C11. An obligation notice arrives
 
@@ -179,7 +180,7 @@ Banking details go out only on a human send. No agent types an account number in
 
 **Trigger:** `document.arrived`. An attachment that matters, or a file in `_INBOX`. Clock: per the Friday sweep for bulk, one working day for anything signed or commercial.
 
-1. `records-clerk` classifies it. Commercial and legal documents are filed to the program folder **and** listed in the digest, replacing the `_REVIEW` holding pattern for documents whose program is evident. Where the program is not evident it goes to `_REVIEW` as today. **A1** for the copy, the original stays where it was.
+1. `records-clerk` classifies it. A signature request or a "completed document" notice is checked against the sender's domain and the envelope in the signing account before it counts as a document: 30 of 47 such notices in the audit window were phishing. Commercial and legal documents are filed to the program folder **and** listed in the digest, replacing the `_REVIEW` holding pattern for documents whose program is evident. Where the program is not evident it goes to `_REVIEW` as today. **A1** for the copy, the original stays where it was.
 2. If it is signed: C5. If it is a bill: C10. If it is a notice: C11. If it is a proposal we sent: C3.
 
 ## C16. A decision is made
@@ -189,6 +190,18 @@ Banking details go out only on a human send. No agent types an account number in
 1. `decision-capture` receives the candidate as `RD-PROPOSED-n` through the CANON_PENDING channel. Existing role, existing boundary. **A2.**
 2. `ops-lead` checks what the decision unblocks against open loops and board items and names them in the proposal's `Unblocks` line.
 3. The recorders do nothing until the decision is confirmed. A proposed decision is never acted on.
+
+## C17. An account is compromised or a credential is reset
+
+**Trigger:** `security.notice` or `credential.reset`. A password or card is reset, a sign-in or DNS change notice arrives, a mass-delete notice arrives, a lookalike domain is seen. Clock: same morning.
+
+The reason: after the November mailbox compromise, cards and logins were reset and nothing listed what had to be reconnected. Calendly stayed off, the Microsoft 365 card kept declining, a DNS change notice sat unread.
+
+1. `ops-intake` puts the notice on the ledger at top weight and marks the affected mail window as contaminated. **A1.**
+2. `obligations-keeper` opens the reconnect checklist from `OBLIGATIONS.md`: every service billed to the card or tied to the login, each with a line to confirm. **A1.**
+3. `ops-lead` lists it under **Dated and at risk** every day until each line is confirmed.
+4. `crm-recorder` and `loop-tracker` treat any contact, promise or payment instruction first seen inside the contaminated window as unconfirmed until a second surface agrees.
+5. **Human:** the security response itself. No agent changes a password, a card, a DNS record or a mail rule. This work belongs with an IT provider.
 
 ---
 

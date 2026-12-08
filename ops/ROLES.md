@@ -45,7 +45,7 @@ What each role may do without asking, what it proposes, and what it never touche
 |---|---|---|---|
 | `ops-intake` | Writes the ledger | A routing rule for an unknown counterparty | Any system of record. Any conclusion |
 | `meeting-scribe` | Writes extracted events | Nothing | Quoting a figure from a degraded transcript. Paraphrase in quotation marks |
-| `crm-recorder` | Log an activity or note. Create a contact or company from a real exchange. Associate an orphan deal to its evident company | New deal. Stage, amount, close date, owner, next step | Closed won or lost. Merge. Delete. Any pipeline figure. Any message |
+| `crm-recorder` | Log an activity or note. Create a contact from a real exchange where the email domain is already a company on record. Associate an orphan deal to its evident company | A contact or company on a new domain. New deal. Stage, amount, close date, owner, next step | Closed won or lost. Merge. Delete. Any pipeline figure. Any message |
 | `board-recorder` | Post an update on an item | New item. Status, date, owner, timeline. New board or workspace | Delete or archive. Reassign a person without the Technical Lead. Notify a client |
 | `books-recorder` | Nothing in Xero until write access exists and is earned | Draft invoice. Draft bill. Payment match. Contact or tracking option to add | Approve, send, pay, void, reconcile, journal. Anything in payroll |
 | `records-clerk` | Copy a document into its program folder. Manifest addendum. Register row | Move or rename an original. File anything whose program is not evident | Delete. Overwrite. Edit a `MANIFEST.md` in place. Send a document out |
@@ -98,17 +98,18 @@ What each role may do without asking, what it proposes, and what it never touche
 
 ## Build order
 
-One role, prove it, next role, then the manager. Tonight builds all the specs and runs every recorder once in backfill, which is the verification the doctrine requires before a role ships. Scheduling follows the order below, each started only when the one before it has a clean week.
+One role, prove it, next role, then the manager. Tonight builds all the specs and runs every recorder once in backfill, which is the verification the doctrine requires before a role ships. Scheduling follows the order below, each started only when the one before it has a clean week. The order was revised on 2026-12-07 after the eight audits reported: it now follows where the dated exposure and the largest hand work are, not where the design started.
 
 1. `ops-intake`. Nothing downstream works without the ledger.
 2. `meeting-scribe`. The largest source of unrecorded commitments.
-3. `loop-tracker`. First visible relief: nothing promised gets forgotten.
-4. `crm-recorder`. The system with the most known rot.
-5. `records-clerk`. Signed paper stops sitting in a staging folder.
-6. `board-recorder`. Needs the Technical Lead's agreement on write authority first.
-7. `books-recorder`. Needs the Xero write question answered first.
-8. `obligations-keeper`, `calendar-keeper`.
-9. `ops-lead`. The manager comes after the roles it manages have run, per doctrine.
-10. `ops-architect`.
+3. `obligations-keeper`. Moved up after the audit. Dated exposure is already open: a retirement plan amendment due 2026-12-31, a domain cancelling 2026-12-17, a Microsoft 365 invoice past due, payroll funded late three times. It writes one file and touches no outside system, so it is safe to start early.
+4. `loop-tracker`. First visible relief: nothing promised gets forgotten.
+5. `books-recorder`, in observe mode. Moved up after the audit. No bill has been entered since 2026-08-03 and nobody keeps the books. It cannot write to Xero. Until the Xero write question is answered it produces the weekly list a bookkeeper works from: bills seen, invoices owed, payments to match.
+6. `crm-recorder`. The system with the most known rot.
+7. `calendar-keeper`. The largest clerical drain on the seat holder. Reactivating Calendly comes first and is a human step.
+8. `records-clerk`. Signed paper stops sitting in a staging folder.
+9. `board-recorder`. Needs the Technical Lead's agreement on write authority first.
+10. `ops-lead`. The manager comes after the roles it manages have run, per doctrine.
+11. `ops-architect`.
 
 Until `ops-lead` is scheduled, each role's own run log carries its proposals and the digest is assembled by hand on request.
