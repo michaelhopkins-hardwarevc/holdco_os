@@ -2,6 +2,107 @@
 
 Short notes on non-obvious choices. Newest first.
 
+## 2026-12-03: The database enforces the money rule (migration 0022)
+
+Operator approval, December 3, 2026: column grants plus owner-only money views
+("A plus C"). This closes the gap the entry below left open.
+
+- **Why the app rule was not enough.** Every login is the same Postgres role
+  (`authenticated`), and migration 0001 granted it SELECT on whole tables. Row
+  policies filter rows, not columns. A member with their own session token and
+  the public API key could read `resource.bill_rate` from the Supabase REST API.
+  The browser never does this (it uses Supabase for sign-in and file storage
+  only), but nothing stopped it.
+- **Shared tables: column grants.** On `resource`, `time_entry`, `assignment`,
+  `project` and `phase` the login role keeps SELECT on every column except the
+  rates and dollar amounts. Selecting one of those, or `select *`, is refused
+  for every login, owners included.
+- **Money is read through five views.** `resource_money`, `time_entry_money`,
+  `assignment_money`, `project_money`, `phase_money`. Each returns a row only
+  where the caller is owner or admin of the row's entity
+  (`app_money_entity_ids()`). Loaders left-join the view on `id`, so a
+  non-admin gets the row with null money and the page still loads. The views
+  are read-only for logins and closed to visitors who are not signed in.
+- **One loader, two connections.** The views also return every row to a caller
+  who could read the column directly, which is the server's own connection.
+  Without that, a loader shared by a page and a server job would silently
+  return blanks on the server side.
+- **Money-only tables: role-aware row policy.** `invoice`, `invoice_line`,
+  `payment`, `expense` and `rate_override` are readable by owners and admins of
+  the entity only. A staff member cannot read an expense row, their own
+  included. The app already answers 404 on those pages for them.
+- **The rule is per entity.** Admin in one entity and staff in another sees
+  money for the first only.
+- **New columns are closed by default.** A column added to one of the five
+  shared tables is not readable by a login until a migration grants it.
+  `db/money-privacy.test.ts` fails with the table and column name when a grant
+  is missing, and when the database's role list drifts from `MONEY_ROLE_NAMES`.
+- **Rule for new reads.** Never select a rate or dollar column of those five
+  tables from the base table in a read. Join the money view
+  (`db/schema/money.ts`; the column sets at the top of `lib/queries.ts` show
+  the pattern). Writes run on the server's connection and are unaffected.
+- **Dollar sums are 0, not an error, for a non-admin.** `projectProfitability`,
+  `firmDashboard`, `openWipByClient` and `computeWip` still run for any member:
+  hours are real, dollar sums are 0, contract values and dollar budgets are
+  null. Pages hide those figures already.
+- **Dashboard burn is in hours for non-admins.** Percent of fee is made of
+  dollars, so a manager or staff dashboard can no longer compute it. Their burn
+  panel and "needs attention" list now show percent of budgeted hours
+  (`projectBurn` in `lib/dashboard-view.ts`). Owners and admins still see
+  percent of fee. On the Projects list, a project with no hour budget shows a
+  dash for a non-admin instead of a fee percentage.
+- **"Security definer view" warnings are expected.** Supabase's advisor will
+  flag the five views. They are meant to read with their owner's rights: the
+  login role cannot read the columns itself, so the view's WHERE clause is the
+  only door. They are `security_barrier` views.
+- **Not verified from here: production grants.** Supabase can also grant new
+  tables to the logged-out role (`anon`) by default. The migration revokes
+  from `anon` as well as `authenticated`. Check
+  `information_schema.role_table_grants` for the five tables before and after
+  applying it.
+- **Ship the code and the migration together.** The old loaders are refused
+  once the grants are revoked, and the new loaders need the views. Apply the
+  migration as the new build goes live, at a quiet hour. Pages that read the
+  five shared tables fail during any gap between the two.
+- **Not changed.** INSERT, UPDATE and DELETE privileges. Row-level security
+  already blocks them for logins (there are no write policies), and all writes
+  go through role-checked server actions.
+
+## 2026-12-03: Only owners and admins see rates or dollars
+
+- **One rule, one place.** `lib/access.ts` holds `canSeeMoney(role)`: owner and
+  admin, nobody else. Operator instruction, December 3, 2026: "non-admin views,
+  no one should see rates or $." Managers are non-admins, so a manager now works
+  in hours too. Changing who sees money is a one-line edit to `MONEY_ROLE_NAMES`.
+- **What a staff or manager login no longer gets.** Their own bill and cost rate
+  on the dashboard; the Bill and Cost columns on Resources; contract value and
+  budget amounts on Projects; open WIP on Clients; value columns on
+  Assignments; the firm dashboard and profitability report (Reports sends them
+  to utilization, which is hours only); Invoices and Expenses (404, and gone
+  from the sidebar); every CSV that carries a rate or amount (403).
+- **Hidden means not sent.** The timesheet grid is a client component, so its
+  rows used to carry `billRate` and `costRate` to every browser. They are now
+  left out of the page data unless the viewer may see money. The save action
+  drops any rate a non-admin sends (`withoutRates`), and `applyTimesheet` keeps
+  the rate already on an entry when a cell carries none, so an admin's per-row
+  override survives the person's next save.
+- **Managers keep the Billable checkbox.** Billable is not a dollar figure, and
+  setting it is a manager job. Only the rate inputs moved behind the money rule.
+- **The database was closed the same day.** This change alone left rates and
+  amounts readable straight from the database by any entity member. Migration
+  0022 closes that. See the entry above.
+- **A guard test.** `lib/money-gate.test.ts` scans every screen file: one that
+  formats money without asking the gate fails the suite.
+- **Project names lead.** `lib/labels.ts` renders a project as
+  `Name (P-6025)` on the timesheet: grid rows, signals, charge pickers, daily
+  notes. The number alone meant nothing to the people logging time.
+- **Dropdowns showed internal ids.** The Base UI `Select` shows the raw value
+  unless it is given `items`. The timesheet pickers and the entity switcher now
+  pass them. Other admin screens still have this and are not changed here.
+- **White-on-white lists.** The app is dark only but never said so to the
+  browser, so native `<select>` lists drew white under near-white text.
+  `color-scheme: dark` on `:root` fixes every native control at once.
+
 ## 2026-12-03: Miro board edits become proposed time
 
 Ryan Hahn manages work on Miro boards. Michael chose (December 3, 2026) that

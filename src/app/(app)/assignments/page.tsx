@@ -18,6 +18,7 @@ import {
 } from "@/lib/actions/assignments";
 import { planVsActual } from "@/lib/assignments";
 import { listAssignmentsForWeek, listWeekActuals } from "@/lib/assignments-db";
+import { canSeeMoney } from "@/lib/access";
 import { MANAGER_ROLES, requireActiveEntity } from "@/lib/auth";
 import { formatCents } from "@/lib/money";
 import {
@@ -44,6 +45,8 @@ export default async function AssignmentsPage({
   const sp = await searchParams;
   const week = getWeek(sp.week ?? toISODate(new Date()));
   const isManager = MANAGER_ROLES.includes(active.role);
+  // Value columns and the weekly file carry rates: owners and admins only.
+  const showMoney = canSeeMoney(active.role);
 
   const data = await runWithUser(ctx.authUser.id, async (tx) => {
     // Staff see their own lines only. The table is entity-readable under RLS,
@@ -81,6 +84,8 @@ export default async function AssignmentsPage({
     };
   });
 
+  // Rates are null from the database for anyone but an owner or admin. The
+  // hour comparison does not need them, and the value columns are not shown.
   const result = planVsActual(
     data.plan.map((a) => ({
       assignmentId: a.id,
@@ -88,14 +93,14 @@ export default async function AssignmentsPage({
       projectId: a.projectId,
       phaseId: a.phaseId,
       expectedHours: Number(a.expectedHours),
-      billRate: a.billRate,
+      billRate: a.billRate ?? 0,
     })),
     data.actuals.map((e) => ({
       resourceId: e.resourceId,
       projectId: e.projectId,
       phaseId: e.phaseId,
       hours: Number(e.hours),
-      billRate: e.billRate,
+      billRate: e.billRate ?? 0,
     })),
   );
   const lineById = new Map(result.lines.map((l) => [l.assignmentId, l]));
@@ -111,7 +116,7 @@ export default async function AssignmentsPage({
   );
   const selectClass =
     "border-line bg-carbon text-bone h-9 rounded-md border px-2 text-sm";
-  const colCount = isManager ? 9 : 6;
+  const colCount = 6 + (showMoney ? 2 : 0) + (isManager ? 1 : 0);
 
   return (
     <div className="flex flex-col gap-7">
@@ -139,7 +144,7 @@ export default async function AssignmentsPage({
             >
               Next →
             </Link>
-            {isManager && (
+            {showMoney && (
               <a
                 href={`/api/export?type=weekly-time&entityId=${active.entityId}&week=${week.start}`}
                 className={buttonVariants({ size: "sm" })}
@@ -168,7 +173,7 @@ export default async function AssignmentsPage({
           note="other programs, phases and indirect time"
           accent="blaze"
         />
-        {isManager && (
+        {showMoney && (
           <StatTile
             label="Expected value"
             value={formatCents(result.totalExpectedValue)}
@@ -186,13 +191,13 @@ export default async function AssignmentsPage({
             <TableHead className="text-right">Expected h</TableHead>
             <TableHead className="text-right">Logged h</TableHead>
             <TableHead className="text-right">Variance h</TableHead>
-            {isManager && (
+            {showMoney && (
               <>
                 <TableHead className="text-right">Expected $</TableHead>
                 <TableHead className="text-right">Logged $</TableHead>
-                <TableHead></TableHead>
               </>
             )}
+            {isManager && <TableHead></TableHead>}
           </TableRow>
         </TableHeader>
         <TableBody>
@@ -238,7 +243,7 @@ export default async function AssignmentsPage({
                   >
                     {signed(l.varianceHours)}
                   </TableCell>
-                  {isManager && (
+                  {showMoney && (
                     <>
                       <TableCell className="text-right font-mono">
                         {formatCents(l.expectedValue)}
@@ -246,6 +251,10 @@ export default async function AssignmentsPage({
                       <TableCell className="text-right font-mono">
                         {formatCents(l.actualValue)}
                       </TableCell>
+                    </>
+                  )}
+                  {isManager && (
+                    <>
                       <TableCell className="text-right">
                         <form action={deleteAssignment}>
                           <input
@@ -346,9 +355,10 @@ export default async function AssignmentsPage({
           </form>
           <p className="text-alum-2 border-line border-t px-4 py-3 text-xs">
             Saving the same person and program phase again replaces its hours.
-            Value is the hours at the person&apos;s bill rate today, and stays
-            fixed for this week if the rate changes later. A phase must exist on
-            the program before it can be planned.
+            {showMoney
+              ? " Value is the hours at the person's bill rate today, and stays fixed for this week if the rate changes later."
+              : ""}{" "}
+            A phase must exist on the program before it can be planned.
           </p>
         </Panel>
       )}

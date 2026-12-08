@@ -15,6 +15,10 @@ import { saveTimesheet } from "@/lib/actions/timesheet";
 import { spreadPlannedHours } from "@/lib/assignments";
 import { centsToDollars, dollarsToCentsOrZero } from "@/lib/money";
 
+// Dropdown lists size to their longest option instead of the narrow trigger,
+// so a full project name is readable.
+const WIDE_LIST = "w-max max-w-[min(90vw,34rem)] min-w-(--anchor-width)";
+
 export type GridRow = {
   key: string;
   label: string;
@@ -23,12 +27,14 @@ export type GridRow = {
   phaseId: string | null;
   indirectCodeId: string | null;
   hours: Record<string, number>;
-  billRate: number; // cents
-  costRate: number; // cents
+  // Cents. Present only when the viewer may see money; otherwise the server
+  // keeps the entry's own rates (or the resource's, for a new entry).
+  billRate?: number;
+  costRate?: number;
   billable: boolean;
 };
 
-type ProjectOpt = { id: string; code: string; name: string };
+type ProjectOpt = { id: string; label: string };
 type PhaseOpt = { id: string; projectId: string; name: string };
 type IndirectOpt = { id: string; code: string };
 
@@ -40,6 +46,7 @@ export function TimesheetGrid({
   dayLabels,
   editable,
   canOverride,
+  showMoney,
   resourceBillRate,
   resourceCostRate,
   initialRows,
@@ -54,9 +61,12 @@ export function TimesheetGrid({
   days: string[];
   dayLabels: string[];
   editable: boolean;
+  /** Managers and up may change whether a row is billable. */
   canOverride: boolean;
-  resourceBillRate: number;
-  resourceCostRate: number;
+  /** Owners and admins only: show and edit the bill and cost rates. */
+  showMoney: boolean;
+  resourceBillRate?: number;
+  resourceCostRate?: number;
   initialRows: GridRow[];
   /** The week's plan by row key: expected hours and where they came from. */
   planned?: Record<string, { hours: number; scopeRef: string | null }>;
@@ -76,6 +86,19 @@ export function TimesheetGrid({
   const projectPhases = useMemo(
     () => phases.filter((p) => p.projectId === projectId),
     [phases, projectId],
+  );
+  // Passed to each Select so the closed box shows the name, not the id.
+  const projectItems = useMemo(
+    () => projects.map((p) => ({ value: p.id, label: p.label })),
+    [projects],
+  );
+  const phaseItems = useMemo(
+    () => projectPhases.map((p) => ({ value: p.id, label: p.name })),
+    [projectPhases],
+  );
+  const indirectItems = useMemo(
+    () => indirectCodes.map((c) => ({ value: c.id, label: c.code })),
+    [indirectCodes],
   );
 
   function setCell(rowKey: string, date: string, value: string) {
@@ -114,7 +137,7 @@ export function TimesheetGrid({
       ...prev,
       {
         key,
-        label: `${proj?.code ?? ""} · ${ph?.name ?? ""}`,
+        label: [proj?.label, ph?.name].filter(Boolean).join(" · "),
         chargeType: "project",
         projectId,
         phaseId,
@@ -143,7 +166,7 @@ export function TimesheetGrid({
         phaseId: null,
         indirectCodeId,
         hours: {},
-        billRate: 0,
+        billRate: showMoney ? 0 : undefined,
         costRate: resourceCostRate,
         billable: false,
       },
@@ -277,40 +300,44 @@ export function TimesheetGrid({
                     {canOverride && (
                       <td className="px-2 py-1">
                         <div className="flex items-center gap-2 whitespace-nowrap">
-                          <label className="flex items-center gap-1 text-xs text-muted-foreground">
-                            Bill $
-                            <Input
-                              type="number"
-                              min={0}
-                              step={1}
-                              disabled={
-                                !editable || pending || r.chargeType === "indirect"
-                              }
-                              className="h-8 w-20"
-                              value={centsToDollars(r.billRate)}
-                              onChange={(e) =>
-                                patchRow(r.key, {
-                                  billRate: dollarsToCentsOrZero(e.target.value),
-                                })
-                              }
-                            />
-                          </label>
-                          <label className="flex items-center gap-1 text-xs text-muted-foreground">
-                            Cost $
-                            <Input
-                              type="number"
-                              min={0}
-                              step={1}
-                              disabled={!editable || pending}
-                              className="h-8 w-20"
-                              value={centsToDollars(r.costRate)}
-                              onChange={(e) =>
-                                patchRow(r.key, {
-                                  costRate: dollarsToCentsOrZero(e.target.value),
-                                })
-                              }
-                            />
-                          </label>
+                          {showMoney && (
+                            <>
+                              <label className="flex items-center gap-1 text-xs text-muted-foreground">
+                                Bill $
+                                <Input
+                                  type="number"
+                                  min={0}
+                                  step={1}
+                                  disabled={
+                                    !editable || pending || r.chargeType === "indirect"
+                                  }
+                                  className="h-8 w-20"
+                                  value={centsToDollars(r.billRate)}
+                                  onChange={(e) =>
+                                    patchRow(r.key, {
+                                      billRate: dollarsToCentsOrZero(e.target.value),
+                                    })
+                                  }
+                                />
+                              </label>
+                              <label className="flex items-center gap-1 text-xs text-muted-foreground">
+                                Cost $
+                                <Input
+                                  type="number"
+                                  min={0}
+                                  step={1}
+                                  disabled={!editable || pending}
+                                  className="h-8 w-20"
+                                  value={centsToDollars(r.costRate)}
+                                  onChange={(e) =>
+                                    patchRow(r.key, {
+                                      costRate: dollarsToCentsOrZero(e.target.value),
+                                    })
+                                  }
+                                />
+                              </label>
+                            </>
+                          )}
                           <label className="flex items-center gap-1 text-xs text-muted-foreground">
                             <input
                               type="checkbox"
@@ -364,19 +391,20 @@ export function TimesheetGrid({
             <div className="flex flex-col gap-1">
               <span className="text-xs text-muted-foreground">Project</span>
               <Select
+                items={projectItems}
                 value={projectId}
                 onValueChange={(v) => {
                   setProjectId(String(v));
                   setPhaseId("");
                 }}
               >
-                <SelectTrigger className="w-[180px]">
+                <SelectTrigger className="w-[300px]">
                   <SelectValue placeholder="Project" />
                 </SelectTrigger>
-                <SelectContent>
+                <SelectContent className={WIDE_LIST}>
                   {projects.map((p) => (
                     <SelectItem key={p.id} value={p.id}>
-                      {p.code} · {p.name}
+                      {p.label}
                     </SelectItem>
                   ))}
                 </SelectContent>
@@ -384,11 +412,15 @@ export function TimesheetGrid({
             </div>
             <div className="flex flex-col gap-1">
               <span className="text-xs text-muted-foreground">Phase</span>
-              <Select value={phaseId} onValueChange={(v) => setPhaseId(String(v))}>
-                <SelectTrigger className="w-[160px]">
+              <Select
+                items={phaseItems}
+                value={phaseId}
+                onValueChange={(v) => setPhaseId(String(v))}
+              >
+                <SelectTrigger className="w-[180px]">
                   <SelectValue placeholder="Phase" />
                 </SelectTrigger>
-                <SelectContent>
+                <SelectContent className={WIDE_LIST}>
                   {projectPhases.map((p) => (
                     <SelectItem key={p.id} value={p.id}>
                       {p.name}
@@ -406,13 +438,14 @@ export function TimesheetGrid({
             <div className="flex flex-col gap-1">
               <span className="text-xs text-muted-foreground">Indirect code</span>
               <Select
+                items={indirectItems}
                 value={indirectCodeId}
                 onValueChange={(v) => setIndirectCodeId(String(v))}
               >
                 <SelectTrigger className="w-[180px]">
                   <SelectValue placeholder="Indirect code" />
                 </SelectTrigger>
-                <SelectContent>
+                <SelectContent className={WIDE_LIST}>
                   {indirectCodes.map((c) => (
                     <SelectItem key={c.id} value={c.id}>
                       {c.code}

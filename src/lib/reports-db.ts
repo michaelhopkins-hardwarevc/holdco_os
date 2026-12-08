@@ -1,5 +1,14 @@
 import { and, eq, gte, isNull, lte, sql } from "drizzle-orm";
-import { indirectCode, phase, project, resource, timeEntry } from "@/db/schema";
+import {
+  indirectCode,
+  phase,
+  phaseMoney,
+  project,
+  projectMoney,
+  resource,
+  timeEntry,
+  timeEntryMoney,
+} from "@/db/schema";
 import { computeArAging, computeWip } from "@/lib/invoicing-db";
 import type { QueryDb } from "@/lib/queries";
 import { marginPct, pctFeeUsed, utilizationPct } from "@/lib/reports";
@@ -19,12 +28,17 @@ function timeInRange(entityId: string, range?: DateRange) {
 }
 
 // Reusable SQL sums over time_entry. Hours are numeric; cents are integers.
+//
+// Dollars come from the time_entry_money view (migration 0022), which a query
+// must join to use these sums. The view has rows only for an owner or admin
+// of the entity (or the server's own connection), so for anyone else every
+// dollar sum is 0 while the hour sums are unaffected.
 const sumHours = sql<number>`coalesce(sum(${timeEntry.hours}), 0)::float`;
 const sumBillableHours = sql<number>`coalesce(sum(case when ${timeEntry.billable} then ${timeEntry.hours} else 0 end), 0)::float`;
-const sumBillable = sql<number>`coalesce(sum(${timeEntry.billableAmount}), 0)::int`;
-const sumCost = sql<number>`coalesce(sum(${timeEntry.costAmount}), 0)::int`;
+const sumBillable = sql<number>`coalesce(sum(${timeEntryMoney.billableAmount}), 0)::int`;
+const sumCost = sql<number>`coalesce(sum(${timeEntryMoney.costAmount}), 0)::int`;
 // WIP = approved, billable, not yet invoiced (matches computeWip's time leg).
-const sumWip = sql<number>`coalesce(sum(case when ${timeEntry.status} = 'approved' and ${timeEntry.billable} and ${timeEntry.invoiceId} is null then ${timeEntry.billableAmount} else 0 end), 0)::int`;
+const sumWip = sql<number>`coalesce(sum(case when ${timeEntry.status} = 'approved' and ${timeEntry.billable} and ${timeEntry.invoiceId} is null then ${timeEntryMoney.billableAmount} else 0 end), 0)::int`;
 
 // --- Project profitability --------------------------------------------------
 
@@ -74,9 +88,10 @@ export async function projectProfitability(
       code: project.code,
       name: project.name,
       type: project.type,
-      contractValue: project.contractValue,
+      contractValue: projectMoney.contractValue,
     })
     .from(project)
+    .leftJoin(projectMoney, eq(projectMoney.id, project.id))
     .where(and(eq(project.entityId, entityId), isNull(project.deletedAt)))
     .orderBy(project.code);
 
@@ -86,10 +101,11 @@ export async function projectProfitability(
       projectId: phase.projectId,
       name: phase.name,
       budgetHours: phase.budgetHours,
-      budgetAmount: phase.budgetAmount,
+      budgetAmount: phaseMoney.budgetAmount,
       sortOrder: phase.sortOrder,
     })
     .from(phase)
+    .leftJoin(phaseMoney, eq(phaseMoney.id, phase.id))
     .where(and(eq(phase.entityId, entityId), isNull(phase.deletedAt)))
     .orderBy(phase.sortOrder);
 
@@ -104,6 +120,7 @@ export async function projectProfitability(
       wip: sumWip,
     })
     .from(timeEntry)
+    .leftJoin(timeEntryMoney, eq(timeEntryMoney.id, timeEntry.id))
     .where(and(timeInRange(entityId, range), sql`${timeEntry.projectId} is not null`))
     .groupBy(timeEntry.projectId, timeEntry.phaseId);
 
@@ -190,9 +207,11 @@ export async function openWipByClient(
   const rows = await db
     .select({
       clientId: project.clientId,
-      wip: sql<number>`coalesce(sum(${timeEntry.billableAmount}), 0)::int`,
+      wip: sql<number>`coalesce(sum(${timeEntryMoney.billableAmount}), 0)::int`,
     })
     .from(timeEntry)
+    // Inner join: with no money rows there is no WIP to report at all.
+    .innerJoin(timeEntryMoney, eq(timeEntryMoney.id, timeEntry.id))
     .innerJoin(project, eq(project.id, timeEntry.projectId))
     .where(
       and(
@@ -327,6 +346,7 @@ export async function firmDashboard(
       totalHours: sumHours,
     })
     .from(timeEntry)
+    .leftJoin(timeEntryMoney, eq(timeEntryMoney.id, timeEntry.id))
     .where(timeInRange(entityId, range));
 
   const wip = await computeWip(db, entityId);
