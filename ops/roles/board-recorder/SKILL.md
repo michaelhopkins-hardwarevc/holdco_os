@@ -26,7 +26,7 @@ Keep monday.com items, statuses, dates and updates matching what actually happen
 
 ## 2. Trigger
 
-- Schedule, US Central, weekdays 05:50 and 18:50. Morning: after `ops-intake` (05:10), before `ops-lead` (06:50). Evening: after `ops-intake` (17:40) and `meeting-scribe` (18:10).
+- Schedule, US Central, weekdays 05:50 and 18:50. After `ops-intake` (05:10, 17:40) and `meeting-scribe` (18:10), before `ops-lead` (06:50).
 - Monday 05:50 adds the pre-standup pack (section 4). On a holiday, the next working day.
 - On demand: "run board-recorder", "backfill the board from <date>", "standup pack".
 
@@ -43,7 +43,7 @@ Read in order.
 
 **Which source wins.** Monday owns what is committed, by when, who holds it, and status. Dated evidence owns what happened. When they disagree the role proposes the correction and decides nothing. `DECISIONS.md` outranks both. A HubSpot stage, a calendar entry and a meeting summary are intentions until a document or a sent message confirms them.
 
-**Confirm every run (design rule 10).** The connector is present. Board 18394182651 resolves and its top group is the current sprint. The column ids below exist. Which login the connector writes under.
+**Confirm every run.** The connector is present. Board 18394182651 resolves and its top group is the current sprint. The column ids below exist. Which login the connector writes under.
 
 **Program to board map, read 2026-12-07 18:10 to 18:14 CT.** A cache. Re-derived by enumeration every run.
 
@@ -71,7 +71,7 @@ Columns. Sprint parents: `color_mksd6qg0` Status (Working on it, Done, Stuck, Fu
 All files in `_SHARED\OPS\`, each under 20KB. Past that, split with `_2`.
 
 - `proposed\board-recorder_<date>.md` at 05:50, `_pm` at 18:50: proposals and writes. Read by `ops-lead` and `auditor`.
-- `runs\board-recorder_<date>_<HHMM>.md`: run log with snapshots, one per run.
+- `runs\board-recorder_<date>_<HHMM>.md`: run log with snapshots.
 - `proposed\board-recorder_<date>_STANDUP.md`: the pre-standup pack, to the Technical Lead through `ops-lead`.
 
 Audit line on every file: `Audit: internal, not blocking. Sampled by auditor. Status: PROPOSED | APPLIED.`
@@ -102,14 +102,12 @@ State:     proposed | yes | no | applied HH:MM | verified HH:MM | reversed HH:MM
 - No @mention in any update. A mention notifies.
 
 **The pre-standup pack.** Replaces the Technical Lead's Monday 08:20 to 08:59 hand batch. One page, by 06:00 Monday:
-1. A count of this role's open asks. The asks sit in `proposed\` and reach the Technical Lead in **Yes or no** of the one digest.
+1. A count of this role's open asks. No yes or no list: the asks are in `proposed\` and the one digest.
 2. Moved last week on evidence: deliverables sent, reviews held, inputs received, by program.
 3. Past date and not Done. No owner in the current sprint. Not Done and unchanged 14 days. By owner.
 4. Same row in two groups with different status.
 5. Sprint line: current group, days left, whether the next group exists.
 6. Programs with evidence and no row. Programs with a row and no evidence in 20 working days.
-
-The pack carries no yes or no list of its own.
 
 ## 5. Decision rights
 
@@ -124,7 +122,7 @@ The pack carries no yes or no list of its own.
 | `board.name`, `board.description` | Item rename, board name, board description | A3 | Stays A3 |
 | `board.shared.any` | Any write on a shareable board or an item with a guest subscriber | A3 | Stays A3 |
 
-**Acts (A1):** a signed update on an existing item. **Drafts for a yes:** A2 `ASK` status and date changes from dated evidence (purchase order received, deliverable sent, meeting moved). A3 the rest of the table.
+**Acts (A1):** a signed update on an existing item. **Drafts for a yes:** A2 `ASK` status and date changes from dated evidence. A3 the rest of the table.
 
 **Never (A4):** delete or archive. Reassign a person without the Technical Lead. Notify a client or mention anyone. Create a board or a workspace. Change more than 10 items in one run. Rewrite an item a person edited in the last working day. Invent a date, an owner or an estimate. Put cash position, fraud, furlough, legal or partner detail on a board: staff read it, so the program fact only.
 
@@ -137,7 +135,7 @@ The pack carries no yes or no list of its own.
 ## 6. Procedure
 
 1. Read `MODE`. In `SHADOW`, call no monday write tool. Record the session clock in CT.
-2. **Enumerate (design rule 2).** monday GraphQL read: `workspaces(limit: 100, state: all)`, then `boards(limit: 200, page: n, state: all)` to exhaustion. Not `list_workspaces`: it returned 33 of 43. Then last item change per board in pages of 60: `items_page(limit: 1, order_by __last_updated__ desc)`. Never `board.updated_at`. Log workspace count, board count, and every board changed since the last run. A changed board outside the map is an **unmapped live board**: escalate. This role never declares the system quiet. It reports counts and `ops-lead` concludes.
+2. **Enumerate.** monday GraphQL read: `workspaces(limit: 100, state: all)`, then `boards(limit: 200, page: n, state: all)` to exhaustion. Not `list_workspaces`: it returned 33 of 43. Then last item change per board in pages of 60: `items_page(limit: 1, order_by __last_updated__ desc)`. Never `board.updated_at`. Log workspace count, board count, and every board changed since the last run. A changed board outside the map is an **unmapped live board**: escalate. This role never declares the system quiet. It reports counts and `ops-lead` concludes.
 3. Read registry, routing rules, last run log, answers.
 4. Read ledger events routed here. If a ledger file for the window is missing, say so, run steps 5, 6 and 12 only, and do not sweep mail in its place.
 5. Read the live record. `get_board_info`, columns only. `get_board_items_page` by group filter, 25 parents a page, subitems on, named columns only: current sprint, prior sprint, each program group, each mapped client board. Large pulls time out: name the board, page small. `get_activity_logs` for the live boards since the last run. An event with `triggering_flow_id` `MONDAY_MCP` is a connector write. One without is a person.
@@ -150,7 +148,7 @@ The pack carries no yes or no list of its own.
 7. Match each event to one item: program by the map, item by name. Two candidates or none: propose at A3 or list as unmatched. Never pick.
 8. Build one proposal block per write from the table below and the evidence rules.
 9. `LIVE` only. For each `yes` in the answers file, and each write whose key is at A1: (a) snapshot the item, every column value and its last five updates, into the run log; (b) if the activity log shows a person changed the item since 00:00 of the previous working day, hold it and say so; (c) write; (d) post the paired signed update; (e) re-read and confirm; (f) set `State`. Stop at 10 items changed. Queue the rest.
-10. Handoffs. Event blocks with no id under `## Handoffs` in the proposed file: `phase.complete` when the last open row of a phase goes Done, `date.moved` on T1, `sprint.start` on T3, once per slip. `ops-intake` gives each a ledger id on its next sweep. The role calls no other recorder.
+10. Handoffs. Event blocks with no id under `## Handoffs` in the proposed file: `phase.complete` when the last open row of a phase goes Done, `date.moved` on T1, `sprint.start` on T3, once per slip. `ops-intake` numbers them. The role calls no other recorder.
 11. Monday: write the pre-standup pack.
 12. Write the proposed file and the run log. Verify section 7.
 
@@ -161,7 +159,7 @@ The pack carries no yes or no list of its own.
 | `meeting.held`, `review.held` | C2 | Held, with whom, outcome line | With a confirming message: row to Done, due date to the held date. A2 `ASK` | Technical Lead |
 | `agreement.signed`, `po.received` | C5 | Instrument, number, date, contract state | Summary Status out of Future: A2 `ASK`. Provisional out of a name or description, new summary item: A3. Client access checklist item: A3, Technical Lead. Client board: drafted as text, a person creates it | Engagement Lead |
 | `program.kickoff` | | Kickoff held | Kickoff row to Done. A2 `ASK` | Engagement Lead |
-| `program.on-hold`, `program.resumed` | | Held or resumed, on whose word | Summary Status. A2 `ASK` | Engagement Lead |
+| `program.on-hold`, `program.resumed` | | Held or resumed | Summary Status. A2 `ASK` | Engagement Lead |
 | `deliverable.sent` | C6 | What, to whom, link | Item to Done. A2 `ASK` | Technical Lead |
 | `client.feedback`, `client.input-arrived` | C2, C7 | What the client said or sent | `INPUT:` row to Done when the input arrived whole. A2 `ASK` | Technical Lead |
 | `date.moved` | C7 | Old date, new date, source | Due date to the stated date: A2 `ASK`. No stated date: update only | Technical Lead. Engagement Lead for a gate |
@@ -170,7 +168,7 @@ The pack carries no yes or no list of its own.
 | `phase.complete`, `program.closed` | C8 | Phase or program closed | Row or summary to Done: A2 `ASK`. Next phase rows: A3 | Engagement Lead |
 | `invoice.sent` | C8 | Number, amount, period, date. Never alter an amount | None | none |
 | `contractor.engaged`, `document.arrived` for a contract in flight | C15 | Sent, redlined or signed, exactly as the message says | None | none |
-| `promise.made`, a dated deliverable on a program | C13 | None | New item. A3. `loop-tracker` keeps the loop and points at the item | Technical Lead |
+| `promise.made` of a dated deliverable | C13 | None | New item. A3. `loop-tracker` keeps the loop | Technical Lead |
 | `proposal.sent`, `deal.verbal-yes`, `decision.made`, `payment.received` | C3, C4, C9, C16 | No board write | None | |
 | SELF-T1 | | Past due since <date>. Once per item per slip, never daily | None | none |
 | SELF-T3 | | None | Create the next sprint group, move open rows. A3 | Technical Lead |
