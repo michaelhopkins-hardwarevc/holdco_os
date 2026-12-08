@@ -66,17 +66,17 @@ AT RISK: <the most urgent dated item, or "none">
 Counts: events in <n> = lines <n> + skipped <n> + escalated <n>
 ```
 
-Then seven sections: 1 Dated and at risk. 2 Invoices to raise. 3 Receivables facts. 4 Money out. 5 Master data. 6 Events for the ledger. 7 Skipped, with reasons.
+Then sections 1 to 7: Dated and at risk. Invoices to raise. Receivables facts. Money out. Master data. Events for the ledger. Skipped, with reasons.
 
 **The packet line.** One entry per line. Fifteen fields, fixed order, separated by ` | `. Every field present.
 
 ```
-BR-<date>-<nn> | <TYPE> | contact=<..> | date=<..> | due=<..> | amount=<..> | account=<code name> (<reason>) | tracking=<..> | ref=<..> | evidence=<..> | attach=<..> | <intention|commitment> | conf=<high|medium|low> (<reason>) | <level> <mode> | apply=<..>
+BR-<date>-<nn> | <TYPE> | contact= | date= | due= | amount= | account=<code name> (<reason>) | tracking= | ref= | evidence= | attach= | <intention|commitment> | conf=<high|medium|low> (<reason>) | <level> <mode> | apply=
 ```
 
 - **TYPE.** `BILL`, `PAYROLL_RUN`, `CARD_CHARGE`, `PAYMENT_IN`, `PAYMENT_OUT`, `INVOICE_DRAFT`, `CONTACT_NEW`, `TRACKING_NEW`, `REPEAT_INVOICE`, `REPEAT_BILL`, `NOTE`. A `NOTE` posts nothing.
 - **contact.** The exact Xero contact name, or `NEW: <name>` paired with a `CONTACT_NEW` line.
-- **date, due.** `YYYY-MM-DD` as the document states. Derived from terms only when the document states the terms.
+- **date, due.** `YYYY-MM-DD` as the document states. Derived only from terms the document states.
 - **amount.** As the source reports it, with `$` and cents. A parser strips `$` and commas. A document with several account lines gets one packet line per document line, ids `.1`, `.2`.
 - **account.** Code and name from the live chart, with the reason: `last bill <number> for this contact`, `invoice lines for this contact since <date>`, or `by account name, no prior coding`. **Never 70000 Suspense.** Where the last coding was 70000, say so, propose by account name, confidence low.
 - **tracking.** The exact option name under `Project`, `none`, or `NEW: <name>` paired with a `TRACKING_NEW` line.
@@ -100,7 +100,7 @@ Backfill and the shadow week: every row is A0. The table is where each starts af
 | Bill packet line | Packet | A2 | ASK | 10 working days, 95 percent keyed unchanged, no duplicate, no other-entity line |
 | Payroll run record | Packet | A2 | ASK | A written account mapping for wages, taxes and benefits first. Then 4 runs keyed unchanged |
 | Card charge record | Packet | A2 | ASK | As the bill line, and no personal charge proposed |
-| Payment-received match | Packet | A2 | ASK | 10 working days, no wrong match. Propose-and-confirm until bank lines are readable |
+| Payment-received match | Packet | A2 | ASK | 10 working days, no wrong match |
 | Payment-made match | Packet | A2 | ASK | Not promoted until bank lines are readable. No bill is shown paid on an email alone |
 | Draft invoice assembly | Packet, then HoldCo OS push | A2, Commercial Lead | ASK | 10 invoices, 95 percent approved unchanged, no period billed twice. Approve and send never move |
 | New Xero contact | Packet | A2 | ASK | 10 accepted unchanged, none duplicate. Never carries bank details |
@@ -110,7 +110,7 @@ Backfill and the shadow week: every row is A0. The table is where each starts af
 | Aging facts for `loop-tracker` | Packet | A1 | none | Starts at A1 |
 | Anything that posts or pays | Xero, bank, ADP | A4 | none | None |
 
-**Acts.** Writes its packet and run log. Reads Xero and HubSpot. Opens one named evidence item per event.
+**Acts.** Writes its packet and run log. Reads Xero and HubSpot.
 
 **Drafts for a yes.** Every packet line of every type above.
 
@@ -177,16 +177,16 @@ The Operations Lead reviews weekly for the first month. `auditor` samples ten li
 
 ## 10. Verification
 
-Walked against `audit/02` and `audit/06`. Lines are in `BACKFILL_2026-12-07.md`.
+Walked against `audit/02` and `audit/06`. Lines: `BACKFILL_2026-12-07.md`.
 
 | # | Failure | Result | Why, and the fix made |
 |---|---|---|---|
-| V1 | No bill in Xero after 2026-08-03. Payroll, payroll tax and rent at $0.00 | **Partial** | Step 6 makes each bill and ADP notice a line the next morning. An unkeyed packet fails as Xero did. Fix: the packet age metric, the five-day escalation, three write paths named for a decision, catch-up split out |
-| V2 | Masen "Receiving, Storage & Documentation", $3,000, closed won 2026-08-15, no invoice | **Partial** | Step 8d detects it. The role cannot tell whether the $5,000 PO of 2026-12-03 replaced it. Fix: 8d is an exception line naming both documents |
-| V3 | Microsoft invoice G200597491, $155.10. Card declined at least three times. Five past-due notices, 2026-11-23 to 2026-12-06 | **Partial** | Seen at the next 06:00 run. C10 asks for the same day. The role cannot pay. Fix: the line repeats daily with a day count until payment is evidenced; a `payment.failed` event trigger is specified |
-| V4 | SUM Hydration. $12,500 wired to a third party after a lookalike-domain email. Replacement invoices promised 2026-12-07 | **Fail on prevention. Pass on recovery** | The fraudulent message went to the customer and crossed no surface this role reads. Step 8 assembles two replacement drafts and a `HUMAN ONLY` note for INV-92401. Fix: the fraud gate; "customer says it paid, no receipt" is same morning; `HOLD` stops a routine reminder |
-| V5 | Four invoice numbering patterns since August | **Partial** | No number is proposed. The number guard lists strays, but only after approval. The sequence is one question for the Operations Lead |
-| V6 | ADP payroll and benefit bills coded to 70000 Suspense | **Fail as the chain is written** | C10 step 1 says use the account used last time, which repeats the error. Fix: the packet never proposes 70000 and payroll lines wait on a written mapping |
+| V1 | No bill in Xero after 2026-08-03. Payroll, payroll tax and rent at $0.00 | **Partial** | Step 6 makes each bill and ADP notice a line the next morning. An unkeyed packet fails as Xero did. Fix: packet age metric, five-day escalation, catch-up split out |
+| V2 | Masen "Receiving, Storage & Documentation", $3,000, closed won 2026-08-15, no invoice | **Partial** | Step 8d detects it. Whether the $5,000 PO of 2026-12-03 replaced it cannot be established. Fix: 8d is an exception line naming both documents |
+| V3 | Microsoft invoice G200597491, $155.10. Card declined at least three times. Five past-due notices, 2026-11-23 to 2026-12-06 | **Partial** | Seen at the next 06:00 run. C10 asks for the same day. The role cannot pay. Fix: the line repeats daily with a day count; a `payment.failed` event trigger is specified |
+| V4 | SUM Hydration. $12,500 wired to a third party after a lookalike-domain email | **Fail on prevention. Pass on recovery** | The fraudulent message went to the customer and crossed no surface this role reads. Step 8 assembles the two replacement drafts and a `HUMAN ONLY` note for INV-92401. Fix: the fraud gate; "customer says it paid, no receipt" is same morning; `HOLD` stops a routine reminder |
+| V5 | Four invoice numbering patterns since August | **Partial** | No number is proposed. Strays are listed, only after approval. The sequence is one question for the Operations Lead |
+| V6 | ADP bills coded to 70000 Suspense | **Fail as the chain is written** | C10 step 1 says use the account used last time, which repeats the error. Fix: never propose 70000; payroll lines wait on a written mapping |
 
 ## 11. Catch-up, August to December 2026
 
@@ -194,7 +194,7 @@ A project, not a run.
 
 **Owner.** One named person: the bookkeeper or fractional controller once one exists, the Operations Lead until then. The owner decides and keys.
 
-**Scope.** Money out and payroll for Brooks Stevens Inc dated 2026-08-04 to the day before the keep-current start date. Classes: ADP payroll runs, ADP benefit invoices, rent, LEAF and other lender payments, software and card charges, other supplier bills, payments against bills already in Xero.
+**Scope.** Money out and payroll for Brooks Stevens Inc dated 2026-08-04 to the day before the keep-current start date. Classes: payroll runs, benefit invoices, rent, lender payments, software and card charges, other supplier bills, payments against bills already in Xero.
 
 **Out of scope.** January to July and the 70000 balance. The legacy payables. Any other entity. Bank reconciliation.
 
@@ -202,6 +202,6 @@ A project, not a run.
 
 **Method.** One month at a time, oldest first, on the owner's word. Per month: a one-off dated sweep by `ops-intake` for mail evidence, the owner's statements, one packet `proposed/books-catchup_<YYYY-MM>.md` in the section 4 format, and every statement outflow listed as matched or unexplained. Bank and ADP documents outrank mail. Every line is A2 ASK.
 
-**Stop condition.** A month is done when every outflow on the two statements is matched to a line or listed unexplained with its amount, and the owner has signed the month in the answers file. The project ends when December is signed or the owner ends it in writing. If a statement or register is not supplied within ten working days of a request, the role stops, names the month and the document, and does not reconstruct from mail alone.
+**Stop condition.** A month is done when every outflow on the two statements is matched to a line or listed unexplained, and the owner has signed the month in the answers file. The project ends when December is signed or the owner ends it in writing. If a statement or register is not supplied within ten working days of a request, the role stops, names the month and the document, and does not reconstruct from mail alone.
 
 **Size.** `BACKFILL_2026-12-07.md`, group 5.
