@@ -106,37 +106,62 @@ Gathering and concluding stay separate (design rule 1): intake gathers, recorder
 
 ## 5. Write authority
 
-The goal is records that are current without anyone remembering. The risk is an agent confidently writing the wrong thing into a system people act from. The answer is a ladder, set per write type and not per role, and moved by measured precision.
+The goal is records that are current without anyone remembering. Two risks pull against each other and both are real.
 
-| Level | Name | What it covers | Examples |
+The first is an agent confidently writing the wrong thing into a system people act from.
+
+The second is the one this firm has already lived. The audit of the existing team on 2026-12-07 found observers that flag and one approver who cannot answer them all: 182 proposed decisions against 157 decided, a `_REVIEW` folder at 460 entries with nothing moved out in three sweeps, the same advice from the funnel meter three weeks running. **An operations team that asks permission for everything is one more thing flagging at the same person.** It would be correct and useless.
+
+So authority is set per write type, by one question: **can this be put back from the log alone?**
+
+| Level | Name | Test | Examples |
 |---|---|---|---|
-| A0 | Observe | Read, and write only the role's own log and the ledger | Every role in its first week |
-| A1 | Add | Append something that removes nothing and changes no existing value | A note or logged activity on a HubSpot record. An update on a Monday item. A copy of a signed PDF into the project folder with a manifest addendum. A row in a register. A calendar hold marked tentative on Michael's own calendar. A missing contact or company created from a real exchange |
-| A2 | Propose | Change or create something people act from. Written to the approval queue, applied only after a human says yes | Deal stage, amount, close date, owner. A new deal. Board status, date, owner. A new board item. A draft invoice. A draft bill. Any message to a counterparty |
-| A3 | Never | Not available to any agent at any stage | Sending to a counterparty. Signing. Paying. Approving payroll. Deleting or merging records. Voiding. Setting a price. Marking a deal won or lost. Confirming a decision in the ledger. Any hard delete |
+| A0 | Observe | Read. Write only the role's own log and the ledger | Every role during backfill |
+| A1 | Act and report | Adds something and changes no existing value | A note or logged activity on a HubSpot record. An update on a Monday item. A copy of a signed PDF in the project folder with a manifest addendum. A row in a register. A missing contact or company created from a real exchange. A tentative hold on the holder's own calendar |
+| A2 | Act unless stopped | Changes an existing value inside the firm, and the log holds the value before, so one line puts it back | Deal next step, close date, amount with its basis stated. Associating an orphan deal to its evident company. Board status and date. A new board item. A new deal at the entry stage |
+| A3 | Ask | Cannot be put back, or leaves the firm, or commits money | Any message to a counterparty. A draft invoice or bill becoming real. Marking a deal won or lost. Changing an owner. Creating a board or workspace. Anything a client can see |
+| A4 | Never | Not available to any agent at any stage | Sending. Signing. Paying. Approving payroll. Deleting or merging records. Voiding. Setting a price. Confirming a decision in the ledger. Typing banking details into anything |
+
+**How each level reaches a human.**
+
+- A1 is written, then listed in the digest under **Recorded for you**. No answer needed.
+- A2 runs in one of two modes, set per write type in `OPS_REGISTRY.md`:
+  - `ASK`: proposed, applied only on a yes. The cautious setting and the one the existing doctrine implies.
+  - `DEFAULT`: proposed with a stated default, applied after two working days unless someone says no. Nothing waits on a person forever.
+- A3 is always `ASK`, and the ask goes to **whoever owns the record**, not to one person: board changes to the Technical Lead, anything a prospect sees to the Commercial Lead, client status to the Engagement Lead, everything else to the Operations Lead.
+- A4 is refused and, where it matters, named in the digest as a thing only a person can do.
+
+**A2 starts in `ASK` for every write type.** Moving a write type to `DEFAULT` is a decision of record, because the standing rule today is that no agent fixes a record without approval. The recommendation in this design is to move A2 to `DEFAULT` once a write type has ten working days at 95 percent accepted unchanged. That recommendation is not in force until the Operations Lead says so, and the registry carries which mode each write type is in.
 
 **Rules of the ladder.**
 
-- Every write type starts at A0 for one week of shadow running. The role writes what it would have done to its proposed-writes file and touches nothing.
-- A write type is promoted one level when, over ten working days, at least 95 percent of its proposals were accepted unchanged and none was reversed. Promotion is a line in `OPS_REGISTRY.md` with the measurement beside it.
-- A write type is demoted on the first write that a human has to undo. It goes back one level and the cause is written down.
-- Every write, at any level, lands in the role's run log with the record id, the field, the value before, the value after, and the evidence. A write that cannot be reversed from the log alone is not allowed.
-- A1 writes carry a visible signature in the record itself: `[ops: role, date, evidence]`. Anyone reading HubSpot or Monday can tell a human entry from an agent entry.
+- Backfill and the first scheduled week are A0 for everything. The role writes what it would have done and touches nothing.
+- A write type moves up one level when, over ten working days, at least 95 percent of its proposals were accepted unchanged and none was reversed. The move is a line in `OPS_REGISTRY.md` with the measurement beside it.
+- A write type moves down on the first write a human has to undo, and the cause is written down.
+- Every write at any level lands in the role's run log with the record id, the field, the value before, the value after, and the evidence. A write that cannot be reversed from the log alone is A3 by definition.
+- Every agent write carries a visible signature in the record itself: `[ops: role, date, evidence]`. Anyone reading HubSpot or Monday can tell a human entry from an agent entry, and can find the log line that undoes it.
 - Outbound exposure follows design rule 14. A drafted message is outbound the moment a human sends it, so every drafting role carries `Status: DRAFT | AUDITED | ISSUED` and names the human who signs.
+- Evidence of a signature is checked at the source. On 2026-12-07, 30 of 47 signature-notice emails in the mailbox were phishing or solicitation. A mail that says something was signed is an event to verify, never a commitment.
 
 ---
 
-## 6. The one approval queue
+## 6. The digest
 
-Approvals scattered across six agents' chat summaries do not get approved. The team has one queue and one moment.
+Approvals scattered across agents' chat summaries do not get answered. The team has one digest, one moment, and a hard cap.
 
-`ops-lead` assembles `OPS_DIGEST_<date>.md` once each working morning, in three parts, in this order:
+`ops-lead` assembles `OPS_DIGEST_<date>.md` once each working morning, in four parts, in this order:
 
-1. **Recorded for you.** What the team wrote yesterday at A1, one line each, grouped by system. No action. Read time under a minute.
-2. **Yes or no.** A2 proposals. Each is one line with the evidence, the record, the change, and a default. Michael answers by number: `yes 1-9, no 4, 7: amount is 42k not 48k`. Recorders apply the answers on their next run.
-3. **Only you.** The things no agent can settle: a price with no document, two sources that disagree, a counterparty named two ways, a commitment with no owner. Capped at five. If there are more, the lead ranks and holds the rest.
+1. **Dated and at risk.** Anything with a deadline inside 14 days, a penalty, a lapse, or money that failed to move. First because it is the only part where silence costs something. Never capped, never summarised away.
+2. **Recorded for you.** What the team wrote yesterday, one line each, grouped by system, each with its undo reference. No action. Under a minute.
+3. **Yes or no.** Proposals awaiting an answer, each one line with the evidence, the record, the change and the default. Answered by number: `yes 1-9, no 4, 7: amount is 42k not 48k`. In `DEFAULT` mode each line carries the date its default applies. Capped at ten; the lead ranks and holds the rest.
+4. **Only you.** What no agent can settle: a price with no document, two sources that disagree, a counterparty named two ways, a commitment with no owner. Capped at five.
 
-Target: five minutes a day. If the digest takes longer than that for a week, the team is asking too much and the ladder moves, or the role is narrowed.
+Each named Lead receives only their own section 3 and 4 items. Where one person holds several Leads, they get one digest.
+
+Target: five minutes a day for the Operations Lead. Two measures decide whether the design is working:
+
+- **Minutes on the digest.** Over five for a week means the team is asking too much, and the ladder moves or a role is narrowed.
+- **Items aged past five working days.** More than ten means the team has become another unread report. The lead then stops adding to section 3, says so on line one, and the Operations Lead decides between `DEFAULT` mode and a narrower team.
 
 The digest is the interim form of the HoldCo OS morning read. When `/today` ships, the queue moves into it and the file stops.
 
@@ -215,9 +240,9 @@ Nothing is retired tonight. Design rule 11 holds: a running task keeps running u
 |---|---|---|---|
 | 0. Backfill | Tonight | Every recorder once, over the last 14 to 30 days | Proposed writes only. The gap list |
 | 1. Shadow | Week 1 | Intake, scribe, recorders, lead on schedule | Ledger, proposals, digest. No system of record touched |
-| 2. Add | Weeks 2 and 3 | Same | A1 writes go live for write types that measured clean in shadow |
-| 3. Apply on yes | Week 4 on | Same | A2 proposals applied the run after approval |
-| 4. Earned autonomy | Per write type | Same | A write type moves from A2 to A1 on its measured record |
+| 2. Act and report | Weeks 2 and 3 | Same | A1 writes go live for write types that measured clean in shadow |
+| 3. Apply on yes | Week 4 on | Same | A2 proposals applied the run after a yes |
+| 4. Act unless stopped | Per write type, on the Operations Lead's word | Same | A2 moves from `ASK` to `DEFAULT` on its measured record |
 
 A stage is entered by a dated line in `OPS_REGISTRY.md`, not by the calendar.
 

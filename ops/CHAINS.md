@@ -2,7 +2,7 @@
 
 **What each event sets off. This is the relationship map between roles: who hands what to whom, in what order.**
 
-Written 2026-12-07. Read `OPS_OS.md` first. Levels A0 to A3 are defined there in section 5.
+Written 2026-12-07. Read `OPS_OS.md` first. Levels A0 to A4 are defined there in section 5. In the steps below, **A2** marks any proposal; whether it waits for a yes or applies on a default, and who is asked, follows that section. Anything that reaches a counterparty is A3 and a human sends it.
 
 A chain is started by `ops-lead` when the trigger event appears on the ledger. Each step names the role, the system it touches, and the write level. Steps marked **human** are where the work stays with a person on purpose. A chain is closed when every step is done or explicitly waived, and `ops-lead` reports any chain open longer than its clock.
 

@@ -8,7 +8,7 @@ Written 2026-12-07. Read `OPS_OS.md` first. Each role has a full buildable spec 
 
 ## The human seat
 
-**Operations Lead.** One augmented seat owns the whole team. It answers the daily digest, holds the yes on every A2 proposal, and is who every role escalates to.
+**Operations Lead.** One augmented seat owns the whole team. It answers the daily digest and is who every role escalates to. Asks that belong to another Lead go to that Lead, not through this seat.
 
 Holder: Michael Hopkins, interim, from 2026-12-07. This is the seat an executive assistant or operations hire takes over. It is designed so that hand-off is a one-line edit: every role escalates to "Operations Lead" and never to a name (design rule 12). Where the Operations Lead and the Commercial Lead or Engagement Lead are the same person, their items arrive in one digest, not three.
 
@@ -39,9 +39,9 @@ Times are US Central and are set so each role's input exists before it runs. The
 
 ## Decision rights at a glance
 
-What each role may do without asking, what it drafts for a yes, and what it never touches. Levels are per write type and move with the measured record; this is where each starts after the shadow week.
+What each role may do without asking, what it proposes, and what it never touches. Levels are per write type and move with the measured record; `OPS_OS.md` section 5 sets which proposals wait for a yes and which apply on a default. This is where each starts after the shadow week.
 
-| Role | Acts (A1) | Drafts for a yes (A2) | Never (A3) |
+| Role | Acts and reports (A1) | Proposes (A2, A3) | Never (A4) |
 |---|---|---|---|
 | `ops-intake` | Writes the ledger | A routing rule for an unknown counterparty | Any system of record. Any conclusion |
 | `meeting-scribe` | Writes extracted events | Nothing | Quoting a figure from a degraded transcript. Paraphrase in quotation marks |
