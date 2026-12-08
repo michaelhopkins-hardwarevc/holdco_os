@@ -60,11 +60,14 @@ Why so few connectors each. A run holds every tool of every connector attached t
 
 ---
 
-## 4. Connect Xero in Zapier
+## 4. Connect Xero in Zapier. Done 2026-12-08, two checks left
 
-- [ ] In Zapier, connect the Xero app to the Brooks Stevens Inc organisation and enable its draft bill and draft invoice actions.
+- [x] Xero is connected in Zapier to the Brooks Stevens Inc organisation. Connected by you on 2026-12-08.
+- [x] Two actions are switched on, and no others: **Create Bill** and **Create Sales Invoice**. Switched on by the design session on 2026-12-08. See `answers/APPLIED_2026-12-08.md`.
+- [ ] Lock both to draft. Open `https://mcp.zapier.com/mcp/servers/5269cd74-877f-45c4-a23f-67ca92936790/config`, open each of the two Xero actions, and set **Status** to the fixed value **Draft** if the page offers a fixed value. The action itself can also create an approved bill or invoice. Until the field is fixed, draft only is a rule in the role's prompt and not a lock.
+- [ ] Leave every other Xero action off. Payment, Bank Transfer, Email Invoice, Update Sales Invoice and Raw Request are the ones that pay, send or approve.
 
-Until then `books-recorder` writes a packet for you to key. After it, the role enters drafts and you approve them. It never approves, pays or reconciles.
+Nothing uses the two actions yet. `books-recorder` runs in shadow and writes a packet for you to key. It enters drafts only after a dated line in `OPS_REGISTRY.md` says Zapier Xero is connected, and it never approves, pays or reconciles. Do not attach the Zapier connector to its scheduled task in the shadow week: that connector also carries every HubSpot and OneDrive action switched on in Zapier.
 
 ---
 
