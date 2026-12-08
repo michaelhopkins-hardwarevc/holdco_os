@@ -25,7 +25,7 @@ A HubSpot deal is an intention, not a commitment. The Opportunity stage at 10 pe
 ## 2. Trigger
 
 - Schedule, US Central, weekdays 05:40 and 18:40. Morning: after `ops-intake` (05:10), before `ops-lead` (06:50). Evening: after `ops-intake` (17:40) and `meeting-scribe` (18:10).
-- Event triggers once plumbing exists: completed DocuSign envelope, Calendly booking, HubSpot record created by source `BCC_TO_CRM` or `EXTENSION`.
+- Event triggers once plumbing exists: completed DocuSign envelope, Calendly booking, HubSpot record created by `BCC_TO_CRM` or `EXTENSION`.
 - On demand: "run crm-recorder", "backfill HubSpot from <date>".
 
 ## 3. Inputs and systems of record
@@ -33,13 +33,13 @@ A HubSpot deal is an intention, not a commitment. The Opportunity stage at 10 pe
 Read in this order.
 
 1. The `MODE:` line of the task prompt: `SHADOW` or `LIVE`.
-2. `_SHARED\OPS\OPS_REGISTRY.md`. Level and mode for each write-type key in section 5, and `COMPROMISE_WINDOW`. A key with no registry line takes the start value in section 5 and the run log says so.
-3. `_SHARED\OPS\ROUTING_RULES.md`. The never-an-opportunity list (Strickland Motor Co is on it), the ignore list (creditors, lenders, law firms, debt relief, payroll vendor, spoof notices), and related companies kept out of HubSpot by RD-45.
+2. `_SHARED\OPS\OPS_REGISTRY.md`. Level and mode for each write-type key in section 5, and `COMPROMISE_WINDOW`. A key with no registry line takes its section 5 start value and the run log says so.
+3. `_SHARED\OPS\ROUTING_RULES.md`. The never-an-opportunity list (Strickland Motor Co), the ignore list (creditors, lenders, law firms, debt relief, payroll vendor, spoof notices), and related companies kept out of HubSpot by RD-45.
 4. The role's last run log in `runs\`, for the last event id handled.
 5. Every `ledger\EVENTS_<date>.md` since that id.
 6. `answers\ANSWERS_<date>.md` since the last run, and the role's own open `proposed\` files.
 7. HubSpot portal 242861478, read freely.
-8. One named evidence item per event, by the id in the event block, to confirm a detail. Never a search of a mailbox or calendar.
+8. One named evidence item per event, by the id in the event block, to confirm a detail. Never a mailbox or calendar search.
 
 **Which source wins.** HubSpot owns the CRM fact. A ledger event that disagrees with it becomes a proposal, never a silent overwrite. A signed document beats mail, mail beats a meeting note, a note beats a calendar entry. Two evidence items that disagree: write both, decide nothing, route to **Only you**.
 
@@ -55,14 +55,14 @@ All files in `_SHARED\OPS\`, Markdown, under 20KB. A file that would pass 18KB c
 
 ```
 ### CRM-<date>-<nn>
-Event:      EV-<date>-<nnn>, or "record state" for a section 6 step 8 finding
+Event:      EV-<date>-<nnn>, or "record state" (step 8)
 Record:     <CONTACT | COMPANY | DEAL> <name> (<hs_object_id>)
 Write:      <write-type key from section 5>
 Level:      <A1 | A2 ASK | A2 DEFAULT | A3>
 Field:      <internal property name | association | note | meeting | email>
 Before:     <value read this run, or "empty">
 After:      <value proposed or written>
-Basis:      <placeholder | estimated | quoted | verbal | contracted>   (amount writes only)
+Basis:      <placeholder | estimated | quoted | verbal | contracted>, amount writes only
 Weight:     <intention | commitment>
 Evidence:   <surface, evidence id, date>
 Second source: <id | not required | missing: HELD>
@@ -82,7 +82,7 @@ Undo:       <the one line that puts it back>
 
 ## 5. Decision rights
 
-Mode is read from `OPS_REGISTRY.md` at run start. In `MODE: SHADOW` every row is A0: proposed, nothing written. A2 `DEFAULT` exists and is off until the Operations Lead turns it on for that key.
+Mode is read from `OPS_REGISTRY.md` at run start. In `MODE: SHADOW` every row is A0: proposed, nothing written. A2 `DEFAULT` is off until the Operations Lead turns it on for that key.
 
 | Write type (registry key) | System | Level at start | Mode at start | Promotion test |
 |---|---|---|---|---|
@@ -123,7 +123,7 @@ Tools: HubSpot connector, reads (`get_user_details`, `search_crm_objects`, `quer
    - Related company under RD-45: skip, counted.
    - Counterparty on the ignore list: no contact, no company, no deal. If HubSpot already auto-created a record, `crm.flag`.
    - Compromise window: Sent Items dated inside `COMPROMISE_WINDOW`. Needs a second source: an inbound message from the counterparty's established address, a calendar event the counterparty organized or accepted, a DocuSign envelope, a bank or Xero line on the ledger, or a Lead's word in the answers file. None: `State: held`, nothing recorded, listed for **Only you**.
-   - A mail that says something was signed is checked against the DocuSign envelope before it counts as a commitment.
+   - A mail that says something was signed: checked against the DocuSign envelope before it counts as a commitment.
    - Never-an-opportunity list: activities may be logged, a deal is never created or proposed.
    - `Weight: intention` never yields `crm.deal.close` to won or basis `contracted`.
 6. **Resolve the records.**
@@ -149,13 +149,13 @@ Tools: HubSpot connector, reads (`get_user_details`, `search_crm_objects`, `quer
 | Job change stated in an event | Note on the old and the new contact. Question: who is the deal's contact now |
 | Any other kind | Skip, counted, reason "not a CRM kind" |
 
-   Amount rules. A new deal enters at `1727922884` with `amount` empty and basis `placeholder` unless a figure reached the client. `quoted`: a priced document went out. `verbal`: said aloud, low end of the band. `contracted`: signed, purchase order, or a rate in force. `estimated`: the firm's own number, never written by this role, only left as found. A bundle is answered with one number.
+   Amount rules. A new deal enters at `1727922884` with `amount` empty and basis `placeholder` unless a figure reached the client. `quoted`: a priced document went out. `verbal`: said aloud, low end of the band. `contracted`: signed, purchase order, or a rate in force. `estimated`: the firm's own number, left as found, never written here. A bundle is answered with one number.
 8. **Record-state pass, HubSpot only, at most ten proposals a run, oldest first.**
    - Open deals with no company (`associations.COMPANY IS NULL`) where a deal contact's domain, a sibling deal or the deal's own next step names one existing company: `crm.deal.company`.
-   - Open deals whose `closedate` has passed and no event explains it: one ask, "new date or lost". No date is proposed. Asked once, repeated after ten working days.
+   - Open deals whose `closedate` has passed with no event to explain it: one ask, "new date or lost". No date proposed. Repeated after ten working days.
    - Contacts and companies created since the last run with `hs_object_source_label` `BCC_TO_CRM`, `EXTENSION` or `CRM_SETTING`: lookalike check and ignore list, then `crm.flag`.
-   - Meeting sync. Newest MEETING `hs_createdate` against `meeting.held` events since. External meetings on the ledger and no HubSpot meeting created after them: line 1 of the run log says so.
-9. **Snapshot.** Before the first write, read the current value of every field to be changed with `get_crm_objects` and put it in `Before`. If `hs_updated_by_user_id` shows a person changed the record after the proposal was made, do not write. Propose again.
+   - Meeting sync. Newest MEETING `hs_createdate` against `meeting.held` events since. Meetings on the ledger and none created in HubSpot after them: line 1 of the run log says so.
+9. **Snapshot.** Before the first write, read every field to be changed with `get_crm_objects` and put the value in `Before`. If a person changed the record after the proposal was made (`hs_updated_by_user_id`), do not write. Propose again.
 10. **Act by level.**
     - `SHADOW`: write nothing to HubSpot. Every block is `State: proposed`.
     - `LIVE` A1: write now, signed.
@@ -170,7 +170,7 @@ Tools: HubSpot connector, reads (`get_user_details`, `search_crm_objects`, `quer
 - [ ] Events routed in equals handled plus skipped plus held. Each skip and hold has a reason.
 - [ ] Every block has Before, After, Evidence, Weight, Confidence, Undo.
 - [ ] Every amount write has a basis. No close date written without dated evidence or a Lead's answer.
-- [ ] Every create passed the guard and the lookalike check, and the log shows the comparison.
+- [ ] Every create passed the guard and the lookalike check. The log shows the comparison.
 - [ ] Every compromise-window event has a second source id or is held.
 - [ ] `LIVE`: every write re-read and confirmed, signed, audit line present. `SHADOW`: zero HubSpot writes, stated in the audit line.
 - [ ] The three counts, the meeting-sync line and the dark surfaces are in the run log.
@@ -180,11 +180,11 @@ Tools: HubSpot connector, reads (`get_user_details`, `search_crm_objects`, `quer
 
 Default: stop that item, ask through the digest, never guess.
 
-- Ledger file missing, registry unreadable, wrong portal id, or stage ids changed: write the run log, stop.
-- File write tools absent: no HubSpot write (a write with no log cannot be undone), report `NOT FILED`.
+- Ledger file missing, registry unreadable, wrong portal id, stage ids changed: write the run log, stop.
+- File write tools absent: no HubSpot write (a write with no log cannot be undone). Report `NOT FILED`.
 - Two sources conflict: both in the proposal, to **Only you**.
 - A write fails after its retry, or half a bundle landed: stop the run, list what landed with its undo lines.
-- A person undid a write: demote that key to A0 in the next registry proposal, write the cause.
+- A person undid a write: propose that key at A0 in the registry, write the cause.
 
 **Same morning, line 1 of the run log, to the Operations Lead:** a lookalike domain found, or a record on one gaining a deal, an activity or a contact. A payment instruction or banking detail in any event. A compromise-window event that names money. Meeting sync stopped. An undone write.
 
@@ -196,15 +196,14 @@ Weekly, from the role's own logs:
 - Writes reversed. Target zero.
 - Three counts on open deals. Baseline read 2026-12-07 on 60 open deals: 20 with no company, 43 with no next step, 27 with a close date in the past.
 
-**Ends the role:** the three counts not falling one month after `LIVE`. On any reversed write the key is demoted at once and the Operations Lead decides the same morning whether the role continues.
+**Ends the role:** the three counts not falling one month after `LIVE`. On any reversed write the key is demoted at once and the Operations Lead decides that morning whether the role continues.
 
 ## 10. Verification
 
 Walked 2026-12-07 against `audit/01_hubspot_sales.md`.
 
-1. **Calendar sync stopped 2026-11-18 23:54 UTC. 21 of 28 external meetings missing.** Pass, one limit. Step 7 logs each `meeting.held` from the ledger, so the record no longer depends on the sync. Step 8 names the stop on the next run. Limit: six calendar blocks with no attendee match no contact and go to **Only you**. Fix made: the duplicate check on `hs_meeting_start_time` and the meeting-sync line.
+1. **Calendar sync stopped 2026-11-18 23:54 UTC. 21 of 28 external meetings missing.** Pass, one limit. Step 7 logs each `meeting.held` from the ledger, so the record no longer depends on the sync. Step 8 names the stop on the next run. Limit: six calendar blocks with no attendee match no contact and go to **Only you**. Fix made: the duplicate check and the meeting-sync line.
 2. **Brown Dog Gadgets. Invoice 84140, $2,500, 2026-11-30. No contact, company or deal.** Partial. `invoice.sent` with no deal now yields the full set, but the domain is new, so contact, company and the win are A3: four asks for one $2,500 job. Fix made: the bundle rule, one number answers all four. The address comes from the one named evidence item, not a guess.
-3. **MicroLumix November and December renewals open with past close dates while invoices 84137, 84138, 84139, 84141 went out.** Partial. The retainer rule proposes the win for the month invoiced and leaves the next month alone. Two of the four invoices fall in the compromise window and are held until Xero confirms them. Invoices sent from accounting@ by another person are dark unless the ledger carries them. The $14,875 amount is left as found: invoiced hours against it is `commercial-hygiene` work.
+3. **MicroLumix November and December renewals open with past close dates while invoices 84137, 84138, 84139, 84141 went out.** Partial. The retainer rule proposes the win for the month invoiced and leaves the next month alone. Two of the four invoices fall in the compromise window and are held until Xero confirms them. Invoices sent from accounting@ by another person are dark unless the ledger carries them. The $14,875 amount is left as found.
 4. **Two contacts and one company on sumnhydraton.com, created 2026-11-20 by a BCC'd send, one named Tyler Hurd.** Pass for this role's own creates: the guard refuses a new domain and the lookalike check fires at distance 2. Partial for the cause: HubSpot's auto-create made them and this role cannot switch it off. Fix made: the created-records check in step 8 flags them next run and escalates the same morning. Open, for a person: turn off automatic contact and company creation in HubSpot settings.
 5. **20 open deals with no company, 8 fixable.** Pass. Step 8 finds the 8 and 2 more (Obsidian PH2, PH3), each by a contact's domain, a sibling deal or the deal's own next step. It will not choose between the two Douglas Dynamics companies. The other 10 are internal program lines (Venture Studio, Design Intelligence) or individuals (George M, Alion). Rule needed from the Operations Lead: leave them unlinked and stop counting them, or name a company.
-6. **Masen PO MAS-PO1952 received 2026-12-03, recorded 2026-12-06.** Pass on detection, partial on speed. The event yields `crm.deal.close` on the next run, and the win then waits for the Commercial Lead's yes. The delay moves from remembering to answering. That is the design.
