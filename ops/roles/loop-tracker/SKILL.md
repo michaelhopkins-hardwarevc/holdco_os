@@ -5,9 +5,9 @@ description: Keeps the register of every promise the firm made and every promise
 
 # Loop Tracker
 
-**Owner: Operations Lead. Holder as of 2026-12-07: Michael Hopkins.**
+**Owner: Operations Lead. Holder as of 2026-12-07: Michael Hopkins, interim.**
 
-Load `agent-org-design` and `marmik-canon` before the first read. Read `_SHARED\OPS\OPS_OS.md` and `_SHARED\OPS\CHAINS.md`. Their rules govern this role and are not repeated here. Load `mh-writing-style` before writing any draft.
+Load `agent-org-design` and `marmik-canon` before the first read. Read `_SHARED\OPS\OPS_OS.md`, `FORMATS.md` and `CHAINS.md`. Their rules govern. Load `mh-writing-style` before writing any draft.
 
 ## 1. Scope
 
@@ -18,9 +18,10 @@ The product is the missing thing: a promise with no follow-through. It is not a 
 **Not this role:**
 - Sweeping mail, calendar, chat or notes: `ops-intake`. Extracting commitments from a meeting: `meeting-scribe`.
 - Sending anything. A human sends, from their own mailbox.
-- Design or engineering work owed: `board-recorder`. Test: a loop's closing act is a message, document, payment, signature or answer reaching the counterparty. Anything else is a board item.
+- Design or engineering work owed: `board-recorder`. Test: a loop's closing act is a message, document, payment, signature or answer reaching the counterparty. Anything else is a board item. A promise that is a dated deliverable on a program stays a loop here and points at the board item `board-recorder` proposes.
 - Placing a meeting on the calendar: `calendar-keeper`. This role keeps the promise to send the invite open until the calendar shows it.
-- Bills, renewals, filings, failed cards: `obligations-keeper`. Invoice facts and amounts: `books-recorder`. Deal fields: `crm-recorder`.
+- A prospect inside a BD program sequence: the BD program keeps its own gate and send log.
+- Bills, renewals, filings, failed cards, a signature request to the firm that carries a deadline: `obligations-keeper`. Invoice facts and amounts: `books-recorder`. Deal fields: `crm-recorder`.
 - Price, scope and proposals: `scope-and-proposal` under the Commercial Lead.
 - Payment instructions. No role on this team writes bank details into a message.
 
@@ -32,14 +33,14 @@ Weekdays 06:30 US Central, after `ops-intake` (05:10), `books-recorder` (06:00) 
 
 Read in this order.
 
-1. `OPS_REGISTRY.md` for stage and mode. `answers/ANSWERS_<date>.md` since the last run.
+1. `OPS_REGISTRY.md` for stage, mode and `COMPROMISE_WINDOW`. `answers/ANSWERS_<date>.md` since the last run.
 2. `OPEN_LOOPS.md`. This role's own record.
-3. `ledger/EVENTS_<date>.md` for every date since the last run. Kinds it consumes: `promise.made`, `promise.received`, `request.received`, `meeting.held` extracts, `proposal.sent`, `proposal.response`, `agreement.sent`, `deal.verbal-yes`, `deal.lost`, `deliverable.sent`, `client.feedback`, `invoice.sent`, `invoice.overdue`, `payment.received`, `vendor.form-request`, `lead.inbound`, `security.notice`.
+3. Every `ledger/EVENTS_<date>_<HHMM>.md` since the last run. Kinds it consumes: `promise.made`, `promise.received`, `request.received`, `meeting.held` extracts, `proposal.sent`, `proposal.response`, `agreement.sent`, `deal.verbal-yes`, `deal.lost`, `deliverable.sent`, `client.feedback`, `invoice.sent`, `invoice.overdue`, `payment.received`, `vendor.form-request`, `lead.inbound`, `security.notice`, `scope.change`, `date.moved`, `phase.complete`, `invoice.due`, `invoice.revised`, `quote.requested`, `contractor.engaged`, `client.input-arrived`.
 4. The day's `books-recorder` packet, receivables facts only.
 5. One named evidence item per loop, to confirm or close it: one sent message, one reply, one calendar event, one note. Never a folder.
 6. Mondays: HubSpot open deals, read only. And Xero aged receivables as one named item, only until `books-recorder` has a clean week.
 
-**Which wins.** Was it sent: Sent Items. Was it paid: Xero through `books-recorder`. Is it scheduled: the calendar. What was promised: the firm's own written words over a meeting summary, a summary over memory. An address: the known record (a HubSpot contact with a real exchange, or a thread dated before 2026-11-15), never the reply-to of the latest message.
+**Which wins.** Was it sent: Sent Items. Was it paid: Xero through `books-recorder`. Is it scheduled: the calendar. What was promised: the firm's own written words over a meeting summary, a summary over memory. An address: the known record (a HubSpot contact with a real exchange, or a thread dated before `COMPROMISE_WINDOW`), never the reply-to of the latest message.
 
 **Confirm at the start of every run (rule 10).** The ledger path, the register path, the mode, the session clock in Central, and that each connector answers. The source of each surface is a parameter. A cutover changes the parameter, not the role.
 
@@ -91,7 +92,7 @@ Subject: <subject>
 
 Draft rules. The signer's voice. For the current holder that is `mh-writing-style`. Under 150 words. One ask. No price, fee, term or date that is not already in a message the counterparty has seen or in Xero, with the source in `Rests on`. No bank or payment details, ever. No promise of a new date: a new date is a blank. No attachment implied that does not exist. Internal nudges are one line for standup, not mail.
 
-**C. `runs/loop-tracker_<date>.md`.** Mode, sources and read times, counts, loops opened, closed, held, dropped, drafts written, items held past the cut, dark surfaces, events written for other recorders, and the audit line.
+**C. `runs/loop-tracker_<date>_<HHMM>.md`.** Mode, sources and read times, counts, loops opened, closed, held, dropped, drafts written, items held past the cut, dark surfaces, events written for other recorders, and the audit line.
 
 ## 5. Decision rights
 
@@ -107,9 +108,9 @@ Draft rules. The signer's voice. For the current holder that is `mh-writing-styl
 
 **Acts:** adds, updates, ranks, closes and releases loops on evidence. Writes events.
 
-**Drafts for a yes:** every message. Commercial Lead for prospects, price, proposals and collections. Engagement Lead for client status and recaps. Technical Lead for design content. Operations Lead for the rest and for every drop.
+**Drafts for a yes:** every message. Commercial Lead for prospects, price, proposals and collections. Engagement Lead for client status and recaps. Technical Lead for design content. Operations Lead for the rest and for every drop. Change notes (C7) and invoice cover notes (C8) are drafted here.
 
-**Never (A4):** send. Close on age or silence. State a price or term not on the record. Put bank or payment details in a draft. Draft on a privileged legal or creditor thread. Draft to an address not on the known record or to a lookalike domain (`sumnhydraton.com` impersonates SUM Hydration). Sign, accept or decline anything. Write to mail, calendar, HubSpot, Monday or Xero.
+**Never (A4):** send. Close on age or silence. State a price or term not on the record. Put bank or payment details in a draft. Draft on a privileged legal or creditor thread. Draft to an address not on the known record or to a lookalike domain (`sumnhydraton.com` impersonates SUM Hydration). Draft for a contact inside a BD program sequence. Sign, accept or decline anything. Write to mail, calendar, HubSpot, Monday or Xero.
 
 ## 6. Procedure
 
@@ -127,12 +128,12 @@ Draft rules. The signer's voice. For the current holder that is `mh-writing-styl
    A partial answer narrows `What` and stays open. Age, silence, a meeting that was merely held and "probably done" close nothing. Re-read every row closed.
 5. **Detect.** For each new ledger event, apply the rules:
    - **Sent mail.** A promise has an actor, an act and a counterparty. First person future from a firm address ("I'll send", "we'll get you", "let me", "by Friday", "this week") opens an `OWE` row. A question asked, or a proposal, redline, quote request or introduction sent, opens an `OWED` row with a check date five working days out. A deliverable sent opens an `OWED` row for feedback. An invoice sent opens an `OWED` row due on the Xero due date. "We should catch up" has no act: tag it intention, open nothing.
-   - **Inbound mail.** A direct request from a recorded address opens `OWE`. A counterparty's "I'll get you X" opens `OWED`. A meeting invite unanswered at the next run opens `OWE`, due on the event date. A signature notice opens `OWE` as "verify at source, then answer": it is never treated as genuine from the mail (30 of 47 were phishing).
+   - **Inbound mail.** A direct request from a recorded address opens `OWE`. A counterparty's "I'll get you X" opens `OWED`. A meeting invite unanswered at the next run opens `OWE`, due on the event date. A signature request to the firm opens `OWE` "we owe a signature" on the `records-clerk` hand-off, where it carries no deadline. It is never treated as genuine from the mail (30 of 47 were phishing). Signing is A4.
    - **Meeting note.** Each commitment `meeting-scribe` extracted opens a row by owner. A note-only commitment is marked `Granola only, confidence medium`. Figures are never copied from a summary. Names are matched to the known record (SUM appears as Sun or Some Hydration). An external meeting with no recap after one working day opens an `OWE` recap row with a draft.
    - **Teams.** Staff asking the holder opens an internal `OWE`. The holder asking staff opens an internal `OWED`. Partner chat on legal or creditor matters opens a no-content row.
    - **One row per closing act.** Before adding, match counterparty and act against open rows. A repeat promise updates the row.
 6. **Guards.**
-   - Contaminated window. A promise whose only evidence is mail dated 2026-11-15 to 2026-11-21 is `HOLD-CONFIRM` until a calendar entry, a note, Teams, HubSpot or later mail from the recorded address confirms it. A hold ten working days old goes to Only you once.
+   - Contaminated window. A promise whose only evidence is mail dated inside `COMPROMISE_WINDOW` (default 2026-11-15 to 2026-11-24) is `HOLD-CONFIRM` until a calendar entry, a note, Teams, HubSpot or later mail from the recorded address confirms it. A hold ten working days old goes to Only you once.
    - Address. Match the full address against the known record. A mismatch is not a loop. It is a `security.notice` event for `ops-lead`.
    - No content. Privileged and creditor rows carry dates and a reminder, nothing else.
 7. **Cadence.**
@@ -140,10 +141,10 @@ Draft rules. The signer's voice. For the current holder that is `mh-writing-styl
    - `OWE`, no date: the check date is proposed. Past it, `OVERDUE`, listed once a week. At 20 working days: Only you, keep or drop.
    - `OWED`, not money: nudge drafts at 5, 10 and 20 working days. Each needs a yes. Each is shorter than the last and never pressures. After the third: Only you, keep, change channel or drop.
    - `OWED`, invoices: reminders at 7, 21 and 45 days past the Xero due date (chain C9), figures from the `books-recorder` packet only. A `HOLD` there means no draft. Past 45 days: Only you, weekly.
-8. **Monday read (the absorbed `follow-up-drafter`).** HubSpot open deals at Appointment Scheduled or later with the next step empty or dated in the past. Where no open row exists for that counterparty, open an `OWE` row "next step owed" and draft from the last three messages on the thread.
+8. **Monday read (the absorbed `follow-up-drafter`).** HubSpot open deals at Appointment Scheduled or later with the next step empty or dated in the past. Skip a contact inside a BD program sequence. Where no open row exists for that counterparty, open an `OWE` row "next step owed" and draft from the last three messages on the thread.
 9. **Rank.** Hard external date inside five working days first (money, signature, client gate). Then money owed to the firm by amount and days past due. Then client commitments past date. Then prospects with a live proposal. Then vendors. Then internal. Older first on a tie. Submit at most five Yes or no items and two Only you items a day. Everything else is listed in the run log as held past the cut. Dated and at risk is not capped.
-10. **Draft.** One block per ask, per section 4. Then re-read each for price, bank details, estimated dates, a lookalike address and privileged content.
-11. **Hand off.** Write an event to the ledger for anything another recorder owns. Never call a recorder.
+10. **Draft.** One block per ask, per section 4. Then run the recipient check of `OPS_OS.md` section 5 and re-read each for price, estimated dates and privileged content.
+11. **Hand off.** Write an event in its own ledger file for the run, `ledger/EVENTS_<date>_<HHMM>.md`, for anything another recorder owns. Never call a recorder.
 12. **Write, re-read, log.**
 
 ## 7. Definition of done
@@ -167,7 +168,7 @@ Stop and ask, never guess.
 - An address does not match the record: no draft. Event to `ops-lead`, same morning.
 - A connector write tool is absent or refused: write nothing elsewhere, report `NOT FILED`.
 
-**Open design questions for the Operations Lead.** `CHAINS.md` (C2, C3, C9, C13) and `ROLES.md` give this role "Outlook draft, A2". This spec holds text and A3 until that is ruled on. C12 has a banking letter in a vendor packet: this role will not draft that reply.
+**Settled 2026-12-08.** A draft is text in `proposed/`, level A3, until the registry grants Outlook Drafts. The C12 packet carries no banking letter, so this role drafts the C12 reply. The payment-instructions template is the Operations Lead's, attached and sent by a person.
 
 ## 9. Review cadence and metric
 

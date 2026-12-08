@@ -43,14 +43,14 @@ Jobs the founder does himself today, ranked by minutes freed. Counts are from au
 | 3 | Collections chase and payment instructions | 17 sent | 204 | 122 | J-BKS-08, J-BKS-14, J-BKS-11 | `loop-tracker` | A3 draft | Terms. Bank details. Send |
 | 4 | Event registrations into a guest list | 166 inbound | 83 | 75 | J-COM-31 | gap: `crm-recorder` | A1 | Nothing |
 | 5 | Legal paperwork: NDA sends, signature chasing, filing | 11 sent | 165 | 66 | J-DOC-01, J-DOC-09, J-DOC-10, J-DOC-12 | `records-clerk`, `loop-tracker` | A1 file, A3 draft | Redlines, signature, privileged matters |
-| 6 | Weekly retainer cycle: timesheet to invoice and update | 4 invoices, 3 updates | 80 | 64 | J-BKS-01, J-BKS-02, J-PRJ-18 | `books-recorder`, `client-status` | A1 packet, A3 draft | Approve, send |
+| 6 | Weekly retainer cycle: timesheet to invoice and update | 4 invoices, 3 updates | 80 | 64 | J-BKS-01, J-BKS-02, J-PRJ-18 | `books-recorder`, `client-status` | A2 packet, A3 draft | Approve, send |
 | 7 | Client access and onboarding checklist | 8 sent | 80 | 64 | J-PRJ-17 | gap: `board-recorder` checklist | A3 | Nothing, once a person other than him grants access |
 | 8 | Vendor quote requests and scope packets | 10 sent, 3 handoffs | 100 | 60 | J-PRJ-31, J-PRJ-32 | gap: `records-clerk`, `loop-tracker` | A3 draft | Vendor choice, terms |
-| 9 | Partner brief: cash, collections, pipeline, decisions | about 10 long messages | 100 | 60 | J-COM-22 | gap: `ops-lead` section | A3 | The decisions and the call |
+| 9 | Partner brief: cash, collections, pipeline, decisions | about 10 long messages | 100 | 60 | J-COM-22 | gap: `cash-view`, unbuilt | A3 | The decisions and the call |
 | 10 | Inbox noise triage | about 1,000 inbound (estimate) | 50 | 45 | J-COM-25 | `ops-intake` | A1 | Nothing |
 | 11 | Networking and intro replies | 12 sent | 72 | 43 | J-SAL-33, J-COM-35 | `loop-tracker`, `crm-recorder` | A3 draft, A1 note | The relationship. Send |
 | 12 | Client delivery notes and status | 7 sent | 84 | 42 | J-COM-30, J-PRJ-18 | `client-status` drafts | A3 | Direction is his or the Engagement Lead's |
-| 13 | Other invoice sends | 3 sent | 45 | 36 | J-BKS-04, J-BKS-06, J-BKS-02 | `books-recorder` | A1 packet | Approve, send |
+| 13 | Other invoice sends | 3 sent | 45 | 36 | J-BKS-04, J-BKS-06, J-BKS-02 | `books-recorder` | A2 packet | Approve, send |
 | 14 | Bills, failed payments, renewals, signature requests | 18 notices | 36 | 29 | J-ADM-13, J-ADM-01, J-BKS-15, J-DOC-07 | `obligations-keeper`, `books-recorder` | A1 | Pay. Sign |
 | 15 | Call and task reminders off the calendar | 13 entries | 26 | 23 | J-COM-08 | `loop-tracker` | A1 | The calls |
 | 16 | Creditor and lender correspondence | 10 sent, 3 internal | 195 | 20 | J-ADM-27, J-ADM-28, J-ADM-26 | `obligations-keeper`, `loop-tracker` | A1, dates and loops only | All of it. Agents see counts only |
@@ -65,9 +65,9 @@ Also on his plate. The audits give counts for these and no minutes.
 | Closing deals won and lost by hand (01 §4.3) | J-SAL-10, J-SAL-13 | `crm-recorder` | A3 | The call |
 | Routing web enquiries. Remembering who changed jobs (01 §4.10, 4.11) | J-SAL-20, J-SAL-18 | `crm-recorder` | A1 note | Nothing |
 | Starting agent runs for the sprint, a plan reconcile, a new board (03 §4.1, 4.6, 4.14) | J-PRJ-01, J-PRJ-06, J-PRJ-15 | `board-recorder`, `sprint-planning` | A2, A3 | Nothing. The Technical Lead answers |
-| Compiling hours per client each week (03 §4.10) | J-PRJ-20, J-PRJ-43, J-BKS-01 | HoldCo OS, `books-recorder` | A1 packet | Approve |
+| Compiling hours per client each week (03 §4.10) | J-PRJ-20, J-PRJ-43, J-BKS-01 | HoldCo OS, `books-recorder` | A2 packet | Approve |
 | Chasing clients for decisions, inputs and POs (03 §4.11) | J-PRJ-38 | `loop-tracker` | A3 draft | Send |
-| Remembering milestone balances. Re-cutting invoices. Retainer hours (02 §4) | J-BKS-05, J-BKS-06, J-BKS-07, J-BKS-03 | `books-recorder`, `time-and-margin` | A1 packet | Credit, void, approve |
+| Remembering milestone balances. Re-cutting invoices. Retainer hours (02 §4) | J-BKS-05, J-BKS-06, J-BKS-07, J-BKS-03 | `books-recorder`, `time-and-margin` | A2 packet | Credit, void, approve |
 | Deciding every `_REVIEW` item. Filing signed paper (06 §6) | J-DOC-17, J-DOC-19, J-DOC-10, J-DOC-11 | `records-clerk` | A1 copy, A2 move | Items with no evident program |
 | Payroll, benefits wire, subscriptions, domains (06 §6) | J-BKS-23, J-ADM-04, J-ADM-14, J-ADM-15 | `obligations-keeper` reminds | A1 | Submit, fund, pay |
 | W-9 and COI on request (06 §6) | J-DOC-20, J-DOC-21 | `records-clerk` | A3 draft | Send |
@@ -127,15 +127,15 @@ Jobs none of the twelve roles clearly owns.
 
 | Gap | Jobs | Proposed owner |
 |---|---|---|
-| Bookkeeping judgement: bills keyed, payroll entry, reconcile, close, sales tax | J-BKS-24, J-BKS-33, J-BKS-28, J-BKS-41 | A fractional bookkeeper or controller. `books-recorder` builds the worklists |
-| IT and security administration | J-ADM-20, J-ADM-17, J-ADM-21, J-ADM-23 | An outside IT provider. `ops-intake` routes to it |
-| Connector and schedule health | J-ADM-19, J-OPS-32 | `ops-intake` detects, `ops-lead` escalates, Operations Lead reconnects |
+| Bookkeeping judgement: bills keyed, payroll entry, reconcile, close, sales tax | J-BKS-24, J-BKS-33, J-BKS-28, J-BKS-41 | The Bookkeeper seat, vacant. `books-recorder` builds the packet |
+| IT and security administration | J-ADM-20, J-ADM-17, J-ADM-21, J-ADM-23 | The IT provider seat, vacant. `ops-intake` routes to it through `ops-lead` |
+| Connector and schedule health | J-ADM-19, J-OPS-32 | `ops-intake` raises `connector.stopped`, `ops-lead` lists it, Operations Lead reconnects |
 | Agreement drafting from the master | J-DOC-01, J-DOC-03 | `records-clerk` prepares, Commercial Lead sends |
 | Client access checklist | J-PRJ-17 | `board-recorder` holds the checklist as a C5 step. A person grants |
-| Vendor quotes and subcontractor engagement | J-PRJ-31, J-PRJ-33, J-DOC-24, J-BKS-39 | `records-clerk` packet, `loop-tracker` loop, a new chain for `contractor.engaged` |
+| Vendor quotes and subcontractor engagement | J-PRJ-31, J-PRJ-33, J-DOC-24, J-BKS-39 | `records-clerk` packet, `loop-tracker` loop, single-step. Vendor choice stays human |
 | Event guest list | J-COM-31 | `crm-recorder` |
-| Partner brief | J-COM-22 | `ops-lead` digest section now, `cash-view` when built |
-| Hours and founder time | J-PRJ-20, J-PRJ-21, J-OPS-24 | HoldCo OS holds them. `ops-lead` nudges from the calendar |
+| Partner brief | J-COM-22 | `cash-view`, unbuilt, a named gap. Until then the `books-recorder` Monday packet is the source for the hand-typed brief |
+| Hours and founder time | J-PRJ-20, J-PRJ-21, J-OPS-24 | HoldCo OS holds them. No role nudges |
 | Outbound payment-detail control | J-BKS-37, J-BKS-38 | `loop-tracker` on drafts, `ops-intake` on sent mail, Commercial Lead for the phone check |
 | Related-company demand and other-entity ledgers | J-SAL-36, J-BKS-36 | Operations Lead decision (open C-20, C-34) |
 | Registry upkeep, retiring dead agents, the merge queue | J-OPS-13, J-OPS-30, J-OPS-19, J-OPS-31 | `ops-architect` proposes, Operations Lead confirms |
@@ -144,26 +144,26 @@ Jobs none of the twelve roles clearly owns.
 
 ## 7. Contradictions and corrections
 
-Audits against `ROLES.md`, `CHAINS.md` and `OPS_OS.md` as they stood when this was written.
+Audits against `ROLES.md`, `CHAINS.md` and `OPS_OS.md` as they stood when this was written. Status added 2026-12-08. Detail: `REVIEW_2026-12-07.md`.
 
-1. **`auditor` is not running.** ROLES row 12 calls it existing, Monday 09:10. Audit 07 §1.3: two runs ever, dead since 2026-09-14.
-2. **The analysts are dead as schedules.** ROLES and OPS_OS §9 have `commercial-hygiene`, `account-growth`, `commercial-lead` and `time-and-margin` reading records. Audit 07 §1.2 and §1.3: none runs. J-OPS-27, J-SAL-27, J-SAL-28, J-PRJ-22 have no running owner.
-3. **No one keeps the books.** C5, C8 and C10 hand the keying to "the person who keeps the books". Audit 02 §2.2 found no such person. The `books-recorder` never-list leaves audit 02 §5 jobs 7, 9 and 10 and the month-end close with no owner.
-4. **ROLES and CHAINS disagree on what `books-recorder` writes.** ROLES: Xero, by draft. CHAINS: a posting packet, connector read-only. OPS_OS §7 lists no packet file.
-5. **Chains assume surfaces no agent can read.** Bank feed (C9), Teams transcripts (C2, refused with 403), notetaker transcripts (0 of 75), the firm's own envelopes (C15: the connected signing account is another entity's).
-6. **RSVPs.** ROLES bars `calendar-keeper` from accepting or declining. Audit 04 §7 rank 1 counts 24 RSVPs as agent work inside its 193 minutes. The figure is overstated or the rule changes.
-7. **New boards.** ROLES lists "new board or workspace" under what `board-recorder` proposes. OPS_OS §5 makes it A4.
-8. **C12 step 1 is mislabelled.** It marks a reply packet to a counterparty A2. Any message to a counterparty is A3.
-9. **Commitments have two homes.** Audit 05 §5.1 wants one Monday item per commitment. C2 and C13 put them in `OPEN_LOOPS.md`. Pick one: loops for promises, Monday for deliverables.
-10. **Two roles, one job.** Signature requests to the firm: C15 classifies and stops, and `loop-tracker` and `obligations-keeper` both fit (J-DOC-07, J-ADM-07). Failed payments: C10 sends them to `ops-lead`, audits 02 §5.15 and 06 §7.8 put them in the obligations register (J-ADM-13). Deal hygiene: `crm-recorder` metric and `commercial-hygiene` (J-SAL-28).
-11. **18 of 48 event kinds start no chain:** `lead.inbound`, `meeting.booked`, `relationship.quiet`, `proposal.requested`, `proposal.response`, `agreement.sent`, `deal.lost`, `program.kickoff`, `program.on-hold`, `program.resumed`, `program.closed`, `invoice.sent`, `payment.made`, `expense.receipt`, `contractor.engaged`, `subscription.change`, `hr.notice`, `figure.stated`. No kind exists for: sprint start, retainer month rollover, client input arrived, invoice revised, quote requested, connector stopped.
-12. **Chains missing a step.** C8: no cover-note draft, no record of the send, no board post (J-BKS-02, J-PRJ-14). C10: the payment made is never recorded (J-BKS-19). C5: no access checklist, no contract state on the board (J-PRJ-17, J-PRJ-37). C7: no drafter named for the change note (J-PRJ-26). C3: nothing happens on a response.
-13. **Two outbound gates.** C3 step 5 has `loop-tracker` draft prospect follow-ups. The BD program keeps its own gate and send log, with one question open since 2026-11-17 and 2 drafts sent ungated (J-SAL-25).
-14. **Recorders are measured on what no chain covers.** Past close dates, missing next steps and past-due items have no event kind and no chain. OPS_OS §7 lets a recorder raise an event from its own system. Nothing says it must (J-SAL-14, J-SAL-15, J-PRJ-10).
-15. **`_REVIEW` cannot shrink under C15.** The clerk copies and leaves the original, and no chain step proposes the move. It is still measured on the age of the oldest item (J-DOC-17, J-DOC-19).
-16. **C2 step 2 has preconditions that do not exist.** It writes the extract into HubSpot at A1. No second-source rule for figures and no private-meeting list exist (J-COM-13, J-COM-14).
-17. **Cadences disagree.** Chase at 7, 21, 45 days (C9) or 7, 14, 30 (audit 02 §5.8). Books at month end plus two (ROLES) or the fifth business day (02 §5.16). Payroll monthly (02 §4) or semi-monthly (06 §4).
-18. **Two obligation registers.** `obligations-keeper` and the designed Vault obligation tracker (07 §3.4) cover the same ground (J-ADM-34).
-19. **Hours.** OPS_OS names HoldCo OS as the system of record and C8 bills from it. About 577 hours were never captured and the weekly invoice is built from a timesheet email (J-PRJ-20).
-20. **Links that have never run.** `engagement-kickoff` (C5) is built and never run. `engagement-closeout` (C8) and `client-status` are not built.
-21. **Audits disagree on recaps.** 04 §7 estimates about 6 of 20 followed up. 05 §3 establishes 9 of 22 sent, 3 absent, 10 not measured. Use 05.
+1. **`auditor` is not running.** ROLES row 12 calls it existing, Monday 09:10. Audit 07 §1.3: two runs ever, dead since 2026-09-14. **Fixed in text:** ROLES row 12 and build step 12. Not restarted.
+2. **The analysts are dead as schedules.** ROLES and OPS_OS §9 have `commercial-hygiene`, `account-growth`, `commercial-lead` and `time-and-margin` reading records. Audit 07 §1.2 and §1.3: none runs. J-OPS-27, J-SAL-27, J-SAL-28, J-PRJ-22 have no running owner. **Fixed in text.** The restart is open for the Commercial Lead.
+3. **No one keeps the books.** C5, C8 and C10 handed the keying to a person no one could name. Audit 02 §2.2 found no such person. The `books-recorder` never-list leaves audit 02 §5 jobs 7, 9 and 10 and the month-end close with no owner. **Fixed:** the Bookkeeper seat, vacant. The hire is open.
+4. **ROLES and CHAINS disagree on what `books-recorder` writes.** ROLES: Xero, by draft. CHAINS: a posting packet, connector read-only. OPS_OS §7 lists no packet file. **Fixed:** a posting packet, named in `FORMATS.md`.
+5. **Chains assume surfaces no agent can read.** Bank feed (C9), Teams transcripts (C2, refused with 403), notetaker transcripts (0 of 75), the firm's own envelopes (C15: the connected signing account is another entity's). **Fixed:** OPS_OS §3 lists them and each step names its fallback.
+6. **RSVPs.** ROLES bars `calendar-keeper` from accepting or declining. Audit 04 §7 rank 1 counts 24 RSVPs as agent work inside its 193 minutes. The figure is overstated or the rule changes. **Decided, rule stands.** The 193 minutes are overstated. The external share cannot be established.
+7. **New boards.** ROLES lists "new board or workspace" under what `board-recorder` proposes. OPS_OS §5 makes it A4. **Fixed:** A4.
+8. **C12 step 1 is mislabelled.** It marks a reply packet to a counterparty A2. Any message to a counterparty is A3. **Fixed:** A3.
+9. **Commitments have two homes.** Audit 05 §5.1 wants one Monday item per commitment. C2 and C13 put them in `OPEN_LOOPS.md`. Pick one: loops for promises, Monday for deliverables. **Fixed:** loops hold promises, the board holds dated deliverables.
+10. **Two roles, one job.** Signature requests to the firm: C15 classifies and stops, and `loop-tracker` and `obligations-keeper` both fit (J-DOC-07, J-ADM-07). Failed payments: C10 sends them to `ops-lead`, audits 02 §5.15 and 06 §7.8 put them in the obligations register (J-ADM-13). Deal hygiene: `crm-recorder` metric and `commercial-hygiene` (J-SAL-28). **Fixed:** one owner each, in C10, C15 and the CHAINS rules.
+11. **Kinds that start no chain.** Was 18 of 48, with no kind for six things that happen. Now 53 kinds: 36 carried by a chain, 17 single-step, each with a role, a write and a level in the `CHAINS.md` table. Six kinds added. One removed, a conclusion and not an event. **Fixed.**
+12. **Chains missing a step.** C8: no cover-note draft, no record of the send, no board post (J-BKS-02, J-PRJ-14). C10: the payment made is never recorded (J-BKS-19). C5: no access checklist, no contract state on the board (J-PRJ-17, J-PRJ-37). C7: no drafter named for the change note (J-PRJ-26). C3: nothing happens on a response. **Fixed.**
+13. **Two outbound gates.** C3 step 5 has `loop-tracker` draft prospect follow-ups. The BD program keeps its own gate and send log, with one question open since 2026-11-17 and 2 drafts sent ungated (J-SAL-25). **Fixed as a rule.** The question and the 2 drafts are open for the Commercial Lead.
+14. **Recorders are measured on what no chain covers.** Past close dates, missing next steps and past-due items have no event kind and no chain. OPS_OS §7 lets a recorder raise an event from its own system. Nothing says it must (J-SAL-14, J-SAL-15, J-PRJ-10). **Fixed:** it must.
+15. **`_REVIEW` cannot shrink under C15.** The clerk copies and leaves the original, and no chain step proposes the move. It is still measured on the age of the oldest item (J-DOC-17, J-DOC-19). **Fixed:** C15 step 3.
+16. **C2 step 2 has preconditions that do not exist.** It writes the extract into HubSpot at A1. No second-source rule for figures and no private-meeting list exist (J-COM-13, J-COM-14). **Fixed.** Named meetings are open for the Operations Lead.
+17. **Cadences disagree.** Chase at 7, 21, 45 days (C9) or 7, 14, 30 (audit 02 §5.8). Books at month end plus two (ROLES) or the fifth business day (02 §5.16). Payroll monthly (02 §4) or semi-monthly (06 §4). **Fixed:** 7, 21, 45. Month end plus five business days. Payroll cadence `cannot be established` until the provider's calendar is read.
+18. **Two obligation registers.** `obligations-keeper` and the designed Vault obligation tracker (07 §3.4) cover the same ground (J-ADM-34). **Fixed:** one register, entity column.
+19. **Hours.** OPS_OS names HoldCo OS as the system of record and C8 bills from it. About 577 hours were never captured and the weekly invoice is built from a timesheet email (J-PRJ-20). **Fixed in text.** The 577 hours stay open.
+20. **Links that have never run.** `engagement-kickoff` (C5) is built and never run. `engagement-closeout` (C8) and `client-status` are not built. **Fixed in text.**
+21. **Audits disagree on recaps.** 04 §7 estimates about 6 of 20 followed up. 05 §3 establishes 9 of 22 sent, 3 absent, 10 not measured. Use 05. **Decided.**

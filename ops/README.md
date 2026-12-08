@@ -17,7 +17,7 @@ Written 2026-12-07. This folder is the design for a team of AI roles that keeps 
 | A question about one role | `roles/<name>/SKILL.md` | The full specification. `TASK.md` is the prompt a scheduled run uses. `BACKFILL*.md` is what its first run found |
 | Doubt about a claim | `audit/01` to `audit/08` | The evidence, as read on 2026-12-07 |
 
-Other files: `CHAINS.md` (what each kind of event sets off), `OPEN_LOOPS.md` (every promise made and owed), `ROUTING_RULES.md` (who is who, unapproved seed), `OPS_REGISTRY.md` (what exists and its state), `REVIEW_2026-12-07.md` (where the design and the evidence disagreed, and the ruling on each).
+Other files: `CHAINS.md` (what each kind of event sets off: the index, with the chain bodies in `CHAINS_A.md` and `CHAINS_B.md`), `FORMATS.md` (file names and the event block), `OPEN_LOOPS.md` (every promise made and owed), `ROUTING_RULES.md` (who is who, unapproved seed), `OPS_REGISTRY.md` (what exists and its state), `REVIEW_2026-12-07.md` (where the design and the evidence disagreed, and the ruling on each).
 
 ---
 

@@ -5,9 +5,9 @@ description: The operations team's manager. Checks that every ledger event reach
 
 # Ops Lead
 
-**Owner: Operations Lead. Holder as of 2026-12-07: Michael Hopkins.**
+**Owner: Operations Lead. Holder as of 2026-12-07: Michael Hopkins, interim.**
 
-Load `agent-org-design` and `marmik-canon` before the first read. Read `_SHARED\OPS\OPS_OS.md` and `_SHARED\OPS\CHAINS.md`. Their rules govern this role and are not repeated here.
+Load `agent-org-design` and `marmik-canon` before the first read. Read `_SHARED\OPS\OPS_OS.md`, `FORMATS.md` and `CHAINS.md`. Their rules govern.
 
 ## 1. Scope
 
@@ -31,8 +31,8 @@ All in `_SHARED\OPS\`, read in this order.
 
 1. The `MODE:` line of the task prompt.
 2. `OPS_REGISTRY.md`: stage, roles scheduled, level and mode per write-type key, who holds each Lead seat, firm holidays.
-3. Its own last run log, for the last `EV-` id checked. Every `ledger\EVENTS_<date>.md` after that id.
-4. Every `runs\<role>_<date>*.md` and `proposed\<role>_<date>*.md` since. Names vary by role (`_pm`, `_<hhmm>`). Blocks carry the role's prefix: `CRM-`, `BP-`, `BR-`, `AP-`.
+3. Its own newest run log, for the last `EV-` id checked. Every `ledger\EVENTS_<date>_<HHMM>.md` after it.
+4. Every `runs\<role>_<date>*.md` and `proposed\<role>_<date>*.md` since. Blocks carry the role's prefix: `CRM-`, `BP-`, `BR-`, `AP-`.
 5. `answers\ANSWERS_<date>.md` since, and replies in an agreed channel.
 6. `OPEN_LOOPS.md`, `OBLIGATIONS.md`, `CONTRACT_REGISTER.md`.
 7. Yesterday's digest and chains file, for open items and ages. The latest `auditor` file, for writes graded wrong.
@@ -123,21 +123,22 @@ Applied: pending | <the recorder's log line>
 
 ### 4.4 Run log and weekly closure report
 
-`runs\ops-lead_<date>.md`: sources with counts and read times, the cursor, the section 7 counts, runs due and found, items shown and held, answers carried, dark surfaces, audit line.
+`runs\ops-lead_<date>_<HHMM>.md`: sources with counts and read times, the cursor, the section 7 counts, runs due and found, items shown and held, answers carried, dark surfaces, audit line.
 
 `CLOSURE_<YYYY-MM-DD>.md`, Fridays. Counts only. `ops-architect`, `auditor` and `founder-scorecard` read it.
 
 ```
 # CLOSURE week ending <date>    Mode: <SHADOW | LIVE>
-1. Events on the ledger. Personal, counted only. Unrouted: no route, unknown entity, no kind, kind with no chain.
+1. Events on the ledger. Personal, counted only. Unrouted: no route, unknown entity, no kind.
 2. Record closure: closed (count, percent). Waiting on a person. Open with the team. Skipped with reason.
 3. Chain closure: started. Closed inside the clock. PAST CLOCK, each listed.
 4. By role: runs due, found. Events routed, handled, skipped, open.
-5. By write-type key: proposed, yes, yes changed, no, no answer, reversed, consecutive accepted unchanged.
+5. By write-type key: proposed, yes, yes changed, no, no answer, reversed, accepted unchanged.
 6. Answers: asked, answered, median age in working days, aged past five by seat.
 7. Digest: due, found. Minutes per day or "not reported". Items shown, held. Paused days.
 8. By hand: records a recorder found already written by a person, by system.
 9. Dark surfaces and what could not be read.
+10. Sample: five recorder writes checked against evidence while `auditor` is dead.
 ```
 
 ## 5. Decision rights
@@ -192,17 +193,17 @@ Routed in equals the sum of the seven, per role and in total. An event routed to
 |---|---|---|---|
 | contact.new, intro.made | C1, 1 | crm | Entity or program unknown: a rule question for `ops-architect` |
 | meeting.held | C2, 1 | scribe, whose events route the rest | No note: one combined part 4 line |
-| proposal.sent | C3, same day | records, crm, loops | |
+| proposal.sent, agreement.sent, proposal.response | C3, same day | records, crm, loops | |
 | deal.verbal-yes | C4, same day | loops, crm | Part 4, Commercial Lead: a yes with no paper |
-| agreement.signed, po.received | C5, 1 | records | Filed, signature checked at source: start crm, `engagement-kickoff`, obligations. Then board, books, calendar from the kickoff plan. NDA: records, obligations only |
+| agreement.signed, po.received | C5, 1 | records | Filed, signature checked at source: start crm, `engagement-kickoff` (never run: part 4), obligations. Then board, books, calendar from the kickoff plan. NDA: records, obligations only |
 | deliverable.sent, review.held | C6, 1 | board, records, loops | Start C8 on `phase.complete` |
 | scope.change, date.moved, client.feedback, blocker.raised | C7, 1 | board, loops | Part 4, Engagement Lead: the request beside the SOW clause |
-| phase.complete, schedule date, month end | C8, 2 | books | Part 3, Commercial Lead: draft invoice ready. Once sent: crm, board, loops. Final phase: `engagement-closeout` |
+| phase.complete, invoice.due, invoice.sent, month end, Friday if time-billed | C8, 2 | books | Part 3, Commercial Lead: draft invoice ready. Once sent: crm, board, loops. Final phase: `engagement-closeout` when built |
 | payment.received | C9, 1 | books, loops, crm | |
 | invoice.overdue | C9, 1 | loops | Weekly part 4: receivables past 45 days, from the books packet |
-| bill.received, bill.due | C10, 1 | books, records | Weekly part 1: bills due in seven days, the packet's total |
-| payment.failed | C10, same morning | books | Part 1 that morning |
-| obligation.notice | C11, 1 | obligations, records | Penalty date: start calendar. Tax, lender, court: part 1 that morning |
+| bill.received, bill.due, payment.made, expense.receipt | C10, 1 | books, records | Weekly part 1: bills due in seven days, the packet's total |
+| payment.failed | C10, same morning | books, obligations | Part 1 that morning |
+| obligation.notice, subscription.change | C11, 1 | obligations, records | Penalty date: start calendar. Tax, lender, court: part 1 that morning |
 | vendor.form-request | C12, 2 | records, loops, obligations | Banking details leave only on a human send |
 | promise.*, request.received | C13, same day | loops | Our promise due today: part 3 with the draft |
 | meeting.needs-scheduling | C14, same day | calendar | Day before: a part 1 line if a loop or step with that party is open |
@@ -210,7 +211,7 @@ Routed in equals the sum of the seven, per role and in total. An event routed to
 | decision.made | C16, same day | none | Start `decision-capture`. State what it unblocks. Recorders hold until confirmed |
 | security.notice, credential.reset | C17, same morning | obligations | Part 1 daily until each reconnect line is confirmed |
 
-A kind with no chain is closed on its route and counted for `ops-architect`. A chain closes when every step is done or waived by a named seat. Past its clock: part 1 if dated, the closure report always.
+A single-step kind is closed on its route and counted. A chain closes when every step is done or waived by a named seat. Past its clock: part 1 if dated, the closure report always.
 
 ### 6.4 Carrying answers
 
@@ -227,11 +228,11 @@ A kind with no chain is closed on its route and counted for `ops-architect`. A c
 - **Part 2.** Every A1 write since the last digest, one line each, by system, with its undo reference. Past 20 lines: a count per system and the file name.
 - **Part 3.** Blocks in state proposed. Cap ten per digest. Rank: (1) tied to a date inside 14 days or to money owed to the firm, (2) most open chain steps waiting on it, (3) oldest, (4) commitment before intention, (5) lower `EV-` id. Every item reads: what happened, what we will write and where, yes or no. If one word cannot answer it, it is part 4.
 - **Bundles.** Blocks of one write-type key, one recorder and one seat may be one item, up to 20 writes, A2 only. The line gives the count and the file. A recorder's own bundle stays whole.
-- **Part 4.** Held blocks, two sources that disagree, a commitment with no paper or owner, a counterparty named two ways, meetings with no note. Cap five. Money and dates first, then oldest.
+- **Part 4.** Held blocks, two sources that disagree, a commitment with no paper or owner, a counterparty named two ways, meetings with no note. Cap five. Money and dates first, then oldest. Mondays: the posting packet's line count and oldest line.
 - **An item appears once.** Next day it is the same item, older. It leaves on an answer, on evidence it is done, or when its recorder withdraws it with a reason. Never on age.
 - **Held** items keep their rank and are counted. `more` shows the next ten. `pull H3` moves one up.
 - **`DEFAULT`** is off for the whole team until the Operations Lead turns it on per write-type key. When on, the line carries the date the default applies: two working days after first shown.
-- The board pre-standup pack's yes or no list is the Technical Lead's part 3, not a second queue.
+- `board-recorder` asks are the Technical Lead's part 3.
 
 ### 6.6 The pause rule
 
@@ -262,7 +263,7 @@ Default: stop the item, ask through the digest, never guess.
 - **File write tools absent, or a 403.** Give the digest in the session marked `NOT FILED`, carry no answers, stop. No other location.
 - **A recorder logs a reversal.** Line two names the write-type key. The recorder holds that key one level down from its next run. `ops-architect` gets a start line.
 
-**Same morning, part 1, never held:** a failed payment. A tax, lender or court notice. A lookalike domain or payment instruction in any event. A `deal.verbal-yes`. A security notice or credential reset. A service about to be cut off. A role that missed two runs.
+**Same morning, part 1, never held:** a failed payment. A tax, lender or court notice. A lookalike domain or payment instruction in any event. A `deal.verbal-yes`. A security notice or credential reset. A service about to be cut off. A role that missed two runs. A `connector.stopped` event, daily until reconnected.
 
 ## 9. Review cadence and metric
 
@@ -278,8 +279,8 @@ Weekly, from the closure report.
 
 Five failures from audit 07.
 
-1. **One yes or no question open since 2026-11-17, fifteen runs, no answer.** Here: one part 3 item for the Commercial Lead, shown once, aging. **Partial.** The lead cannot make a person answer. Fix made: the pause rule, the aged count by seat.
-2. **182 proposed decisions against 157 decided. `_REVIEW` at 460 entries, none moved out in three sweeps.** Here: ten shown, the rest held and counted. Asking stops past ten aged items. **Pass.** Fix made: the bundle rule.
-3. **An escalation "recorded, not sent", in Drafts since 2026-12-01, raised to the wrong reader.** Here: the ask goes to the seat that owns the record, and a draft awaiting a human send is an open chain step. **Pass.** Scope catch: C7 step 3 has the lead judge scope. Here the request sits beside the clause and the Engagement Lead decides.
-4. **The registry called four dead roles live. "The cadence failed twice and nobody chased it."** Here: every run due is matched to a log each morning. **Pass** for the team. **Fail** for the lead: nothing notices a missing digest. Fix made: the closure report counts digests due and found, and `ops-architect` reads it.
-5. **Morning brief and inbox triage write to chat only. Runs in 30 days: not measured.** Here: every run writes a file and a log. **Partial.** Minutes depend on the reader typing `min`. Scope catch: C14 step 3 has the lead read HubSpot. Here the prep line comes from the ledger and the loops file.
+1. **One yes or no question open since 2026-11-17, fifteen runs, no answer.** one part 3 item for the Commercial Lead, shown once, aging. **Partial.** The lead cannot make a person answer. Fix made: the pause rule, the aged count by seat.
+2. **182 proposed decisions against 157 decided. `_REVIEW` at 460 entries, none moved out in three sweeps.** ten shown, the rest held and counted. Asking stops past ten aged items. **Pass.** Fix made: the bundle rule.
+3. **An escalation "recorded, not sent", in Drafts since 2026-12-01, raised to the wrong reader.** the ask goes to the seat that owns the record, and a draft awaiting a human send is an open chain step. **Pass.** Scope catch fixed in C7 step 3.
+4. **The registry called four dead roles live.** every run due is matched to a log each morning. **Pass** for the team. **Fail** for the lead: nothing notices a missing digest. Fix made: the closure report counts digests due and found, and `ops-architect` reads it.
+5. **Morning brief and inbox triage write to chat only. Runs in 30 days: not measured.** every run writes a file and a log. **Partial.** Minutes depend on the reader typing `min`. Scope catch fixed in C14 step 3.

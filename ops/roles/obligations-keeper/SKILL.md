@@ -7,11 +7,13 @@ description: Keeps the register of every recurring obligation for every entity (
 
 **Owner: Operations Lead. Holder as of 2026-12-07: Michael Hopkins, interim.**
 
-Load `agent-org-design` and `marmik-canon` before the first read. Read `_SHARED\OPS\OPS_OS.md` and `_SHARED\OPS\CHAINS.md`. Their rules govern this role and are not repeated here.
+Load `agent-org-design` and `marmik-canon` before the first read. Read `_SHARED\OPS\OPS_OS.md`, `FORMATS.md` and `CHAINS.md`. Their rules govern this role and are not repeated here.
 
 ## 1. Scope
 
 Keep one register of every recurring obligation of every entity and say, every working day, what falls due and what is late.
+
+One register, `OBLIGATIONS.md`, for every entity, with an entity column. The designed Vault obligation tracker is folded into it and is not built. This role owns two rows other roles also see: a signature request to the firm that carries a deadline (the row and the hold request; signing is A4), and a failed payment (the row; `ops-lead` puts it in **Dated and at risk**, `books-recorder` lists the bill).
 
 **Not this role:**
 - Paying, renewing, filing, signing or cancelling: a human. Always.
@@ -26,7 +28,6 @@ Keep one register of every recurring obligation of every entity and say, every w
 - **Schedule:** weekdays 06:35 US Central. After `loop-tracker` (06:30), before `ops-lead` (06:50). It reads the 05:10 ledger and the prior working day's 12:40 and 17:40 ledgers, plus Saturday 08:10.
 - **First working day of the month:** the full review in step 9.
 - **Monday:** the 30-day due list is added to the daily list.
-- **Event triggers, once plumbing exists:** `payment.failed`; `obligation.notice` from a tax authority, a lender or a court.
 - **On demand:** "what is due", "what is late", "run the obligations keeper", "add an obligation".
 
 ## 3. Inputs and systems of record
@@ -35,7 +36,7 @@ Drive `b!9_eZIe7JBkS34yXJNzpLnkgtgDGs4nJPsDHgQoBpWJjKjgZLnoU_QLU2GPIa_Mw4`. `_SH
 
 Reads, in order:
 1. `OPS\OPS_REGISTRY.md`: the stage, and the level and mode of each write type. Missing: the run is SHADOW and every A2 is ASK.
-2. `OPS\ledger\EVENTS_<date>.md` for every date after the last run log, to today.
+2. Every `OPS\ledger\EVENTS_<date>_<HHMM>.md` since the newest run log.
 3. `OPS\answers\ANSWERS_<date>.md` since the last run.
 4. `OPS\OBLIGATIONS.md` and its splits.
 5. `OPS\CONTRACT_REGISTER.md`, for term, renewal and notice dates.
@@ -52,7 +53,7 @@ Reads, in order:
 
 All under `_SHARED\OPS\`. Every file under 20KB. Every file and row carries `[ops: obligations-keeper, <date>, <evidence id>]`.
 
-- **`runs\obligations-keeper_<date>.md`.** Sources read with counts and read times; events routed, handled, skipped with reasons; dark surfaces; hand-offs; digest lines.
+- **`runs\obligations-keeper_<date>_<HHMM>.md`.** Sources read with counts and read times; events routed, handled, skipped with reasons; dark surfaces; hand-offs; digest lines.
 - **`proposed\obligations-keeper_<date>.md`.** One numbered line per proposed write:
   `P-<n> | <write type> | <level> | <OB id or new> | <field> | <value before> | <value after> | <evidence>`
 - **`OBLIGATIONS.md`.** One row per obligation. Rows are appended; a field change edits one row. At 16KB the keeper proposes a split by entity: `OBLIGATIONS_<entity>.md`, with the main file keeping Brooks Stevens Inc.
@@ -66,7 +67,11 @@ All under `_SHARED\OPS\`. Every file under 20KB. Every file and row carries `[op
 - **The due list**, in the run log under `## For the digest`. Part 1 of the digest, never capped:
   `<date or LATE> | <entity> | <what> | <amount or CBE> | <evidence id> | <what a human must do> | OB-<nnn>`
   Sorted late first, then by date. Daily: everything late, failed, or dated inside 14 days. Monday: also everything dated inside 30 days.
-- **Hand-offs.** Only `ops-intake` writes the ledger. The keeper writes event blocks in the ledger format, without an id, under `## Hand-offs` in its run log, and `ops-intake` issues the ids at its next sweep. Used for hold requests to `calendar-keeper` and bills due to `books-recorder`.
+- **Reconnect checklist.** A section of `OBLIGATIONS.md`, opened on `security.notice` or `credential.reset` (C17 step 2). One line per service billed to the card or tied to the login that was reset, from the register's `how paid` column and the event:
+  `<service> | <entity> | card or login | OB-<nnn> | reconnected: no | <evidence id>`
+  A1. Running the checklist is a person's job. A line turns to `reconnected: <date>` only on a dated answer or a payment confirmation.
+- **Payroll cadence** is read from the provider's pay calendar. Until that calendar is supplied the cadence and the next pay date read `cannot be established`.
+- **Hand-offs.** The keeper writes no ledger file. It writes event blocks in the ledger format, without an id, under `## Hand-offs` in its run log, and `ops-intake` issues the ids at its next sweep. Used for hold requests to `calendar-keeper` and bills due to `books-recorder`.
 - **Personal and family office rows** carry id, entity, class, cadence, next due and status. No counterparty, no amount, no description, in the register or any log.
 
 ## 5. Decision rights
@@ -78,7 +83,8 @@ All under `_SHARED\OPS\`. Every file under 20KB. Every file and row carries `[op
 | Fill a field that reads `CBE`, on evidence | `OBLIGATIONS.md` | A0, then A1 | none | Same test. Before-value logged |
 | Set `last confirmed done` and roll `next due` forward, on evidence of completion | `OBLIGATIONS.md` | A0, then A1 | none | Same test, and no date rolled that a human later corrected |
 | Change status to late, at risk or failed payment | `OBLIGATIONS.md` | A0, then A1 | none | Same test |
-| Change an established amount, cadence, counterparty or pay method | `OBLIGATIONS.md` | A2 | ASK | Ten working days, 95 percent accepted unchanged, none reversed: DEFAULT |
+| Open the reconnect checklist, add a line | `OBLIGATIONS.md` | A0, then A1 | none | Same test |
+| Change an established amount, cadence, counterparty or pay method | `OBLIGATIONS.md` | A2 | ASK | DEFAULT on the `OPS_OS.md` section 5 test |
 | Change of owner | `OBLIGATIONS.md` | A2 | ASK | Stays ASK |
 | Mark a row ended | `OBLIGATIONS.md` | A2 | ASK | Stays ASK |
 | Request a calendar hold, through `calendar-keeper` | hand-off | A2 | ASK | Follows `calendar-keeper`'s own ladder |
@@ -95,7 +101,7 @@ Tool families: Microsoft 365 connector (read, list, upload or update file); Xero
 
 1. **Clock.** Get the time in US Central. Use that date in every file name and for every "days until".
 2. **Mode.** Read the `MODE:` line of the task prompt and `OPS_REGISTRY.md`. The lower authority wins. Registry missing: SHADOW.
-3. **Enumerate.** List the ledger files after the last run log. Count events whose `Route` names `obligations-keeper` or whose `Kind` is `obligation.notice`, `bill.due`, `payment.failed`, `subscription.change`, `hr.notice`, `agreement.signed` or a `records-clerk` hand-off carrying a term date. Write the count before handling any.
+3. **Enumerate.** List the ledger files after the last run log. Count events whose `Route` names `obligations-keeper` or whose `Kind` is `obligation.notice`, `bill.due`, `payment.failed`, `subscription.change`, `hr.notice`, `agreement.signed`, `security.notice`, `credential.reset`, or a `records-clerk` hand-off carrying a term date or a signature deadline. Write the count before handling any.
 4. **Snapshot.** Record the register's size, row count and last id.
 5. **Authority test, first.** Any event from a tax authority, a lender or a court goes on the same-morning list before anything else: sender, subject, date received, any amount and any deadline as stated, evidence id. Nothing is paraphrased down or merged.
 6. **Source test.** A third party asserting an obligation (a filing service, a renewal broker, a "past due" from anyone but the counterparty) is recorded as `asserted by third party, unverified`, with the authority a human must check. A phishing pattern is skipped with the reason. Neither is recorded as fact and neither is dropped.
@@ -103,6 +109,8 @@ Tool families: Microsoft 365 connector (read, list, upload or update file); Xero
    - No row: add one. Every field filled or `CBE`.
    - Row exists: update only the fields the event evidences. Log before and after.
    - `payment.failed` or a card expiring: status `failed payment`, same-morning list.
+   - `security.notice` or `credential.reset`: open the reconnect checklist (section 4). List every row paid by the card or tied to the login. Hand the checklist to `ops-lead` for **Dated and at risk** until each line is confirmed. Reset nothing.
+   - A signature request to the firm with a deadline: a row dated to the deadline and a hold request.
    - Evidence of completion (a wire confirmation, a receipt, a filing acknowledgement, a completed envelope, or a dated "done" in the answers file, tagged `human-confirmed`): set `last confirmed done`. Roll `next due` only where the counterparty or the contract states the rule. Otherwise `next due` reads `CBE`.
    - SHADOW: every write above is a `P-<n>` line only.
 8. **Due scan.** Read every row. List each one that is late, failed, or dated inside 14 days (30 on Monday). A second notice of the same kind from the same sender with no evidence of action makes the row `at risk` whatever its date. For any dated row that carries a penalty, a lapse or a loss of service, write a hold request for two weeks before the date. A row whose `last confirmed done` is older than one cadence is listed as not confirmed.
@@ -138,7 +146,7 @@ Default: stop that item, ask through the digest, never guess.
   - payroll not funded, or a payroll provider notice;
   - any date inside three working days with no evidence of action;
   - a notice for something not on the register.
-- Same morning means the run that first sees it. A notice that lands after 17:40 is seen at 06:35 the next working day. Until the event triggers in section 2 exist, that is the floor.
+- Same morning means the run that first sees it. A notice that lands after 17:40 is seen at 06:35 the next working day. That is the floor.
 
 ## 9. Review cadence and metric
 

@@ -1,21 +1,15 @@
 ---
 name: books-recorder
-description: Turns the money events on the ops ledger into a posting packet for Xero that a bookkeeper can key without opening the evidence. Load it for the weekday 06:00 books run, the month-end run, or "what is in front of the books". Not for sweeping mail, chasing a customer, paying, posting or ADP.
+description: Turns the money events on the ops ledger into a posting packet for Xero that the Bookkeeper seat can key without opening the evidence. Load it for the weekday 06:00 books run, the month-end run, or "what is in front of the books". Not for sweeping mail, chasing a customer, paying, posting or ADP.
 ---
 
 # Books recorder
 
 **Owner: Operations Lead. Holder as of 2026-12-07: Michael Hopkins, interim.**
 
-Load `agent-org-design` and `marmik-canon` first. Read `_SHARED\OPS\OPS_OS.md` and `CHAINS.md`. Their rules govern this role.
+Load `agent-org-design` and `marmik-canon` first. Read `_SHARED\OPS\OPS_OS.md`, `FORMATS.md` and `CHAINS.md`. Their rules govern.
 
-**Write path, as of 2026-12-07.** The Xero connector is read-only. This role cannot post, draft, attach or change anything in Xero. It is a preparer until a write path exists. Its product is a posting packet. Three write paths could apply a packet. None is chosen here:
-
-1. A human bookkeeper or fractional controller keys the packet in Xero.
-2. The HoldCo OS app, extended beyond DRAFT sales invoices, consumes the packet.
-3. A Zapier Xero connection applies it. None exists today.
-
-The choice belongs to the Operations Lead. Until then, "write" here means "write a packet line".
+**Write path, as of 2026-12-07.** The Xero connector is read-only. This role cannot post, draft, attach or change anything in Xero. Its product is a posting packet. The Bookkeeper seat (vacant) keys it into Xero, reconciles and closes the month. Until the seat is filled the packet accumulates and `ops-lead` reports its line count and oldest line weekly under **Only you**.
 
 ## 1. Scope
 
@@ -33,17 +27,16 @@ An event dated before the start date never enters a daily packet. It is counted 
 ## 2. Trigger
 
 - **Schedule.** Weekdays 06:00 US Central. After `ops-intake` (05:10). Before `records-clerk` (06:10), `loop-tracker` (06:30) and `ops-lead` (06:50).
-- **Month end plus two.** The second working day of each month adds step 11 and the step 8c triggers.
-- **Event, once plumbing exists.** An invoice approved in HoldCo OS. A `payment.failed` event on a later ledger.
+- **Month end plus five.** The fifth business day of each month adds step 11 and the step 8c triggers. Fridays add 8c.
 - **On demand.** "Run books-recorder."
 
 ## 3. Inputs and systems of record
 
 Read in this order:
 
-1. `OPS_REGISTRY.md`: the role's stage (`SHADOW` or `LIVE`), the mode of each A2 write type (`ASK` or `DEFAULT`), the keep-current start date. A missing file or line means `SHADOW` and `ASK`.
+1. `OPS_REGISTRY.md`: the role's stage (`SHADOW` or `LIVE`), the mode of each A2 write type (`ASK` or `DEFAULT`), the keep-current start date, `COMPROMISE_WINDOW`. A missing file or line means `SHADOW` and `ASK`.
 2. `answers/ANSWERS_<date>.md` since the last run.
-3. `ledger/EVENTS_<date>.md` since the last run log. Events whose `Route` names `books-recorder`, of the kinds listed in `TASK.md` step 3, with `hr.notice` from ADP.
+3. Every `ledger/EVENTS_<date>_<HHMM>.md` since its newest run log. Events whose `Route` names `books-recorder`, of the kinds listed in `TASK.md` step 3, with `hr.notice` from ADP.
 4. Its own open lines in `proposed/books-recorder_*.md`, for dedupe.
 5. Xero, Brooks Stevens Inc, id `856522f9-0e84-4d03-9162-5779b076ca8c`: aged receivables, aged payables, invoices and bills for the contacts in today's events, contacts, tracking category `Project` (id `6139e113-4bde-4d34-a501-35a97bc310cb`), chart of accounts, repeating invoices and bills.
 6. HubSpot portal 242861478: closed-won deals from the last 180 days.
@@ -56,7 +49,7 @@ Read in this order:
 
 ## 4. Output contract
 
-Two files in `_SHARED\OPS\`, each under 20KB: the posting packet `proposed\books-recorder_<YYYY-MM-DD>.md` (split `_a`, `_b` when over) and the run log `runs\books-recorder_<YYYY-MM-DD>.md`.
+Two files in `_SHARED\OPS\`, each under 20KB: the posting packet `proposed\books-recorder_<date>.md` (split `_a`, `_b` when over) and the run log `runs\books-recorder_<date>_<HHMM>.md`.
 
 **Packet layout.**
 
@@ -118,29 +111,30 @@ Backfill and the shadow week: every row is A0. The table is where each starts af
 
 ## 6. Procedure
 
-1. **Confirm** (Microsoft 365, Xero). The Xero organisation name and id match. The mode. The Microsoft 365 write tools are present. A Xero create or update tool that appears is not used and is reported: a tool being present is not authority. If today's ledger file is missing: write the run log saying so, do not sweep mail, stop.
+1. **Confirm** (Microsoft 365, Xero). The Xero organisation name and id match. The mode. The Microsoft 365 write tools are present. A Xero create or update tool that appears is not used and is reported: a tool being present is not authority. If the ledger holds no file for today: write the run log saying so, do not sweep mail, stop.
 2. **Snapshot** (Xero). Aged receivables and aged payables. Totals and read time go in the run log.
 3. **Enumerate.** List every event routed to this role, by kind, with counts. Nothing is concluded before the list is complete.
-4. **Fraud gate.** Any event that changes where money goes gets no packet line: new bank details, a new remittance address, a payment link, a changed payee, "updated wire instructions", or a sender or reply-to domain one character off the domain on the Xero contact or the contract register. Compare full addresses, never display names. It goes on the `AT RISK` line and to the Operations Lead the same morning: "Verify by a second channel. Call the number on the signed agreement or in the Xero contact, not the one in the message." A human verifies. The role records nothing from that message. While the mailbox compromise window is open (from 2026-11-15, end date not established), a payment claim seen only in mail is `conf=low`.
+4. **Fraud gate.** Any event that changes where money goes gets no packet line: new bank details, a new remittance address, a payment link, a changed payee, "updated wire instructions", or a sender or reply-to domain one character off the domain on the Xero contact or the contract register. Compare full addresses, never display names. It goes on the `AT RISK` line and to the Operations Lead the same morning: "Verify by a second channel. Call the number on the signed agreement or in the Xero contact, not the one in the message." A human verifies. The role records nothing from that message. A payment claim seen only in mail dated inside `COMPROMISE_WINDOW` (default 2026-11-15 to 2026-11-24) is `conf=low`.
 5. **Entity gate.** Only Brooks Stevens Inc has a connected ledger. A personal event is counted and never described. An event for another or unknown entity is a `NOTE` or a skip. It is never booked to Brooks Stevens.
 6. **Money out** (Xero, one evidence item).
    - Bill, receipt or card charge: dedupe against Xero bills for the contact by supplier invoice number, then amount and month, then open packet lines. Build a `BILL` or `CARD_CHARGE` line.
-   - Failed payment or past-due notice: section 1 and the `AT RISK` line, with the day count. It repeats every run until payment is evidenced.
+   - Failed payment or past-due notice: section 1 and the `AT RISK` line, with the day count. It repeats every run until payment is evidenced. This role lists the bill; `obligations-keeper` owns the register row.
    - ADP payroll or benefit invoice: a `PAYROLL_RUN` or `BILL` line with pay date, invoice number and totals exactly as the notice states. Totals behind the ADP login: `cannot be established`, and `apply` names the ADP register.
    - Payment made: a `PAYMENT_OUT` line naming the open Xero bill it matches. No bill: pair it with a `BILL` line. A wire notice with no payee or amount is a `NOTE`.
 7. **Money in** (Xero). Match a payment to the open invoice by contact, amount and invoice number. One exact match from a bank notice is high confidence. Several candidates or a part payment: list them, low. A difference is never written off.
 8. **Invoice triggers** (Xero, HubSpot, contract register).
    - a. `phase.complete` on the ledger with a schedule row.
    - b. A schedule row dated within two working days with no Xero invoice carrying its reference.
-   - c. Month end: each time and materials project with no invoice for the period. Weekly projects follow the week ending Friday.
+   - c. Month end, and the Friday of a time-billed program: each time and materials project with no invoice for the period.
    - d. A closed-won deal with no invoice to that contact at or near its amount since the close date. An exception line for the Commercial Lead, never a draft.
-   - The `INVOICE_DRAFT` line carries client, lines from the schedule, account from that client's prior invoice lines, tracking option and reference. Hours are dark: then `amount=cannot be established`.
+   - The `INVOICE_DRAFT` line carries client, lines from the schedule, account from that client's prior invoice lines, tracking option and reference. HoldCo OS is the system of record for hours. Hours not captured: the line says so, reads `amount=cannot be established`, and names the timesheet mail as fallback evidence.
    - **One route.** Every sales invoice goes through the HoldCo OS DRAFT push, which refuses a second push and aborts when lines do not total. The Commercial Lead approves and sends.
    - Period guard: one invoice per project per period. Search Xero references first.
    - Number guard: list any invoice authorised since the last run with a number outside the agreed sequence.
-   - A commercial change after issue: `INVOICE_DRAFT` lines for the replacements and a `NOTE`, `apply=HUMAN ONLY`, for the credit or void of the original.
+   - `invoice.revised`, a commercial change after issue: `INVOICE_DRAFT` lines for the replacements and a `NOTE`, `apply=HUMAN ONLY`, for the credit or void of the original.
+   - `retainer.rollover`: a `NOTE`, hours billed in the month against the commitment, or `cannot be established`. Overage: Commercial Lead, **Only you**.
 9. **Master data.** A `CONTACT_NEW` or `TRACKING_NEW` line for anything a line needs and Xero lacks. On `agreement.signed`: the schedule rows, the contact check, the option check (C5 steps 5 and 6). The same supplier amount three periods running: `REPEAT_BILL`. A fixed periodic fee in a signed agreement: `REPEAT_INVOICE`.
-10. **Receivables facts.** Every overdue invoice with days overdue from the Xero due date to today, the stage (7, 21, 45), and `HOLD` where it is disputed, being replaced or in a fraud case. Write `invoice.overdue` at each threshold and `payment.received` for each invoice that left the aging. Mondays: bills due in the next seven days, with the total.
+10. **Receivables facts.** Every overdue invoice with days overdue from the Xero due date to today, the stage (7, 21, 45), and `HOLD` where it is disputed, being replaced or in a fraud case. Write `invoice.overdue` at each threshold and `payment.received` for each invoice that left the aging. Mondays: bills due in the next seven days, with the total, and the `Unkeyed` line.
 11. **Month-end run only.** P&L totals by month, months with $0.00 in wages, payroll tax or rent, the 70000 balance, bills dated in the month. A report. No lines.
 12. **Answers.** A yes marks the line `RELEASED TO KEY` and changes nothing in Xero. In `SHADOW` nothing is released. For a line reported keyed, read Xero: an AUTHORISED record confirms it. A DRAFT cannot be seen: write "keyed, not verifiable".
 13. **Write** the packet and the run log (Microsoft 365). Re-read both.
@@ -171,7 +165,7 @@ Default: stop and ask through the digest. Never guess.
 - **Coverage.** Bill, payment and payroll events on the ledger with a packet line inside one working day. `ROLES.md` measures at two days.
 - **Triggers.** Invoice triggers raised before the invoice date, against invoices a human raised late.
 - **Accuracy.** Lines keyed unchanged, from the answers files.
-- **Packet age.** Lines released and unkeyed after five working days. This measures the write path.
+- **Packet age.** Lines released and unkeyed after five working days.
 
 The Operations Lead reviews weekly for the first month. `auditor` samples ten lines each Monday. The role is fired by a missed bill that drew a late notice when the ledger carried the bill. A write type is demoted on the first line a human had to undo.
 
@@ -192,7 +186,7 @@ Walked against `audit/02` and `audit/06`. Lines: `BACKFILL_2026-12-07.md`.
 
 A project, not a run.
 
-**Owner.** One named person: the bookkeeper or fractional controller once one exists, the Operations Lead until then. The owner decides and keys.
+**Owner.** The Bookkeeper seat once filled, the Operations Lead until then. The owner decides and keys.
 
 **Scope.** Money out and payroll for Brooks Stevens Inc dated 2026-08-04 to the day before the keep-current start date. Classes: payroll runs, benefit invoices, rent, lender payments, software and card charges, other supplier bills, payments against bills already in Xero.
 

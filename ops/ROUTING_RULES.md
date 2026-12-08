@@ -100,6 +100,8 @@ A rule drops a message from the ledger. It is still counted, under the rule's na
 
 **Not noise.** `noreply@luma-mail.com` registrations for the firm's own event (Hardware Leaders' Breakfast at CES 2027) are guest-list data. They collapse to one event per run with the count.
 
+**Proposed, not approved.** Luma registration notices: count by event in the run log, no event block, no contact. Until the Operations Lead approves this line the rule above stands.
+
 ## 5. Override: never noise, whatever the sender
 
 Checked before any rule in section 4.
@@ -157,9 +159,9 @@ A held-class thread that was BCC'd to HubSpot still creates CRM records on its o
 
 ## 9. Contaminated window
 
-`2026-11-15 00:00` to `2026-11-21 23:59` US Central. The mailbox was compromised from 2026-11-15. Fourteen sent items in the window are likely intruder-authored. Every event dated inside it is weight `intention`, confidence low, until a second surface agrees. Contacts, promises and payment instructions first seen inside it are unconfirmed.
+`COMPROMISE_WINDOW`: `2026-11-15 00:00` to `2026-11-24 23:59` US Central. One value, held in `OPS_REGISTRY.md`. Every role reads it from there and states this default. The mailbox was compromised from 2026-11-15. Fourteen sent items dated 2026-11-15 to 2026-11-21 are likely intruder-authored. Every event dated inside it is weight `intention`, confidence low, until a second surface agrees. Contacts, promises and payment instructions first seen inside it are unconfirmed.
 
-Three end dates are on file and they differ: this window, the `COMPROMISE_WINDOW` start value in the `crm-recorder` spec (2026-11-16 to 2026-11-20), and the token reset of 2026-11-24 in audit 06. The widest governs intake until the Operations Lead sets one value in `OPS_REGISTRY.md`.
+Three end dates were on file and they differed: 2026-11-21 in this file, 2026-11-20 in the first `crm-recorder` spec, and the token reset of 2026-11-24 in audit 06. Settled 2026-12-08: the widest governs, start 2026-11-15, end 2026-11-24, until the Operations Lead narrows it in the registry. When the intrusion ended cannot be established from the evidence read.
 
 ## 10. Unrouted, seen in the backfill
 
@@ -178,7 +180,21 @@ Each needs a rule. Proposed to `ops-architect`, decided by the Operations Lead.
 
 | Seen | Kind used | Gap |
 |---|---|---|
-| A request the firm made to a vendor or client (a quote, an assessment) | `promise.received`, confidence lowered | No kind for a request we made |
+| A request the firm made to a vendor or client (a quote, an assessment) | `promise.received`, confidence lowered | Settled 2026-12-08: `quote.requested` |
 | Registration for the firm's own event | `contact.new`, confidence low | No kind for an event registration |
 | A board edit or a CRM record change with no evidence event behind it | none. Listed as a record change | Whether record changes are events |
-| Sixteen kinds in the vocabulary, listed in the `ops-intake` spec | routed by role scope | No chain in `CHAINS.md` names them as a trigger |
+| Kinds that start no chain | routed by role scope | Settled 2026-12-08: the Single-step events table in `CHAINS.md` names the role, the write and the level for each of the 17 |
+
+## 12. Private meetings
+
+A meeting on this list reaches a record as title, time and attendees only (C2 step 2). Its extract is proposed, never written on the role's own authority. `meeting-scribe` counts it and does not describe it.
+
+Seed, by class, from section 8. No named meeting is listed yet: the Operations Lead supplies them.
+
+| Class | Test |
+|---|---|
+| Counsel | Any attendee is outside counsel |
+| Creditor and lender | Any attendee is a creditor, a lender or a workout adviser |
+| Partner-private | The two partners alone, or a title that names cash, payroll, creditors, ownership or partner terms |
+| HR | Pay, benefits, performance, a hire or a departure |
+| Personal, family, medical | Anything not about an entity |

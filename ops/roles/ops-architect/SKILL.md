@@ -5,9 +5,9 @@ description: The operations team's grow function. Once a week it finds work a pe
 
 # Ops Architect
 
-**Owner: Operations Lead. Holder as of 2026-12-07: Michael Hopkins.**
+**Owner: Operations Lead. Holder as of 2026-12-07: Michael Hopkins, interim.**
 
-Load `agent-org-design` and `marmik-canon` before the first read. Read `_SHARED\OPS\OPS_OS.md` and `_SHARED\OPS\CHAINS.md`. Their rules govern this role and are not repeated here.
+Load `agent-org-design` and `marmik-canon` before the first read. Read `_SHARED\OPS\OPS_OS.md`, `FORMATS.md` and `CHAINS.md`. Their rules govern.
 
 ## 1. Scope
 
@@ -32,11 +32,11 @@ In `_SHARED\OPS\` unless stated. Read in this order.
 1. The `MODE` line of the task prompt.
 2. `OPS_REGISTRY.md`: stage, roles scheduled, the level and mode of each write-type key, the seats. `_SHARED\AGENT_REGISTRY.md`: every scheduled task outside this team.
 3. Its last findings file and run log: watched patterns, open proposals, the declined count.
-4. `CLOSURE_<date>.md` for this week.
-5. `ledger\EVENTS_<date>.md` for the last 30 calendar days.
+4. `CLOSURE_<date>.md` for this week, and the newest `chains\CHAINS_<date>.md`.
+5. Every `ledger\EVENTS_<date>_<HHMM>.md` for the last 30 calendar days.
 6. `runs\` for the week. From `ops-intake`: the unrouted list, proposed rules, drops and skips by class. From `meeting-scribe`: kind gaps. From each recorder: lines marked done by hand, and reversals. From `calendar-keeper`: the registration count.
 7. `proposed\`, the digests and `answers\` for the week.
-8. `ROUTING_RULES.md`, `CHAINS.md` and the role specs. Read only.
+8. `ROUTING_RULES.md`, `CHAINS.md` with `CHAINS_A.md` and `CHAINS_B.md`, and the role specs. Read only.
 9. The newest `auditor` file.
 10. Sent Items, read only, one counted search per open candidate (6.1).
 11. For the retire test: the newest dated artifact of each registered task. Listing only.
@@ -58,7 +58,7 @@ In `_SHARED\OPS\` unless stated. Read in this order.
 |---|---|---|
 | Findings | `roles\ops-architect\FINDINGS_<YYYY-MM-DD>.md` | Seven sections below. Under 20KB, then `_p2` |
 | Asks | `proposed\ops-architect_<date>.md` | `AP-` blocks in state `proposed`. At most three a week |
-| Run log | `runs\ops-architect_<date>.md` | Files read with counts, missing inputs, dark surfaces, audit line |
+| Run log | `runs\ops-architect_<date>_<HHMM>.md` | Files read with counts, missing inputs, dark surfaces, audit line |
 | Rule lines, `LIVE` and on a yes only | `ROUTING_RULES.md` | One line a rule, with its `AP-` id and the `ANS-` id |
 
 Findings sections, in this order, all present even when empty:
@@ -149,14 +149,14 @@ A `later` names a condition, never a date. A proposal with no evidence ids is no
 
 ### 6.2 The unrouted-event review
 
-**In:** events with `Entity: unknown`. A known client with no program. A kind marked `nearest kind`. An empty route, or a route to a role that skipped it for scope. Low confidence twice for one counterparty. Intake's unrouted list. The scribe's kind gaps. Kinds in the vocabulary with no chain or no route.
+**In:** events with `Entity: unknown`. A known client with no program. A kind marked `nearest kind`. An empty route, or a route to a role that skipped it for scope. Low confidence twice for one counterparty. Intake's unrouted list. The scribe's kind gaps. Kinds with no route, or with no chain and no line in the Single-step events table.
 
 Group by counterparty, then by shape. Each group ends as exactly one of five:
 
 1. **Routing rule.** Counterparty to entity and program, one line. Where the entity is not evident, the ask is the question itself.
 2. **Ignore rule.** The class, the sender pattern, and what intake counts in its place. Never for a tax authority, a lender, a court, a payroll provider, a client domain or a security notice.
 3. **New kind.** Only when the nearest kind was used three times for one shape and a recorder must act differently on it. Added to `CHAINS.md` first, with its route and chain.
-4. **Chain gap.** A kind with no chain that recorders handled three times anyway: propose the step on the nearest chain.
+4. **Chain gap.** A kind with no chain and no single-step line that recorders handled three times anyway: propose the step on the nearest chain.
 5. **One-off.** Stated with the reason.
 
 Unrouted in equals the sum of the five.
@@ -181,20 +181,21 @@ Counts come from the by-key line of the closure report.
 **Up, A2 `ASK` to `DEFAULT`.** Proposed only when all hold:
 
 - (a) The test in `OPS_OS.md` section 5: ten working days, 95 percent accepted unchanged, none reversed.
-- (b) Twenty consecutive answered proposals accepted unchanged, newest first. A changed yes, a no, an undo or a `wrong` breaks the run. `later` and unanswered neither count nor break.
-- (c) `auditor` sampled the key in the window and found no wrong write. No auditor run: no promotion.
-- (d) Every write of the key can be undone from the log alone.
-- (e) The team is not paused.
+- (b) `auditor` sampled the key in the window and found no wrong write. No auditor run: no promotion.
+- (c) Every write of the key can be undone from the log alone.
+- (d) The team is not paused.
+
+That test governs. No role spec adds a run-length count to it.
 
 **Up, A0 to A1.** The write is additive. Ten working days observed, no `wrong` mark, a clean auditor sample.
 
 **A3** moves only on a test written in the role's own table. **A4** never moves.
 
-The proposal carries the registry line, undated: `<key>: A2 DEFAULT. Measured: <n> consecutive, <pct> over <n> working days, 0 reversed, auditor <date>.` The Operations Lead writes it and dates it. `DEFAULT` is off for the whole team until then.
+The proposal carries the registry line, undated: `<key>: A2 DEFAULT. Measured: <pct> over <n> working days, 0 reversed, auditor <date>.` The Operations Lead writes it and dates it. `DEFAULT` is off for the whole team until then.
 
-**Down. A standing rule, no vote.** Any reversed write drops its key one level the same day: `DEFAULT` to `ASK`, A2 to A3, A1 to A2 `ASK`. A reversal is an `undo`, a person correcting the write by hand, or an auditor finding. The recorder holds the key at the lower level from its next run. `ops-lead` says so on line two of the digest. This role then writes the cause (evidence wrong, rule wrong, sources disagreed, two writers), the registry line that records it, and what must be true to try again. The consecutive count restarts at zero. Three reversals in one role in a month: propose the role stops until rebuilt.
+**Down. A standing rule, no vote.** Any reversed write drops its key one level the same day: `DEFAULT` to `ASK`, A2 to A3, A1 to A2 `ASK`. A reversal is an `undo`, a person correcting the write by hand, or an auditor finding. The recorder holds the key at the lower level from its next run. `ops-lead` says so on line two of the digest. This role then writes the cause (evidence wrong, rule wrong, sources disagreed, two writers), the registry line that records it, and what must be true to try again. The ten-day window restarts. Three reversals in one role in a month: propose the role stops until rebuilt.
 
-A `wrong` in `SHADOW` resets the count and demotes nothing: nothing was written. While the team is paused, demotions are the only ladder proposals.
+A `wrong` in `SHADOW` restarts the window and demotes nothing: nothing was written. While the team is paused, demotions are the only ladder proposals.
 
 ### 6.5 The retire test (design rule 11)
 
