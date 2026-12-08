@@ -34,24 +34,24 @@ Read in this order.
 
 1. The `MODE:` line of the task prompt.
 2. `_SHARED\OPS\ledger\WATERMARK.md` (section 4). Missing or unreadable: stop, section 8.
-3. `_SHARED\OPS\ROUTING_RULES.md`: counterparty to entity and program, noise senders, lookalike and blocked domains, never-content classes, the contaminated window.
+3. `_SHARED\OPS\ROUTING_RULES.md`: counterparties, noise senders, lookalike domains, never-content classes, the contaminated window.
 4. Every ledger file for the run date, for the highest event id already used.
-5. The surfaces, in this order. "Since last run" is per surface, from that surface's own watermark minus a two-hour overlap, to the read time. Items already on a ledger are dropped by evidence id under rule `duplicate`.
+5. The surfaces, in this order. "Since last run" is per surface: from that surface's own watermark, less a two-hour overlap, to the read time. Items already on a ledger drop by evidence id under rule `duplicate`.
 
-| # | Surface | "Since last run" means | Count in is proved by |
+| # | Surface | Measured, after the watermark, on | Count in is proved by |
 |---|---|---|---|
-| 1 | Outlook Sent Items | Sent time after the watermark | Paging to a short page. Total from the connector's result count |
-| 2 | Outlook Inbox, then Junk and Deleted Items | Received time after the watermark. Junk and Deleted: signature notices, lookalikes and counts only | Same. One total per folder |
-| 3 | Outlook calendar | Events that started since the watermark. Events in the next 14 days not on the watermark's `Calendar ahead` line | Count returned against count listed |
-| 4 | Teams chats: 1:1, group, meeting | Created time after the watermark | No total is returned. Page until an empty page |
-| 5 | Granola notes | Meeting time or note creation after the watermark. Headers only | Search paged until exhausted |
-| 6 | DocuSign, the connected account | Envelopes created or changed after the watermark | Result set size, after the account identity |
-| 7 | Calendly | Bookings created or starting after the watermark | Collection count |
-| 8 | HubSpot | Contacts, companies and form submissions created after the watermark. Deals modified are listed as record changes | Search totals per object |
-| 9 | Monday | Activity after the watermark on every board. Every workspace and board is listed first | Workspace and board counts against the last run's |
-| 10 | Xero | Invoices issued, payments and bills dated after the watermark. Read only, to corroborate a mail event | Item totals |
-| 11 | OneDrive `_PROJECTS\_INBOX` root | Files created or modified after the watermark. `CANON_PENDING_*` files are counted, never read | Folder child count |
-| 12 | Miro | Boards modified after the watermark. Counted only | Board count |
+| 1 | Outlook Sent Items | Sent time | Paging to a short page, and the connector's result count |
+| 2 | Outlook Inbox, then Junk and Deleted Items | Received time. Junk and Deleted: signature notices, lookalikes and counts only | Same. One total per folder |
+| 3 | Outlook calendar | Start time. Also the next 14 days, against the watermark's `Calendar ahead` line | Count returned against count listed |
+| 4 | Teams chats: 1:1, group, meeting | Created time | No total is returned. Page until an empty page |
+| 5 | Granola notes | Meeting time or note creation. Headers only | Search paged until exhausted |
+| 6 | DocuSign, the connected account | Envelope created or changed | Result set size, after the account identity |
+| 7 | Calendly | Booking created or starting | Collection count |
+| 8 | HubSpot | Contacts, companies and form submissions created. Deals modified are listed as record changes | Search totals per object |
+| 9 | Monday | Activity on every board. Every workspace and board is listed first | Workspace and board counts against the last run's |
+| 10 | Xero | Invoices, payments and bills by date. Read only, to corroborate a mail event | Item totals |
+| 11 | OneDrive `_PROJECTS\_INBOX` root | Files created or modified. `CANON_PENDING_*` files are counted, never read | Folder child count |
+| 12 | Miro | Boards modified. Counted only | Board count |
 
 **Which source wins.** Intake picks no winner. Where two surfaces disagree it writes both and sets `Confidence: low`. For classification only: `ROUTING_RULES.md` beats intake's own reading, an exact address beats a domain, and a display name alone is never a match.
 
@@ -75,7 +75,7 @@ All files in `_SHARED\OPS\`, Markdown, under 20KB.
 8. Event blocks in the fixed format of `OPS_OS.md` section 7, oldest first. Ids are `EV-<run date>-<nnn>` and continue from the highest id in any ledger file for that date.
 9. Audit line: `Audit: internal, not blocking. Self-check <pass|fail> on section 7. Sampled weekly by auditor.`
 
-**Artifact 2. The watermark.** `ledger\WATERMARK.md`, one file, rewritten whole each run (it stays under 3KB). No database.
+**Artifact 2. The watermark.** `ledger\WATERMARK.md`, one small file, rewritten whole each run. No database.
 
 ```
 # WATERMARK
@@ -138,8 +138,7 @@ The tests and lists behind these four are in `ROUTING_RULES.md` sections 5 to 9.
 | Write type | System | Level at start | Promotion test |
 |---|---|---|---|
 | Ledger file | `ledger\` | A0 in backfill and the shadow week, then A1 | Ten working days, every surface reconciled, section 9 metric at 90 percent or better |
-| Watermark file | `ledger\` | A1 | None. It is the role's own state |
-| Run log | `runs\` | A1 | None |
+| Watermark file, run log | `ledger\`, `runs\` | A1 | None. The role's own state |
 | Contaminated-window flag on events | `ledger\` | A1, per C17 | None |
 | Routing rule for an unknown counterparty | run log, for `ops-architect` | A2, proposal only | The role never rises. The rule file has one writer |
 | Any system of record | all | A4 | Never |
