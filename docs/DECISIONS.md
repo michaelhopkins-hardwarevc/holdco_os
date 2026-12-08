@@ -754,3 +754,26 @@ works).
   history (P-5620-L, P-5998, P-5999, P-6000); P-6031 has no Ajera record at all
   and is named per MH. The Ajera typo "Soultions" (P-6027) is corrected in the
   Xero option, because that string now reaches clients through the Reference.
+
+## CI on GitHub Actions (2026-12-03)
+
+- **Every pull request and every push to `main` now runs typecheck, lint and
+  the Vitest suite** (`.github/workflows/ci.yml`). Before this the only checks
+  on a pull request were the two Vercel deployment checks, so "green" meant the
+  preview built and nothing more.
+- **Node is pinned to 26 in the workflow.** The repo states no version (no
+  `engines`, no `.nvmrc`, nothing in `vercel.json`), so the workflow uses the
+  current LTS line. If the Vercel project is set to another major, change the
+  one number in `ci.yml` to match it.
+- **No worker cap.** On a busy Windows machine the suite failed to start some
+  Vitest workers at the default count and needed `--maxWorkers=2`. The GitHub
+  Linux runner does not have that problem: the first run passed all 43 files at
+  the default worker count in 89 seconds. If worker start-up failures ever show
+  up in CI, cap workers in the workflow command, not in `vitest.config.mts`, so
+  local runs keep their default.
+- **No secrets and no Playwright.** The suite runs on PGlite and the two tests
+  that read environment variables set their own dummy values. Browser tests are
+  out of scope for this workflow.
+- **The check is not required yet.** Making it block a merge is a repository
+  setting (Settings, Branches, require status checks on `main`), which is the
+  operator's call and was left alone.
