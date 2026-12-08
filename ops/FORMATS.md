@@ -18,11 +18,12 @@
 | File | Writer | Contents |
 |---|---|---|
 | `ledger/EVENTS_<date>_<HHMM>.md` | `ops-intake`, `meeting-scribe`, `calendar-keeper`, `loop-tracker`, each its own file. The other recorders raise events through hand-off blocks (section 3) | One block per event, one file per run. A reader takes every file since its own last run |
-| `proposed/<role>_<date>.md` | each recorder | What it would write or did write, with before, after, evidence, level. A role that runs twice a day adds `_pm` to the second file. The `books-recorder` file is the posting packet the Bookkeeper seat keys from |
+| `proposed/<role>_<date>.md` | each recorder | What it would write or did write, with before, after, evidence, level. A role that runs twice a day adds `_pm` to the second file. The `books-recorder` file is the posting packet. It lists each draft batch the Bookkeeper seat approves |
 | `chains/CHAINS_<date>.md` | `ops-lead` | Open chains and start lines. Read by `ops-lead` and `ops-architect` only |
 | `runs/<role>_<date>_<HHMM>.md` | each role | The run log: sources read with counts and read times, what was skipped and why, dark surfaces named |
 | `OPS_DIGEST_<date>.md` | `ops-lead` | The approval queue |
-| `answers/ANSWERS_<date>.md` | The Lead who answers, or `ops-lead` copying the reply | The yes and no |
+| `answers/ANSWERS_<date>.md` | The Lead who answers, or `ops-lead` copying the reply. A run that applied a yes to an urgent item adds its line | The yes and no, with the reply words of `QUICK_ACCEPT.md` section 5 |
+| `urgent/URGENT_OPEN.md` | Every role appends. No role edits another role's line. `ops-lead` reads it | One line per open urgent item (`QUICK_ACCEPT.md` sections 2 to 4): id, role, date raised, evidence, the one change, state, age |
 | `OPEN_LOOPS.md` | `loop-tracker` | Promises made, promises owed, each with a date and a state |
 | `OBLIGATIONS.md` | `obligations-keeper` | Recurring obligations of every entity, with entity, next due date and owner |
 | `CONTRACT_REGISTER.md` | `records-clerk` | One row per agreement: parties, type, executed date, where filed, term, renewal |
@@ -65,4 +66,4 @@ A recorder must raise an event when its own staleness test fires. The kinds are 
 
 ## 4. Values every run reads from `OPS_REGISTRY.md`
 
-`MODE`, `DEFAULT_MODE`, `COMPROMISE_WINDOW`, the level and mode of each write type, and who holds each seat. A spec that states a default for one of these states it for the case where the registry cannot be read. The registry wins.
+`MODE`, `DEFAULT_MODE`, `COMPROMISE_WINDOW`, the level and mode of each write type, the `always` list, and who holds each seat. A spec that states a default for one of these states it for the case where the registry cannot be read. The registry wins.

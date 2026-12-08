@@ -26,7 +26,7 @@ Keep monday.com items, statuses, dates and updates matching what actually happen
 
 ## 2. Trigger
 
-- Schedule, US Central, weekdays 05:50 and 18:50. After `ops-intake` (05:10, 17:40) and `meeting-scribe` (18:10), before `ops-lead` (06:50).
+- Schedule, US Central, weekdays 05:50 and 18:50. After `ops-intake` (05:10, 17:10) and `meeting-scribe` (18:10), before `ops-lead` (06:50).
 - Monday 05:50 adds the pre-standup pack (section 4). On a holiday, the next working day.
 - On demand: "run board-recorder", "backfill the board from <date>", "standup pack".
 

@@ -11,7 +11,7 @@ Moved here from `CHAINS.md` on 2026-12-08, text preserved, with the reconciliati
 **Trigger:** `payment.received` from a remittance mail. No agent can read the bank feed: remittance mail is the fallback, and a payment seen only there is low confidence until Xero shows it. `invoice.overdue` from Xero aging. Clock: one working day.
 
 Received:
-1. `books-recorder` matches the payment to the invoice and lists the match in its posting packet for the Bookkeeper seat, which reconciles. **A2** for the packet line. The role never reconciles.
+1. `books-recorder` matches the payment to the invoice and lists the match in its posting packet for the Bookkeeper seat, which reconciles. The match is listed, never applied. The role never reconciles.
 2. `loop-tracker` closes the payment loop. **A1.**
 3. `crm-recorder` logs it on the deal. HubSpot. **A1.**
 
@@ -23,12 +23,12 @@ Overdue:
 
 **Trigger:** `bill.received` or `expense.receipt` from mail or `_INBOX`. `bill.due` from `OBLIGATIONS.md` or Xero. `payment.made` from a confirmation. `payment.failed` from a notice. Clock: one working day. A failed payment is at the top of the ledger the sweep that sees it and in the next digest.
 
-1. `books-recorder` extracts vendor, amount, date and due date from the attachment on the mail itself, and lists the bill in its posting packet with the account code used for that vendor last time. Where that code is Suspense it proposes none and asks. **A2** for the packet line. The bill in Xero is keyed by the Bookkeeper seat.
+1. `books-recorder` extracts vendor, amount, date and due date from the attachment on the mail itself, and lists the bill in its posting packet with the account code used for that vendor last time. Where that code is Suspense it proposes none and asks. Once Zapier Xero is connected it enters the bill in Xero as DRAFT only and reports it. **A1.** A new contact the draft needs is **A1**, matched on exact name and domain first, with the lookalike check. Until Zapier Xero is connected the bill is a packet line, **A2**, keyed by the Bookkeeper seat. The Bookkeeper seat approves.
 2. `records-clerk` files the bill PDF on its own run, after the books run. OneDrive. **A1.** The packet line gains the filed path the next day.
 3. `books-recorder` lists bills due in the next seven days in the digest, once a week, with the total.
 4. **Human:** payment is approved and made by a person. No agent pays.
 5. A failed payment or expiring card is put at the top of the ledger by `ops-intake` at whichever of its three sweeps sees it. `ops-lead` puts it in **Dated and at risk** at the next digest, once, with the service it will cut off and the date. `obligations-keeper` owns the register row. `books-recorder` lists the bill. Repeat notices for the same bill update that one line. Nine unread notices for one invoice is the failure this step exists to end.
-6. `payment.made`: when a payment confirmation is seen, `books-recorder` lists it in the posting packet against the bill it settles. **A2** for the packet line. No bill is shown paid on a mail alone.
+6. `payment.made`: when a payment confirmation is seen, `books-recorder` lists it in the posting packet against the bill it settles, for the Bookkeeper. The match is listed, never applied. No bill is shown paid on a mail alone.
 
 ## C11. An obligation notice arrives
 

@@ -22,7 +22,7 @@ File a copy of every document that matters in the folder that owns it, index it,
 
 ## 2. Trigger
 
-- **Schedule:** weekdays 06:10 US Central. After `books-recorder` (06:00), before `calendar-keeper` (06:20). It reads the 05:10 ledger and the prior working day's 12:40 and 17:40 ledgers, plus Saturday 08:10.
+- **Schedule:** weekdays 06:10 US Central. After `books-recorder` (06:00), before `calendar-keeper` (06:20). It reads the 05:10 ledger and the prior working day's 12:10 and 17:10 ledgers.
 - **Friday:** the 15:00 sweep runs as it does today. The clerk does not replace it.
 - **On demand:** "file this", "is X signed", "where is X filed", "work down _REVIEW".
 

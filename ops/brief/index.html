@@ -189,7 +189,7 @@ footer{border-top:1px solid var(--divider);margin-top:40px;padding:18px 0 40px;c
 
 <section id="roster">
   <p class="eyebrow">The roster</p>
-  <h2>Twelve roles. Three human seats, two of them vacant.</h2>
+  <h2>Twelve roles. Three human seats, one of them vacant.</h2>
   <div class="tbl"><table>
     <thead><tr><th>Start</th><th>Role</th><th>What it does</th><th>Writes to</th><th>Runs</th></tr></thead>
     <tbody>
@@ -197,17 +197,17 @@ footer{border-top:1px solid var(--divider);margin-top:40px;padding:18px 0 40px;c
       <tr><td class="n">2</td><td><code>meeting-scribe</code></td><td>Turns each meeting into decisions, promises, figures and next steps.</td><td>Event ledger</td><td>Twice a day</td></tr>
       <tr><td class="n">3</td><td><code>obligations-keeper</code></td><td>Keeps the register of renewals, filings, payroll dates and what falls due.</td><td>Obligations register</td><td>Daily</td></tr>
       <tr><td class="n">4</td><td><code>loop-tracker</code></td><td>Tracks every promise made and owed, and drafts the message that closes it.</td><td>Open loops, drafts</td><td>Daily</td></tr>
-      <tr><td class="n">5</td><td><code>books-recorder</code></td><td>Puts every bill, invoice trigger and payment in front of the books.</td><td>Xero, by proposal</td><td>Daily</td></tr>
+      <tr><td class="n">5</td><td><code>books-recorder</code></td><td>Puts every bill, invoice trigger and payment in front of the books.</td><td>Xero, drafts only</td><td>Daily</td></tr>
       <tr><td class="n">6</td><td><code>crm-recorder</code></td><td>Keeps contacts, companies, deals and activity matching what happened.</td><td>HubSpot</td><td>Twice a day</td></tr>
       <tr><td class="n">7</td><td><code>calendar-keeper</code></td><td>Gets meetings scheduled and puts deadlines on the calendar.</td><td>Outlook calendar</td><td>Twice a day</td></tr>
       <tr><td class="n">8</td><td><code>records-clerk</code></td><td>Files every document that matters and keeps the contract register.</td><td>OneDrive</td><td>Daily</td></tr>
       <tr><td class="n">9</td><td><code>board-recorder</code></td><td>Keeps items, statuses and dates on the project board current.</td><td>monday.com</td><td>Twice a day</td></tr>
       <tr><td class="n">10</td><td><code>ops-lead</code></td><td>Checks closure, starts next steps, assembles the digest.</td><td>Daily digest</td><td>Daily, weekly report</td></tr>
       <tr><td class="n">11</td><td><code>ops-architect</code></td><td>Finds work done by hand three times and proposes the next job.</td><td>Proposals</td><td>Fridays</td></tr>
-      <tr><td class="n mut">Existing</td><td><code>auditor</code></td><td>Samples the recorders' writes and grades any figure they carried. It has not run since 14 September and goes back on its schedule before any recorder writes.</td><td>Audit file</td><td>Mondays, once restarted</td></tr>
+      <tr><td class="n mut">Existing</td><td><code>auditor</code></td><td>Samples the recorders' writes and grades any figure they carried. It had not run since 14 September. Its Monday task is created and waits on connectors.</td><td>Audit file</td><td>Mondays 09:10</td></tr>
     </tbody>
   </table></div>
-  <p class="note"><b>The seats.</b> Operations Lead: you, for now, and built to hand to an assistant or an operations hire with a one-line edit. Bookkeeper: vacant. It keys and reconciles what <code>books-recorder</code> prepares. IT provider: vacant. It owns sign-in, security and the reconnect checklist after a password reset. No agent fills either.</p>
+  <p class="note"><b>The seats.</b> Operations Lead: you, for now, and built to hand to an assistant or an operations hire with a one-line edit. Bookkeeper: you, for the August to December catch-up. <code>books-recorder</code> enters the drafts. The seat approves, reconciles and closes the month. IT provider: vacant. It owns sign-in, security and the reconnect checklist after a password reset. No agent fills either seat.</p>
   <p class="note">The start order follows where the dated exposure and the largest hand work are. Each role starts only after the one before it has a clean week. Three things stay with a named lead and never move to the team: price and anything a prospect sees, client commitments, and design and technical sign-off.</p>
 </section>
 
@@ -236,7 +236,7 @@ footer{border-top:1px solid var(--divider);margin-top:40px;padding:18px 0 40px;c
 <section id="first-run">
   <p class="eyebrow">First runs</p>
   <h2>What happened and was never recorded.</h2>
-  <p>Each role was run once by hand, read-only, over recent weeks. Every line it produced is a proposal you can answer by number. Nothing was written anywhere.</p>
+  <p>Each role was run once by hand, read-only, over recent weeks. Every line it produced is a proposal you can answer by number. Those runs wrote nothing anywhere.</p>
   <div class="tbl"><table>
     <thead><tr><th>Role</th><th class="n">Found</th><th>What it is</th><th>Read it in</th></tr></thead>
     <tbody>
@@ -255,7 +255,7 @@ footer{border-top:1px solid var(--divider);margin-top:40px;padding:18px 0 40px;c
     <h3>The catalog: 273 jobs. 172 are done by nobody.</h3>
     <p>Every job is one sentence: when this happens, record that, there, so this can start. 70 are done by hand today, 29 by an agent or an automation, and 31 work as they should.</p>
     <ol>
-      <li>Two seats no agent fills. <span>A bookkeeper to key and reconcile. An IT provider for security and sign-in.</span></li>
+      <li>Two seats no agent fills. <span>A bookkeeper to approve and reconcile: you, for the catch-up. An IT provider for security and sign-in: vacant.</span></li>
       <li>Jobs with no owner yet. <span>Event guest lists, vendor quote packets, the client access checklist, the daily partner brief.</span></li>
       <li>The builders found 21 places where the design contradicted the evidence. <span>Each has a ruling, recorded in <code>ops/REVIEW_2026-12-07.md</code>.</span></li>
     </ol>
@@ -264,16 +264,16 @@ footer{border-top:1px solid var(--divider);margin-top:40px;padding:18px 0 40px;c
 
 
 <section id="decisions">
-  <p class="eyebrow">Only you</p>
-  <h2>Seven decisions the team cannot make.</h2>
+  <p class="eyebrow">Decided</p>
+  <h2>Seven decisions, answered 7 December.</h2>
   <ol class="dec">
-    <li><p><b>May the team apply a change when nobody says no?</b> Today's standing rule is that no agent fixes a record without approval. The audit shows that rule is why records go stale.</p><p class="rec"><b>Recommendation:</b> keep every change on ask for the first two weeks. Then allow apply-after-two-days for one write type at a time, starting with deal next steps and board statuses, once each has ten clean days.</p></li>
-    <li><p><b>Who keeps the books?</b> No bill has been entered since August and the connector here cannot write to Xero. An agent can prepare the work. It cannot be the bookkeeper.</p><p class="rec"><b>Recommendation:</b> a fractional bookkeeper for a one-time catch-up of August to December, working from the packet <code>books-recorder</code> produces. The first packet exists: 45 lines. Decide the write path after that.</p></li>
-    <li><p><b>Start the scheduled runs?</b> Nothing is scheduled. Each role's prompt is written and starts in shadow mode, where it reports what it would have written and touches nothing.</p><p class="rec"><b>Recommendation:</b> start the first three (intake, meeting scribe, obligations) in shadow this week. They write only to their own files. Put <code>auditor</code> back on its Monday schedule at the same time: no write type can be promoted while nothing samples the writes.</p></li>
-    <li><p><b>Remove the lookalike records from HubSpot?</b> Two contacts and a company on the fraud domain. Nothing has been touched.</p><p class="rec"><b>Recommendation:</b> yes. Mark them as fraud first so the history survives, then archive.</p></li>
-    <li><p><b>Copy the design into the firm's canon?</b> The files live in the HoldCo OS repository. The agent registry in OneDrive does not know these roles exist, and it is at its size limit.</p><p class="rec"><b>Recommendation:</b> yes, as one approved step, with a snapshot first. The registry gets a pointer to a separate ops registry.</p></li>
-    <li><p><b>Turn off automatic contact creation from logged mail in HubSpot?</b> That setting is how the fraud domain got into the CRM, and it is now creating records from creditor mail. The connector cannot read or change it.</p><p class="rec"><b>Recommendation:</b> yes. The recorder creates contacts from real exchanges, on known domains, and asks about new ones.</p></li>
-    <li><p><b>Three five-minute fixes that remove more work than any agent.</b> Reactivate Calendly. Put a working card on the Microsoft account. Connect the Brooks Stevens DocuSign login, since the connected one belongs to another entity.</p><p class="rec"><b>Recommendation:</b> do these first. The first one alone cuts the largest job on the list.</p></li>
+    <li><p><b>Apply a change when nobody says no? Not yet.</b> In its place: an urgent item reaches you the same run with its one change attached. Everything else waits for one daily reply. A write type stops asking only when you say <code>always</code> to it.</p><p class="rec"><b>Done:</b> the process is written in <code>QUICK_ACCEPT.md</code> and every role follows it. <b>Open:</b> the daily digest run is not scheduled. It was not in the runs you approved.</p></li>
+    <li><p><b>Who keeps the books? You, for the catch-up. The role does the data entry.</b> <code>books-recorder</code> enters draft bills and draft invoices, at most 25 a run. It never approves, sends, pays, voids or reconciles.</p><p class="rec"><b>Open, yours:</b> connect Xero in Zapier. The connector here reads Xero and cannot write to it. Until then the role keeps producing the packet.</p></li>
+    <li><p><b>Start the scheduled runs? Yes.</b> Intake, meeting scribe and obligations run in shadow: they read, then write only their own files. <code>auditor</code> goes back on Mondays at 09:10.</p><p class="rec"><b>Done:</b> four scheduled tasks are created and paused. <b>Open, yours:</b> a task made from a cloud session carries no connectors, so none can read mail or files yet. Open each in the Claude app, add the connectors listed in <code>answers/APPLIED_2026-12-07.md</code>, and switch it on.</p></li>
+    <li><p><b>Flag, then archive, the lookalike records in HubSpot? Yes.</b> Two contacts and a company on the fraud domain.</p><p class="rec"><b>Done:</b> all three renamed LOOKALIKE DO NOT USE and flagged with a note. A note also sits on the real deal and company. <b>Open, yours:</b> archive the three records. The connector cannot archive.</p></li>
+    <li><p><b>Copy the design into the firm's canon? Yes.</b></p><p class="rec"><b>Done:</b> copied to <code>_PROJECTS\_SHARED\OPS\</code> on OneDrive. A snapshot of the agent registry was taken first. The one-line pointer waits for the morning canon sync.</p></li>
+    <li><p><b>Turn off automatic contact creation in HubSpot? No. It stays on.</b></p><p class="rec"><b>Done:</b> <code>crm-recorder</code> now tests every auto-created contact and company against the known domains on each run. An unknown domain gets a flag and one question. A lookalike gets a flag and an urgent item.</p></li>
+    <li><p><b>The five-minute fixes are yours.</b> Reactivate Calendly. Put a working card on the Microsoft account. Connect the Brooks Stevens DocuSign login. A fourth joins them: connect Xero in Zapier.</p><p class="rec"><b>Open, yours.</b> The first one alone cuts the largest job on the list.</p></li>
   </ol>
 </section>
 
@@ -288,15 +288,17 @@ footer{border-top:1px solid var(--divider);margin-top:40px;padding:18px 0 40px;c
       <tr><td>Operating model, chains, roster</td><td><span class="pill ok">Done</span></td><td><code>ops/OPS_OS.md</code>, <code>CHAINS.md</code>, <code>ROLES.md</code></td></tr>
       <tr><td>Job catalog</td><td><span class="pill ok" id="st-jobs">Done</span></td><td><code>ops/JOBS.md</code>, <code>ops/jobs/</code></td></tr>
       <tr><td>Role specs, run prompts, first read-only runs</td><td><span class="pill ok" id="st-roles">Done</span></td><td><code>ops/roles/</code></td></tr>
-      <tr><td>Scheduled runs</td><td><span class="pill warn">Not started</span></td><td>Waits on decision 3</td></tr>
-      <tr><td>Any write to HubSpot, Xero, monday.com, Outlook or OneDrive</td><td><span class="pill warn">None made</span></td><td>Waits on decisions 1 and 5</td></tr>
+      <tr><td>Scheduled runs: intake, meeting scribe, obligations, auditor</td><td><span class="pill warn">Created, paused</span></td><td>Wait on you attaching connectors. <code>ops/answers/APPLIED_2026-12-07.md</code></td></tr>
+      <tr><td>The interim approval process</td><td><span class="pill ok">Written</span></td><td><code>ops/QUICK_ACCEPT.md</code></td></tr>
+      <tr><td>The daily digest run</td><td><span class="pill warn">Not scheduled</span></td><td>Waits on one yes</td></tr>
+      <tr><td>Writes to outside systems</td><td><span class="pill ok">Approved ones only</span></td><td>HubSpot: three lookalike records renamed, four flag notes. OneDrive: the design copied to <code>_SHARED\OPS\</code>. Nothing else</td></tr>
     </tbody>
   </table></div>
 </section>
 
 </main>
 
-<div class="wrap"><footer><span>Brooks Stevens · Operations team design · Confidential</span><span>Read 7 December 2026, evening, US Central. Figures are as the audits reported them.</span></footer></div>
+<div class="wrap"><footer><span>Brooks Stevens · Operations team design · Confidential</span><span>Read 7 December 2026, evening, US Central. Decisions updated the same night. Figures are as the audits reported them.</span></footer></div>
 
 </body>
 </html>

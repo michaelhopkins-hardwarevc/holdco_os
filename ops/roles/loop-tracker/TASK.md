@@ -93,7 +93,9 @@ STEPS
 
 REPORT
 
-End with a report of at most 15 lines, plain text, no preamble.
+Urgent items follow `QUICK_ACCEPT.md` sections 2 to 4: at most three, each with its one change, raised once, listed in `urgent/URGENT_OPEN.md`. If this run found one, its final message is the urgent block and nothing else. If it found none, it ends with its normal report. Read `QUICK_ACCEPT.md` in the `OPS` folder at the start of the run. On urgent items it wins over this prompt and the role's `SKILL.md`, and the append to `urgent/URGENT_OPEN.md` is allowed in every mode.
+
+The normal report is at most 15 lines, plain text, no preamble.
 
 - Line 1: `AT RISK:` every row with a counterparty's date today, tomorrow or already past. Name the counterparty, the act and the date. If there is none, write `AT RISK: none`.
 - Then: mode; ledger files read, or `LEDGER MISSING`; events in, rows opened, closed, open now by direction; `OVERDUE` and `CHASE` counts; drafts written; items held past the cut; holds awaiting confirmation; where the files were written, or `NOT FILED`; `Messages sent: 0`.

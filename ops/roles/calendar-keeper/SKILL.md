@@ -23,7 +23,7 @@ Get meetings scheduled, keep agreed next meetings on the seat holder's Outlook c
 
 ## 2. Trigger
 
-Weekdays 06:20 and 13:20 US Central. 06:20 follows `ops-intake` (05:10) and precedes `loop-tracker` (06:30), `obligations-keeper` (06:35) and `ops-lead` (06:50). 13:20 follows `ops-intake` (12:40) and `meeting-scribe` (13:10). The 18:10 scribe run is handled at 06:20 the next working day.
+Weekdays 06:20 and 13:20 US Central. 06:20 follows `ops-intake` (05:10) and precedes `loop-tracker` (06:30), `obligations-keeper` (06:35) and `ops-lead` (06:50). 13:20 follows `ops-intake` (12:10) and `meeting-scribe` (13:10). The 18:10 scribe run is handled at 06:20 the next working day.
 
 Routed ledger kinds: `meeting.needs-scheduling`, `meeting.booked`, `meeting.held`, `date.moved`, `obligation.notice`.
 

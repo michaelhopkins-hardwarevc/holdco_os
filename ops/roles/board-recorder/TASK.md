@@ -103,4 +103,6 @@ State:     proposed
 
 ## Report
 
-Five lines, plain: mode, counts from step 3, test counts from step 6, proposals by level, and what you could not read. Line 1 is `NOT FILED` if a file did not upload.
+Urgent items follow `QUICK_ACCEPT.md` sections 2 to 4: at most three, each with its one change, raised once, listed in `urgent/URGENT_OPEN.md`. If this run found one, its final message is the urgent block and nothing else. If it found none, it ends with its normal report. Read `QUICK_ACCEPT.md` in the `OPS` folder at the start of the run. On urgent items it wins over this prompt and the role's `SKILL.md`, and the append to `urgent/URGENT_OPEN.md` is allowed in every mode.
+
+The normal report is five lines, plain: mode, counts from step 3, test counts from step 6, proposals by level, and what you could not read. Line 1 is `NOT FILED` if a file did not upload.

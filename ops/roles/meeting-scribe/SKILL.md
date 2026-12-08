@@ -24,7 +24,7 @@ Turn each held meeting into dated events on the shared ledger, one block per ext
 
 ## 2. Trigger
 
-Weekdays 13:10 and 18:10 US Central, 30 minutes after the `ops-intake` sweeps at 12:40 and 17:40.
+Weekdays 13:10 and 18:10 US Central, an hour after the `ops-intake` sweeps at 12:10 and 17:10.
 
 Event triggers once plumbing exists: a Granola note finalized, a Teams transcript published. Neither can call out today.
 

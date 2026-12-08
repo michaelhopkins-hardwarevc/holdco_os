@@ -1,14 +1,34 @@
 # Decisions for you
 
-Written 2026-12-08. Twelve items wait on the Operations Lead: seven decisions about the team (1 to 7) and five things only the seat holder can do (8 to 12). Each has the context, a recommendation, and the risk on both sides. The ten smaller yes or no questions from the first digest follow in a short table.
+Written 2026-12-07. Twelve items: seven decisions about the team (1 to 7) and five things only the seat holder can do (8 to 12). Each has the context, a recommendation, and the risk on both sides. The ten smaller yes or no questions from the first digest follow in a short table.
 
-Facts come from the audits and first runs of 2026-12-07 and carry their source. Recommendations and risks are the design session's judgment, not evidence. Nothing here has been approved. Nothing has been written to any outside system.
+Facts come from the audits and first runs of 2026-12-07 and carry their source. Recommendations and risks are the design session's judgment, not evidence.
 
-Reply by number. Example: "1 not yet, 2 yes, 3 yes, 6 yes".
+**State.** Decisions 1 to 7 were answered on 2026-12-07. The answers and what each set off are in the table below. Items 8 to 12 and questions Y1 to Y10 are open. Nothing from Y1 to Y10 has been applied.
+
+---
+
+## Answered 2026-12-07
+
+| # | Your answer | What was done | What is left, and whose it is |
+|---|---|---|---|
+| 1 | Not yet. Build an interim way to escalate the urgent with its change, and a quick accept, so the approval load stays light | `QUICK_ACCEPT.md` written and wired into every role: an urgent lane, one daily reply, and `always` per write type | A daily digest run is not scheduled. It was not in the runs you approved. One yes starts it |
+| 2 | The Operations Lead keeps the books for the catch-up. The role does the data entry now and going forward | `books-recorder` respecified: it enters draft bills and draft invoices in Xero, in batches of at most 25. It never approves, sends, pays, voids or reconciles | Yours: connect Xero in Zapier. Until then the role keeps producing the packet |
+| 3 | Yes | Four scheduled tasks created, all in shadow, all paused. A task made from a cloud session carries no connectors, so none can read mail or files yet. The list is in `answers/APPLIED_2026-12-07.md` | Yours: open each task in the Claude app, add the connectors listed for it, switch it on |
+| 4 | Yes | Two contacts and one company on the lookalike domain renamed "LOOKALIKE DO NOT USE" and flagged with a note. A note also sits on the real deal and company | Yours: archive the three records in HubSpot. The connector cannot archive |
+| 5 | Yes | Design copied to `_PROJECTS\_SHARED\OPS\`. Registry snapshot taken. The registry pointer waits in `_INBOX` for the 05:34 canon sync | Nothing, if the canon sync runs. If it does not, the pointer file stays in `_INBOX` |
+| 6 | No. Automatic contact creation stays on | `crm-recorder` now tests every auto-created contact and company against the domain guard on each run | Nothing. It applies once `crm-recorder` is scheduled |
+| 7 | Ok | Recorded as yours | Yours: reactivate Calendly, a working card on the Microsoft account, connect the firm's DocuSign login |
+
+Before and after for every outside write: `answers/APPLIED_2026-12-07.md`.
+
+To answer anything still open, reply by number. Example: "Y1 yes, Y4 yes, 10 done".
 
 ---
 
 ## Part A. Seven decisions about the team
+
+Answered. The text below is what you decided on, kept as the record.
 
 ### 1. May the team apply a proposed change when nobody says no within two working days?
 **Context.** The standing rule is that no agent changes a record without approval. The audits found that rule is why records go stale: asks sat with one approver. One question stayed open from 2026-11-17 across fifteen runs (audit 07). The design allows a default per write type, off for the whole team today.
@@ -109,7 +129,7 @@ Full wording, evidence and source lines are in `digest/OPS_DIGEST_2026-12-07.md`
 
 ## What a yes sets off
 
-- **1, 3:** a build session creates the scheduled runs. You see the list of runs before any is created.
+- **1, 3:** the scheduled runs. Created and paused 2026-12-07. Each starts when you attach its connectors. The list is in `answers/APPLIED_2026-12-07.md`.
 - **4, Y2, Y6, Y7:** HubSpot writes, each signed and listed before and after.
 - **5:** a snapshot, then one copy to OneDrive and one registry line.
 - **2, 6, 7, 8 to 12:** yours. The team prepares and tracks. It does not act.

@@ -682,3 +682,23 @@ A documents-only addition. No app code, schema or dependency changed.
   They are drafted here so they are versioned and reviewable. Copying them to
   `_PROJECTS\_SHARED\OPS\` and updating `AGENT_REGISTRY.md` is a separate,
   approved step.
+
+## Ops team: the operator's seven answers applied (2026-12-07, docs only)
+
+- **What changed.** The operator answered the seven decisions in
+  `ops/DECISIONS_FOR_YOU.md`. The design files now say what was decided, and
+  `ops/answers/APPLIED_2026-12-07.md` lists every write made outside the repo
+  with before, after and how to undo it. No app code changed.
+- **Apply-when-nobody-says-no stays off.** `ops/QUICK_ACCEPT.md` replaces it:
+  an urgent lane (one item, one change, raised once), one daily reply, and
+  `always` per write type. A write type stops asking only because the operator
+  said so, never because time passed.
+- **The operator holds the Bookkeeper seat for the catch-up.** `books-recorder`
+  does the data entry as Xero drafts only, once a write path is connected. It
+  never approves, sends, pays, voids or reconciles.
+- **Scheduled tasks are created but paused.** A task created from a cloud
+  session carries no connectors in this organization, so the operator attaches
+  them in the app. Their prompts are in `ops/scheduled/`. The prompt carries
+  the hard limits; the role's steps are read from the OneDrive copy.
+- **The OneDrive copy at `_PROJECTS\_SHARED\OPS\` is now the working copy.**
+  This repo keeps the design history.

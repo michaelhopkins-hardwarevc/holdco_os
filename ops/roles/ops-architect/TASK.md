@@ -77,4 +77,6 @@ A reversed write. A second writer found on one system of record. An agent that s
 
 ## Your report
 
-End with a short report: the files written, the days of ledger read and missing, candidates opened and watched, unrouted in and the five outcome counts, ladder moves proposed, tasks classified, the three asks, the declined count. Nothing goes in the report that is not also in a file.
+Urgent items follow `QUICK_ACCEPT.md` sections 2 to 4: at most three, each with its one change, raised once, listed in `urgent/URGENT_OPEN.md`. If this run found one, its final message is the urgent block and nothing else. If it found none, it ends with its normal report. Read `QUICK_ACCEPT.md` in the `OPS` folder at the start of the run. On urgent items it wins over this prompt and the role's `SKILL.md`, and the append to `urgent/URGENT_OPEN.md` is allowed in every mode.
+
+The normal report is short: the files written, the days of ledger read and missing, candidates opened and watched, unrouted in and the five outcome counts, ladder moves proposed, tasks classified, the three asks, the declined count. Nothing goes in the report that is not also in a file.

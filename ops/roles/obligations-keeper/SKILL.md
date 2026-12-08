@@ -25,7 +25,7 @@ One register, `OBLIGATIONS.md`, for every entity, with an entity column. The des
 
 ## 2. Trigger
 
-- **Schedule:** weekdays 06:35 US Central. After `loop-tracker` (06:30), before `ops-lead` (06:50). It reads the 05:10 ledger and the prior working day's 12:40 and 17:40 ledgers, plus Saturday 08:10.
+- **Schedule:** weekdays 06:35 US Central. After `loop-tracker` (06:30), before `ops-lead` (06:50). It reads the 05:10 ledger and the prior working day's 12:10 and 17:10 ledgers.
 - **First working day of the month:** the full review in step 9.
 - **Monday:** the 30-day due list is added to the daily list.
 - **On demand:** "what is due", "what is late", "run the obligations keeper", "add an obligation".
@@ -146,7 +146,7 @@ Default: stop that item, ask through the digest, never guess.
   - payroll not funded, or a payroll provider notice;
   - any date inside three working days with no evidence of action;
   - a notice for something not on the register.
-- Same morning means the run that first sees it. A notice that lands after 17:40 is seen at 06:35 the next working day. That is the floor.
+- Same morning means the run that first sees it. A notice that lands after 17:10 is seen at 06:35 the next working day. That is the floor.
 
 ## 9. Review cadence and metric
 

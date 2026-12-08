@@ -36,6 +36,7 @@ All in `_SHARED\OPS\`, read in this order.
 5. `answers\ANSWERS_<date>.md` since, and replies in an agreed channel.
 6. `OPEN_LOOPS.md`, `OBLIGATIONS.md`, `CONTRACT_REGISTER.md`.
 7. Yesterday's digest and chains file, for open items and ages. The latest `auditor` file, for writes graded wrong.
+8. `QUICK_ACCEPT.md` and `urgent\URGENT_OPEN.md`.
 
 **Which source wins.** The ledger for what the event was. A recorder's run log over its proposed file for whether a write happened. The typed answers file over a transcribed reply. The registry for level, mode and seat. Two files disagree: both go in the digest, undecided.
 
@@ -51,37 +52,9 @@ Markdown, under 20KB each, in `_SHARED\OPS\`.
 
 One per reader. A person holding several seats gets one. A Lead who is another person gets `OPS_DIGEST_<date>_<seat>.md` with their own part 3 and 4 items. Cleared on a phone: target five minutes, ceiling ten. No tables, no jargon, no role names or levels. Ids end the line.
 
-```
-# Ops digest, <Weekday> <Month D, YYYY>
-For: <seat titles this reader holds>.  Mode: <SHADOW | LIVE>
-<PAUSED line, only when paused: 6.6>
-<Did not run: <role, time>. <n> events are waiting on it.>
-Since yesterday: <n> things happened. <n> recorded. <n> waiting on you. <n> open with us.
-Nobody on this team can see: phone calls, texts, talks in person<, others named today>.
+The layout is the blank in `DIGEST_TEMPLATE.md`, with worked examples: the header lines, parts 1 to 4, then the held, aged, answer and audit lines. Part 3 is split into Group A and Group B as `QUICK_ACCEPT.md` section 5 defines them, Group A first.
 
-## 1. Dated and at risk (<n>)
-D1. <What it is>. <The date>. <What happens if it is missed>. <Who can act>. <evidence>
-
-## 2. Recorded for you (<n>). Nothing to do.
-<System>
-R1. <What was written, on which record>. Undo: <log reference>
-
-## 3. Yes or no (<shown> of <total>. <held> held.)
-Reply by number: yes 1 2 5, no 3, 4: use 42k
-1. <What happened, when, how we know>.
-   We will write: <system>, <record>, <field>, "<before>" to "<after>".
-   Yes or no?  <block id> · day <n> · <seat, when not the Operations Lead>
-
-## 4. Only you (<shown> of <total>. <held> held.)
-A. <The question in one or two lines. Both sources when two disagree>. <What we do with the answer>.  <id> · day <n>
-
-Held, not dropped: <n> yes-or-no, <n> only-you. Oldest has waited <n> working days. Reply "more" for the next ten.
-Still waiting on you past five working days: <n>.
-To answer: one line back. Add "min <n>" for the minutes this took.
-Audit: internal, not blocking. Sampled by auditor. ops-lead <time CT>.
-```
-
-`DIGEST_TEMPLATE.md` holds worked examples. In `SHADOW`, part 2 opens: "Shadow week. Nothing was written. These are the writes we would have made. Reply `wrong R2` for any that is wrong."
+In `SHADOW`, part 2 opens: "Shadow week. Nothing was written. These are the writes we would have made. Reply `wrong R2` for any that is wrong." A yes carried in `SHADOW` reads "recorded, not applied" beside its item until the role that owns the write is past shadow (`QUICK_ACCEPT.md` section 7).
 
 ### 4.2 The chains file: `chains\CHAINS_<date>.md`
 
@@ -110,14 +83,14 @@ Dated as the digest it answers. The person types the top. The lead writes the bo
 Item:    <digest item: 3, A, R2>
 Block:   <the recorder's block id. A bundle lists each>
 Role:    <the recorder that owns the write>
-Answer:  yes | no | yes changed | later | undo | wrong
+Answer:  yes | no | yes changed | later | why | always | stop | undo | wrong
 Change:  <the correction in the person's words | none>
 By:      <seat title>
 Source:  typed in this file | transcribed from <evidence id>, <time CT | cannot be established>
 Applied: pending | <the recorder's log line>
 ```
 
-**Reply grammar.** `yes 1 2 5`, `yes 1-4`, `no 3`, `later 6`, `4: use 42k` (yes, with that change), `A: bill it this week`, `undo R3`, `wrong R2` (shadow), `more`, `pull H3`, `resume`, `min 6`. Anything else is copied, not carried, and shown next morning as "could not read this answer".
+**Reply grammar.** The reply words table in `QUICK_ACCEPT.md` section 5 governs: `yes A`, `yes 1 3 5`, `no 2`, `later 4`, `why 6`, `always 3`, `stop <key>`. The digest adds `yes 1-4`, `4: use 42k` (yes, with that change), `A: bill it this week` (a part 4 answer), `undo R3`, `wrong R2` (shadow), `more`, `pull H3`, `resume`, `min 6`. Anything else is copied, not carried, and shown next morning as "could not read this answer".
 
 **Channels.** The typed file. A reply in the session that built the digest. A message the seat holder sends to themself, subject starting `OPS` and the digest date. Nothing else counts.
 
@@ -147,6 +120,7 @@ Applied: pending | <the recorder's log line>
 |---|---|---|---|
 | Digest, chains file, start lines, run log, closure report, pause notice | `_SHARED\OPS\` | A1 | None. Own files |
 | Copy a reply into `## Carried` | answers file | A1 | None. One wrong copy: the person types the file |
+| Add or remove a line of the `always` list | `OPS_REGISTRY.md` | A1, only on the Operations Lead's typed `always` or `stop` | None |
 | Rank, bundle and hold past the cap | digest | A2 `ASK`: the held list is shown, `pull` overrides | None. The rule changes on the Operations Lead's word |
 | Any system of record. Any message | all | A4 | None |
 
@@ -220,7 +194,8 @@ A single-step kind is closed on its route and counted. A chain closes when every
 3. An answer counts only from the seat named in the block's `Ask`. Others are copied, not carried.
 4. A yes and a no on one item, or an item not in that digest: not carried, shown tomorrow as unreadable.
 5. The recorder applies on its next run and logs the `ANS-` id. The lead then fills `Applied`. Still pending: a header line "an answer was not applied". The person is never asked twice.
-6. `no` closes the block until new evidence. `later` keeps it aging. `undo` and `wrong` go to the recorder and count as a reversal under that write-type key. In `SHADOW` answers are carried and nothing is applied.
+6. `no` closes the block until the evidence changes. `later` shows it once more tomorrow, then holds it. `why` shows the evidence next morning and applies nothing. `undo` and `wrong` go to the recorder and count as a reversal under that write-type key. In `SHADOW` answers are carried and nothing is applied.
+7. `always <n>`, per `QUICK_ACCEPT.md` section 6. Group A only. Carry the yes, record the write type's key in the `always` list of `OPS_REGISTRY.md` as `key | date | digest line`, and report that type in part 2 from the next run. On a Group B item: "not available for this type". `stop <key>` removes the line at once.
 
 ### 6.5 Assembling and ranking
 
@@ -229,9 +204,10 @@ A single-step kind is closed on its route and counted. A chain closes when every
 - **Part 3.** Blocks in state proposed. Cap ten per digest. Rank: (1) tied to a date inside 14 days or to money owed to the firm, (2) most open chain steps waiting on it, (3) oldest, (4) commitment before intention, (5) lower `EV-` id. Every item reads: what happened, what we will write and where, yes or no. If one word cannot answer it, it is part 4.
 - **Bundles.** Blocks of one write-type key, one recorder and one seat may be one item, up to 20 writes, A2 only. The line gives the count and the file. A recorder's own bundle stays whole.
 - **Part 4.** Held blocks, two sources that disagree, a commitment with no paper or owner, a counterparty named two ways, meetings with no note. Cap five. Money and dates first, then oldest. Mondays: the posting packet's line count and oldest line.
-- **An item appears once.** Next day it is the same item, older. It leaves on an answer, on evidence it is done, or when its recorder withdraws it with a reason. Never on age.
+- **An item appears once.** Next day it is the same item, older. Unanswered after two digests it moves to the held file, `OPS_DIGEST_<date>_held.md`, with its age. It closes on an answer, on evidence it is done, or when its recorder withdraws it with a reason. Never on age.
+- **Urgent, unanswered.** An item in `urgent\URGENT_OPEN.md` with no answer appears once, at the top of the next digest. Then it stays in that file with its age.
 - **Held** items keep their rank and are counted. `more` shows the next ten. `pull H3` moves one up.
-- **`DEFAULT`** is off for the whole team until the Operations Lead turns it on per write-type key. When on, the line carries the date the default applies: two working days after first shown.
+- **`DEFAULT`** is off by the Operations Lead's decision of 2026-12-07. Nothing is applied because time passed. `always` runs in its place (6.4).
 - `board-recorder` asks are the Technical Lead's part 3.
 
 ### 6.6 The pause rule
@@ -240,7 +216,7 @@ Age is working days since the first digest that showed the item.
 
 - More than ten items unanswered past five working days, or no answer of any kind for five working days: the team pauses.
 - Paused: no new A3 item is proposed and nothing new enters part 3. Parts 1, 2, 4 and A1 writes go on. The chains file reads `PAUSED`. Recorders hold new asks in their proposed files.
-- Line three of the digest: "PAUSED. <n> answers are older than five working days. Nothing new is being asked. Clear the oldest, or choose defaults for a write type, or a narrower team."
+- The PAUSED line in the digest header: "PAUSED. <n> answers are older than five working days. Nothing new is being asked. Clear the oldest, say `always` to a write type, or choose a narrower team."
 - It lifts the first morning the aged count is ten or fewer, or on `resume`.
 
 ## 7. Definition of done

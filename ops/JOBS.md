@@ -2,7 +2,7 @@
 
 **Every job the operations team has to get done. 273 jobs, seven domains.**
 
-Written 2026-12-07 from the eight audits in `audit/`. Read `OPS_OS.md`, `CHAINS.md` and `ROLES.md` first. The live registry and canon in OneDrive were not read for this file. Who holds each Lead is in the registry, not here. Absence from an audit is not proof a job is not done: phone, text, paper mail and other mailboxes were not read.
+Written 2026-12-07 from the eight audits in `audit/`. Read `OPS_OS.md`, `CHAINS.md` and `ROLES.md` first. The live registry and the OneDrive canon were not read. Seat holders are in the registry. Absence from an audit is not proof a job is not done: phone, text, paper mail and other mailboxes were not read.
 
 ## 1. How to read a job
 
@@ -127,7 +127,7 @@ Jobs none of the twelve roles clearly owns.
 
 | Gap | Jobs | Proposed owner |
 |---|---|---|
-| Bookkeeping judgement: bills keyed, payroll entry, reconcile, close, sales tax | J-BKS-24, J-BKS-33, J-BKS-28, J-BKS-41 | The Bookkeeper seat, vacant. `books-recorder` builds the packet |
+| Bookkeeping judgement: bills keyed, payroll entry, reconcile, close, sales tax | J-BKS-24, J-BKS-33, J-BKS-28, J-BKS-41 | The Bookkeeper seat: the Operations Lead, for the catch-up. `books-recorder` does the data entry |
 | IT and security administration | J-ADM-20, J-ADM-17, J-ADM-21, J-ADM-23 | The IT provider seat, vacant. `ops-intake` routes to it through `ops-lead` |
 | Connector and schedule health | J-ADM-19, J-OPS-32 | `ops-intake` raises `connector.stopped`, `ops-lead` lists it, Operations Lead reconnects |
 | Agreement drafting from the master | J-DOC-01, J-DOC-03 | `records-clerk` prepares, Commercial Lead sends |
@@ -146,9 +146,9 @@ Jobs none of the twelve roles clearly owns.
 
 Audits against `ROLES.md`, `CHAINS.md` and `OPS_OS.md` as they stood when this was written. Status added 2026-12-08. Detail: `REVIEW_2026-12-07.md`.
 
-1. **`auditor` is not running.** ROLES row 12 calls it existing, Monday 09:10. Audit 07 §1.3: two runs ever, dead since 2026-09-14. **Fixed in text:** ROLES row 12 and build step 12. Not restarted.
+1. **`auditor` is not running.** ROLES row 12 calls it existing, Monday 09:10. Audit 07 §1.3: two runs ever, dead since 2026-09-14. **Fixed in text.** Task created 2026-12-07, paused.
 2. **The analysts are dead as schedules.** ROLES and OPS_OS §9 have `commercial-hygiene`, `account-growth`, `commercial-lead` and `time-and-margin` reading records. Audit 07 §1.2 and §1.3: none runs. J-OPS-27, J-SAL-27, J-SAL-28, J-PRJ-22 have no running owner. **Fixed in text.** The restart is open for the Commercial Lead.
-3. **No one keeps the books.** C5, C8 and C10 handed the keying to a person no one could name. Audit 02 §2.2 found no such person. The `books-recorder` never-list leaves audit 02 §5 jobs 7, 9 and 10 and the month-end close with no owner. **Fixed:** the Bookkeeper seat, vacant. The hire is open.
+3. **No one keeps the books.** C5, C8 and C10 handed the keying to a person audit 02 §2.2 could not find. Audit 02 §5 jobs 7, 9 and 10 and the month-end close had no owner. **Decided 2026-12-07:** the Operations Lead holds the Bookkeeper seat for the catch-up. The role does the data entry.
 4. **ROLES and CHAINS disagree on what `books-recorder` writes.** ROLES: Xero, by draft. CHAINS: a posting packet, connector read-only. OPS_OS §7 lists no packet file. **Fixed:** a posting packet, named in `FORMATS.md`.
 5. **Chains assume surfaces no agent can read.** Bank feed (C9), Teams transcripts (C2, refused with 403), notetaker transcripts (0 of 75), the firm's own envelopes (C15: the connected signing account is another entity's). **Fixed:** OPS_OS §3 lists them and each step names its fallback.
 6. **RSVPs.** ROLES bars `calendar-keeper` from accepting or declining. Audit 04 §7 rank 1 counts 24 RSVPs as agent work inside its 193 minutes. The figure is overstated or the rule changes. **Decided, rule stands.** The 193 minutes are overstated. The external share cannot be established.

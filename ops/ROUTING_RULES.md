@@ -119,7 +119,7 @@ A hit is flagged `security.notice` under Top of ledger. The counterparty field c
 
 | Domain or pattern | Imitates | What happened |
 |---|---|---|
-| `sumnhydraton.com` | `sumhydration.com` | Wire fraud. Five genuine replies went to it 2026-11-19 to 2026-11-21. HubSpot auto-created two contacts and company 372540752579 on 2026-11-20, still on record on 2026-12-07 |
+| `sumnhydraton.com` | `sumhydration.com` | Wire fraud. Five genuine replies went to it 2026-11-19 to 2026-11-21. HubSpot auto-created two contacts and company 372540752579 on 2026-11-20, still on record on 2026-12-07. HubSpot records flagged and renamed 2026-12-07. Archive is a person's step. |
 | `cadenceinc.net` | `cadenceinc.com` | RFQ91027 sent under a staff name. Reported to the real company 2026-12-03 |
 | Signing notice, subject "Outstanding Remittance Advise & Inv", display name "Account Payables" | A client's accounts payable | 11 notices in the audit window. Phishing |
 | Signing notice carrying an unsolicited lender application | A lender | 19 notices in the audit window. Solicitation |

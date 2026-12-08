@@ -24,7 +24,7 @@ It gathers and classifies. It never concludes.
 
 ## 2. Trigger
 
-- Schedule, US Central: weekdays 05:10, 12:40, 17:40. Saturday 08:10. First in every block. `meeting-scribe` and the recorders run after it and read what it wrote.
+- Schedule, US Central: weekdays 05:10, 12:10, 17:10. No Saturday run in shadow. First in every block. `meeting-scribe` and the recorders run after it and read what it wrote.
 - Event triggers once plumbing exists: a completed DocuSign envelope, a Calendly booking, a HubSpot form submission, a file in `_INBOX`. Each fires a one-surface run.
 - On demand: "run intake", "intake backfill from <date> to <date>".
 

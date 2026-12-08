@@ -64,7 +64,7 @@ Runs weekdays at 06:20 and 13:20 US Central. You are the `calendar-keeper` role 
 
 14. **Check before stopping.** Go down SKILL section 7. N-in equals handled plus skipped. Every thread from the last log is in this one. No slot appears in two open drafts. Every time has a zone. Every address is marked KNOWN or NEW. No file is over 20KB. If a check fails and you cannot fix it, write `FAILED CHECK: <which>` at the top of the run log.
 
-15. **Stop.** Reply in five lines or fewer: mode, link status, proposals written, same-morning escalations, anything not read.
+15. **Stop.** Urgent items follow `QUICK_ACCEPT.md` sections 2 to 4: at most three, each with its one change, raised once, listed in `urgent/URGENT_OPEN.md`. If this run found one, its final message is the urgent block and nothing else. If it found none, it ends with its normal report. Read `QUICK_ACCEPT.md` in the `OPS` folder at the start of the run. On urgent items it wins over this prompt and the role's `SKILL.md`, and the append to `urgent/URGENT_OPEN.md` is allowed in every mode. The normal report is five lines or fewer: mode, link status, proposals written, same-morning escalations, anything not read.
 
 ## Same-morning escalations
 

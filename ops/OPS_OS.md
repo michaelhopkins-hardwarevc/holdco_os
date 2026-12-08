@@ -51,7 +51,7 @@ An evidence surface is where work shows up. A system of record is where a fact l
 | Who we know: people, companies, how we met | HubSpot | `crm-recorder` |
 | What we are selling, to whom, at what stage, next step, amount with its basis | HubSpot | `crm-recorder` |
 | What we committed to deliver, by when, who holds it, status | Monday | `board-recorder` |
-| Money owed to us, money we owe, what was paid | Xero | The Bookkeeper seat keys it. `books-recorder` prepares the posting packet and reads Xero only |
+| Money owed to us, money we owe, what was paid | Xero | The Bookkeeper seat approves, reconciles and closes. `books-recorder` prepares the posting packet and, once the write path is connected, enters drafts only |
 | Hours worked and on what | HoldCo OS | the app, not an agent |
 | Executed agreements | DocuSign for execution, OneDrive project folder for the filed copy, `CONTRACT_REGISTER.md` for the index | `records-clerk` |
 | Documents and where they live | OneDrive project tree and each `MANIFEST.md` | `records-clerk` |
@@ -129,11 +129,11 @@ So authority is set per write type, by one question: **can this be put back from
 - A1 is written, then listed in the digest under **Recorded for you**. No answer needed.
 - A2 runs in one of two modes, set per write type in `OPS_REGISTRY.md`:
   - `ASK`: proposed, applied only on a yes. The cautious setting and the one the existing doctrine implies.
-  - `DEFAULT`: proposed with a stated default, applied after two working days unless someone says no. Nothing waits on a person forever.
+  - `DEFAULT`: proposed with a stated default, applied after two working days unless someone says no. Off. See below.
 - A3 is always `ASK`, and the ask goes to **whoever owns the record**, not to one person: board changes to the Technical Lead, anything a prospect sees to the Commercial Lead, client status to the Engagement Lead, everything else to the Operations Lead.
 - A4 is refused and, where it matters, named in the digest as a thing only a person can do.
 
-**A2 starts in `ASK` for every write type.** Moving a write type to `DEFAULT` is a decision of record, because the standing rule today is that no agent fixes a record without approval. The recommendation in this design is to move A2 to `DEFAULT` once a write type has ten working days at 95 percent accepted unchanged. That recommendation is not in force until the Operations Lead says so, and the registry carries which mode each write type is in.
+**A2 starts in `ASK` for every write type.** `DEFAULT` mode is off by the Operations Lead's decision of 2026-12-07. Nothing is applied because time passed. `QUICK_ACCEPT.md` is the interim process: an urgent lane that reaches the Operations Lead the run an item is found, a daily reply with Group A and Group B, and `always` per write type. That file governs it. The registry carries the mode of each write type and the `always` list.
 
 **Rules of the ladder.**
 
@@ -158,7 +158,7 @@ Approvals scattered across agents' chat summaries do not get answered. The team 
 
 1. **Dated and at risk.** Anything with a deadline inside 14 days, a penalty, a lapse, or money that failed to move. First because it is the only part where silence costs something. Never capped, never summarised away.
 2. **Recorded for you.** What the team wrote yesterday, one line each, grouped by system, each with its undo reference. No action. Under a minute.
-3. **Yes or no.** Proposals awaiting an answer, each one line with the evidence, the record, the change and the default. Answered by number: `yes 1-9, no 4, 7: amount is 42k not 48k`. In `DEFAULT` mode each line carries the date its default applies. Capped at ten; the lead ranks and holds the rest.
+3. **Yes or no.** Proposals awaiting an answer, each one line with the evidence, the record, the change. Split into Group A and Group B and answered with the reply words of `QUICK_ACCEPT.md` section 5. Capped at ten; the lead ranks and holds the rest.
 4. **Only you.** What no agent can settle: a price with no document, two sources that disagree, a counterparty named two ways, a commitment with no owner. Capped at five.
 
 Each named Lead receives only their own section 3 and 4 items. Where one person holds several Leads, they get one digest.
@@ -212,7 +212,7 @@ Nothing is retired tonight. Design rule 11 holds: a running task keeps running u
 | 1. Shadow | Week 1 | Intake, scribe, recorders, lead on schedule | Ledger, proposals, digest. No system of record touched |
 | 2. Act and report | Weeks 2 and 3 | Same | A1 writes go live for write types that measured clean in shadow |
 | 3. Apply on yes | Week 4 on | Same | A2 proposals applied the run after a yes |
-| 4. Act unless stopped | Per write type, on the Operations Lead's word | Same | A2 moves from `ASK` to `DEFAULT` on its measured record |
+| 4. Act unless stopped | Off by the decision of 2026-12-07 | Same | Nothing. `always` per write type runs in its place (`QUICK_ACCEPT.md` section 6) |
 
 A stage is entered by a dated line in `OPS_REGISTRY.md`, not by the calendar.
 
