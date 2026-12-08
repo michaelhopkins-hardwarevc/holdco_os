@@ -653,3 +653,32 @@ works).
   history (P-5620-L, P-5998, P-5999, P-6000); P-6031 has no Ajera record at all
   and is named per MH. The Ajera typo "Soultions" (P-6027) is corrected in the
   Xero option, because that string now reaches clients through the Reference.
+
+## Ops team design lives in `ops/` (2026-12-07)
+
+A documents-only addition. No app code, schema or dependency changed.
+
+- **What it is.** The design for an AI operations team that records what
+  happened in the business into the systems of record (HubSpot, Xero,
+  monday.com, OneDrive, Outlook calendar). Eight audits of how the work is
+  done today (`ops/audit/`), the operating model (`ops/OPS_OS.md`), the chains
+  each event sets off (`ops/CHAINS.md`), the roster (`ops/ROLES.md`), a job
+  catalog (`ops/JOBS.md`, `ops/jobs/`) and one buildable spec per role
+  (`ops/roles/<name>/`).
+- **Why it sits in this repo.** It is the same job the capture spine does
+  (`activity_event`), reached from the other side. Two pairs are held open on
+  purpose until one proves better: the agent-written event ledger against the
+  `activity_event` table, and the daily ops digest against the `/today`
+  morning read. Neither is decided here.
+- **Nothing was written to any outside system.** Every audit and every first
+  run was read-only. No scheduled task was created. Role prompts start in
+  `MODE: SHADOW`.
+- **Write authority is a ladder, not a queue.** The first draft sent every
+  proposal to one person. The audit of the existing agents showed that is the
+  pattern that already failed (observers flag, one approver never answers), so
+  proposals route to the Lead who owns the record, the digest is capped, and
+  the team pauses itself when answers stop coming.
+- **The firm's canon is the home of record for these files**, not this repo.
+  They are drafted here so they are versioned and reviewable. Copying them to
+  `_PROJECTS\_SHARED\OPS\` and updating `AGENT_REGISTRY.md` is a separate,
+  approved step.
