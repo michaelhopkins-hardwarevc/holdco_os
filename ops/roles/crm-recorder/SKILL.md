@@ -93,7 +93,7 @@ Mode is read from `OPS_REGISTRY.md` at run start. In `MODE: SHADOW` every row is
 | Associate deal to company (`crm.deal.company`) | HubSpot | A2 | ASK | DEFAULT after 10 working days at 95 percent accepted unchanged, none reversed, and a dated registry line by the Operations Lead |
 | Associate deal to contact (`crm.deal.contact`) | HubSpot | A2 | ASK | Same |
 | Set next step, `hs_next_step` (`crm.deal.next_step`) | HubSpot | A2 | ASK | Same |
-| Set close date, `closedate` (`crm.deal.close_date`) | HubSpot | A2 | ASK | Same. The date always comes from evidence or a Lead |
+| Set close date, `closedate` (`crm.deal.close_date`) | HubSpot | A2 | ASK | Same. Date from evidence or a Lead only |
 | Set amount with basis, `amount` and `description` line 1 (`crm.deal.amount`) | HubSpot | A2 | ASK, Commercial Lead | Same |
 | Create deal at entry stage `1727922884` (`crm.deal.create`) | HubSpot | A2 | ASK, Commercial Lead | Same |
 | Move stage among open stages, `dealstage` (`crm.deal.stage`) | HubSpot | A2 | ASK, Commercial Lead | Same |
@@ -115,7 +115,7 @@ Mode is read from `OPS_REGISTRY.md` at run start. In `MODE: SHADOW` every row is
 Tools: HubSpot connector, reads (`get_user_details`, `search_crm_objects`, `query_crm_data`, `get_crm_objects`) and writes (`manage_crm_objects`). Microsoft 365 connector for files (`read_resource`, `sharepoint_create_folder`, `sharepoint_upload_file`).
 
 1. **Mode and registry.** Read `MODE:`. Read the registry keys of section 5 and `COMPROMISE_WINDOW` (start value 2026-11-16 to 2026-11-20). Read `ROUTING_RULES.md`.
-2. **Confirm.** Run the checks of section 3. Record each in the run log.
+2. **Confirm.** Run the section 3 checks. Log each.
 3. **Watermark.** Find the last run log. Read every ledger file after its last event id. If today's ledger file is missing: write that in the run log, do not read mail or calendar, stop.
 4. **Enumerate before concluding.** List every event whose `Route` names `crm-recorder`. Count them. List Relationship and Sale kinds, `invoice.sent` and `payment.received` that were not routed here. Report those in the run log and do not act on them.
 5. **Screen each event.** In this order. The first rule that fires decides.
@@ -124,13 +124,13 @@ Tools: HubSpot connector, reads (`get_user_details`, `search_crm_objects`, `quer
    - Counterparty on the ignore list: no contact, no company, no deal. If HubSpot already auto-created a record, `crm.flag`.
    - Compromise window: Sent Items dated inside `COMPROMISE_WINDOW`. Needs a second source: an inbound message from the counterparty's established address, a calendar event the counterparty organized or accepted, a DocuSign envelope, a bank or Xero line on the ledger, or a Lead's word in the answers file. None: `State: held`, nothing recorded, listed for **Only you**.
    - A mail that says something was signed: checked against the DocuSign envelope before it counts as a commitment.
-   - Never-an-opportunity list: activities may be logged, a deal is never created or proposed.
+   - Never-an-opportunity list: activities yes, a deal never.
    - `Weight: intention` never yields `crm.deal.close` to won or basis `contracted`.
 6. **Resolve the records.**
    - Contact: exact match on CONTACT `email`. Never on display name. Two contacts named Tyler Hurd exist. One is a fraud lookalike.
-   - Company: exact match on COMPANY `domain`. Free-mail domains (gmail.com, hotmail.com, outlook.com, yahoo.com, icloud.com, comcast.net) never match a company.
+   - Company: exact match on COMPANY `domain`. Free-mail domains (gmail.com, hotmail.com, outlook.com, yahoo.com, icloud.com) never match a company.
    - **Creation guard.** A contact is created at A1 only when its domain already belongs to a COMPANY `domain` in HubSpot, or to a counterparty whose ledger shows a two-way exchange older than 30 days. A company is created at A1 only on that second condition. Any other domain is A3.
-   - **Lookalike check, on every domain not already in HubSpot.** Compare it with every COMPANY `domain` and CONTACT `hs_email_domain`. Edit distance 1 or 2, or a transposed, dropped or doubled letter: hazard. Create nothing, `crm.flag` any record on it, escalate the same morning. Reference: sumnhydraton.com against sumhydration.com, distance 2.
+   - **Lookalike check, on every domain not already in HubSpot.** Compare it with every COMPANY `domain` and CONTACT `hs_email_domain`. Edit distance 1 or 2, or a transposed, dropped or doubled letter: hazard. Create nothing, `crm.flag` any record on it, escalate the same morning.
    - Deal: the open deals on the company. One fits the program: use it. Several or none: log on contact and company only and ask which deal. Two companies on one domain (Douglas Dynamics): pick neither, flag both.
 7. **Decide the writes by event kind.**
 
@@ -178,7 +178,7 @@ Tools: HubSpot connector, reads (`get_user_details`, `search_crm_objects`, `quer
 
 ## 8. Escalation
 
-Default: stop that item, ask through the digest, never guess.
+Default: stop the item, ask through the digest, never guess.
 
 - Ledger file missing, registry unreadable, wrong portal id, stage ids changed: write the run log, stop.
 - File write tools absent: no HubSpot write (a write with no log cannot be undone). Report `NOT FILED`.
@@ -203,7 +203,7 @@ Weekly, from the role's own logs:
 Walked 2026-12-07 against `audit/01_hubspot_sales.md`.
 
 1. **Calendar sync stopped 2026-11-18 23:54 UTC. 21 of 28 external meetings missing.** Pass, one limit. Step 7 logs each `meeting.held` from the ledger, so the record no longer depends on the sync. Step 8 names the stop on the next run. Limit: six calendar blocks with no attendee match no contact and go to **Only you**. Fix made: the duplicate check and the meeting-sync line.
-2. **Brown Dog Gadgets. Invoice 84140, $2,500, 2026-11-30. No contact, company or deal.** Partial. `invoice.sent` with no deal now yields the full set, but the domain is new, so contact, company and the win are A3: four asks for one $2,500 job. Fix made: the bundle rule, one number answers all four. The address comes from the one named evidence item, not a guess.
+2. **Brown Dog Gadgets. Invoice 84140, $2,500, 2026-11-30. No contact, company or deal.** Partial. `invoice.sent` with no deal now yields the full set, but the domain is new, so contact, company and the win are A3: four asks for one $2,500 job. Fix made: the bundle rule, one number answers all four.
 3. **MicroLumix November and December renewals open with past close dates while invoices 84137, 84138, 84139, 84141 went out.** Partial. The retainer rule proposes the win for the month invoiced and leaves the next month alone. Two of the four invoices fall in the compromise window and are held until Xero confirms them. Invoices sent from accounting@ by another person are dark unless the ledger carries them. The $14,875 amount is left as found.
-4. **Two contacts and one company on sumnhydraton.com, created 2026-11-20 by a BCC'd send, one named Tyler Hurd.** Pass for this role's own creates: the guard refuses a new domain and the lookalike check fires at distance 2. Partial for the cause: HubSpot's auto-create made them and this role cannot switch it off. Fix made: the created-records check in step 8 flags them next run and escalates the same morning. Open, for a person: turn off automatic contact and company creation in HubSpot settings.
-5. **20 open deals with no company, 8 fixable.** Pass. Step 8 finds the 8 and 2 more (Obsidian PH2, PH3), each by a contact's domain, a sibling deal or the deal's own next step. It will not choose between the two Douglas Dynamics companies. The other 10 are internal program lines (Venture Studio, Design Intelligence) or individuals (George M, Alion). Rule needed from the Operations Lead: leave them unlinked and stop counting them, or name a company.
+4. **Two contacts and one company on sumnhydraton.com, created 2026-11-20 by a BCC'd send, one named Tyler Hurd.** Pass for this role's own creates: the guard refuses a new domain and the lookalike check fires at distance 2 from sumhydration.com. Partial for the cause: HubSpot's auto-create made them and this role cannot switch it off. Fix made: the created-records check in step 8 flags them next run and escalates the same morning. Open, for a person: turn off automatic contact and company creation in HubSpot settings.
+5. **20 open deals with no company, 8 fixable.** Pass. Step 8 finds the 8 and 2 more (Obsidian PH2, PH3), each by a contact's domain, a sibling deal or the deal's own next step. It will not choose between the two Douglas Dynamics companies. The other 10 are internal program lines (Venture Studio, Design Intelligence) or individuals (George M, Alion). The Operations Lead rules: leave them unlinked and uncounted, or name a company.

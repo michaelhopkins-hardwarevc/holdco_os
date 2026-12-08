@@ -54,10 +54,10 @@ Not in this chain: vendors, recruiters, sales pitches to the firm. Those route t
 **Trigger:** `proposal.sent`. A sent mail with a proposal, SOW, quote or estimate attached, or a DocuSign envelope carrying one. Clock: same day.
 
 1. `records-clerk` copies the sent document into the program's project folder under the naming rule and writes the manifest addendum. OneDrive. **A1.**
-2. `crm-recorder` proposes the deal stage move, the amount from the document with basis `quoted`, and the close date. HubSpot. **A2.**
+2. `crm-recorder` proposes the deal stage move to the pipeline's proposal-sent stage, the amount from the document with basis `quoted`, and the close date. HubSpot. **A2.** The stage map from event kind to the pipeline's own stage names lives in the role spec and is confirmed against HubSpot at the start of every run.
 3. `crm-recorder` logs the send as an activity and attaches the filed document link. HubSpot. **A1.**
 4. `loop-tracker` opens a loop: response owed by the counterparty, check date five working days out. **A1.**
-5. On the check date with no response: `loop-tracker` drafts a follow-up. Outlook draft. **A2**, human sends.
+5. On the check date with no response: `loop-tracker` drafts a follow-up. Outlook draft. **A3**, human sends.
 
 ## C4. They say yes without paper
 
@@ -65,7 +65,7 @@ Not in this chain: vendors, recruiters, sales pitches to the firm. Those route t
 
 1. `ops-lead` puts it in **Only you**: a commitment exists with no document. Names the figure if one was stated and where.
 2. `loop-tracker` opens a loop: paper owed by us. **A1.**
-3. `crm-recorder` proposes the stage move with basis `verbal`. HubSpot. **A2.**
+3. `crm-recorder` proposes the stage move to the pipeline's verbal-commit stage with basis `verbal`. HubSpot. **A2.**
 4. **Human:** Commercial Lead issues the paper. `scope-and-proposal` drafts on request.
 
 This chain exists because of 11 August: a price set in a meeting with no artifact.
@@ -75,7 +75,7 @@ This chain exists because of 11 August: a price set in a meeting with no artifac
 **Trigger:** `agreement.signed`. A completed DocuSign envelope, or a countersigned PDF arriving by mail or in `_INBOX`. Weight `commitment`. Clock: one working day.
 
 1. `records-clerk` files the executed copy in the program folder, writes the manifest addendum, and adds the row to `CONTRACT_REGISTER.md`: parties, type, executed date, term, renewal, fee, where filed. OneDrive. **A1.**
-2. `crm-recorder` proposes closed-won with amount basis `contracted`. HubSpot. **A2.** Marking won stays a human yes.
+2. `crm-recorder` asks the Commercial Lead to mark the deal closed-won with amount basis `contracted`, the filed agreement as evidence. HubSpot. **A3.** Won and lost are never applied on a default.
 3. `ops-lead` starts `engagement-kickoff` with the filed document as its proof of commitment. That role produces the engagement record, phase hour budgets, task plan and invoice schedule as drafts.
 4. `board-recorder` proposes the client workspace board and the summary item on the sprint board from the kickoff's task plan. Monday. **A2.**
 5. `books-recorder` proposes the invoice schedule: each milestone or month with amount and date. Xero draft or repeating invoice. **A2.**
@@ -165,7 +165,7 @@ Banking details go out only on a human send. No agent types an account number in
 
 1. `loop-tracker` adds the loop to `OPEN_LOOPS.md`: who owes whom, what, by when, source. **A1.** Where no date was stated it writes `no date stated` and proposes one.
 2. On the due date, for a promise we made: the digest lists it under **Yes or no** with a drafted message or the finished thing if an agent can produce it.
-3. On the check date, for a promise owed to us: `loop-tracker` drafts the nudge. Outlook draft. **A2.**
+3. On the check date, for a promise owed to us: `loop-tracker` drafts the nudge. Outlook draft. **A3**, human sends.
 4. A loop closes on evidence: the thing was sent, the answer arrived. Never on age.
 
 ## C14. A meeting needs scheduling

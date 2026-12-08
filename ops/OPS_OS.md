@@ -174,7 +174,7 @@ Everything the team writes about its own work lives in `_PROJECTS\_SHARED\OPS\`.
 | File | Writer | Contents |
 |---|---|---|
 | `ledger/EVENTS_<date>.md` | `ops-intake`, `meeting-scribe` | One block per event. See the format below |
-| `proposed/<role>_<date>.md` | each recorder | What it would write or did write, with before, after, evidence, level |
+| `proposed/<role>_<date>.md` | each recorder | What it would write or did write, with before, after, evidence, level. A role that runs twice a day adds `_pm` to the second file |
 | `runs/<role>_<date>.md` | each role | The run log: sources read with counts and read times, what was skipped and why, dark surfaces named |
 | `OPS_DIGEST_<date>.md` | `ops-lead` | The approval queue |
 | `answers/ANSWERS_<date>.md` | Michael, or `ops-lead` transcribing his reply | The yes and no |
@@ -253,6 +253,6 @@ A stage is entered by a dated line in `OPS_REGISTRY.md`, not by the calendar.
 Each role carries one metric it can be measured on and one failure that ends it.
 
 - Intake: share of real events a human later found that were on the ledger. Below 90 percent for two weeks, rebuild the sweep.
-- Recorders: share of proposals accepted unchanged, and writes reversed. One reversed A1 write demotes the write type.
+- Recorders: share of proposals accepted unchanged, and writes reversed. One reversed write at any level demotes that write type one level the same day. Three reversed writes in a month ends the role until it is rebuilt.
 - Operations Lead: closure rate, and minutes Michael spends on the digest. A digest nobody answers for five working days means the team pauses itself and says so.
 - The team: the count of things Michael recorded by hand in a week. It should fall toward zero. If it does not fall in a month, the design is wrong, not the effort.

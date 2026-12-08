@@ -45,7 +45,7 @@ What each role may do without asking, what it proposes, and what it never touche
 |---|---|---|---|
 | `ops-intake` | Writes the ledger | A routing rule for an unknown counterparty | Any system of record. Any conclusion |
 | `meeting-scribe` | Writes extracted events | Nothing | Quoting a figure from a degraded transcript. Paraphrase in quotation marks |
-| `crm-recorder` | Log an activity or note. Create a contact from a real exchange where the email domain is already a company on record. Associate an orphan deal to its evident company | A contact or company on a new domain. New deal. Stage, amount, close date, owner, next step | Closed won or lost. Merge. Delete. Any pipeline figure. Any message |
+| `crm-recorder` | Log an activity or note. Create a contact from a real exchange where the email domain is already a company on record | Associate an orphan deal to its evident company. A contact or company on a new domain. New deal. Stage, amount, close date, next step. Owner, and closed won or lost, always on a yes from the Commercial Lead | Merge. Delete. Any pipeline figure. Any message |
 | `board-recorder` | Post an update on an item | New item. Status, date, owner, timeline. New board or workspace | Delete or archive. Reassign a person without the Technical Lead. Notify a client |
 | `books-recorder` | Nothing in Xero until write access exists and is earned | Draft invoice. Draft bill. Payment match. Contact or tracking option to add | Approve, send, pay, void, reconcile, journal. Anything in payroll |
 | `records-clerk` | Copy a document into its program folder. Manifest addendum. Register row | Move or rename an original. File anything whose program is not evident | Delete. Overwrite. Edit a `MANIFEST.md` in place. Send a document out |
@@ -63,8 +63,8 @@ What each role may do without asking, what it proposes, and what it never touche
 |---|---|---|
 | `ops-intake` | Events a human later surfaced that were already on the ledger | Under 90 percent two weeks running |
 | `meeting-scribe` | Meetings with an extract inside one working day. Extract items a human corrected | Under 80 percent coverage of meetings that had a note. Any invented figure |
-| `crm-recorder` | Proposals accepted unchanged. Open deals with no company, no next step, close date in the past | Any reversed write. Counts not falling in a month |
-| `board-recorder` | Proposals accepted unchanged. Items with a past date and not done | Any reversed write. Technical Lead says the board got noisier |
+| `crm-recorder` | Proposals accepted unchanged. Open deals with no company, no next step, close date in the past | Counts not falling in a month. A reversed write demotes that write type one level the same day; three in a month ends the role |
+| `board-recorder` | Proposals accepted unchanged. Items with a past date and not done | Technical Lead says the board got noisier. A reversed write demotes that write type one level the same day; three in a month ends the role |
 | `books-recorder` | Bills and payments seen in mail that were matched within two days. Invoice triggers caught against invoices raised late | A missed bill that drew a late notice |
 | `records-clerk` | Signed instruments filed and registered within a day. Age of oldest item in `_REVIEW` | A signed contract found unfiled by anyone else |
 | `calendar-keeper` | Scheduling threads closed with one drafted reply. Agreed meetings missing from the calendar | A double booking it caused |
