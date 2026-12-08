@@ -262,24 +262,24 @@ Default: stop the item, ask through the digest, never guess.
 - **File write tools absent, or a 403.** Give the digest in the session marked `NOT FILED`, carry no answers, stop. No other location.
 - **A recorder logs a reversal.** Line two names the write-type key. The recorder holds that key one level down from its next run. `ops-architect` gets a start line.
 
-**Same morning, part 1, never held:** a failed payment. A tax, lender or court notice. A lookalike domain or payment instruction in any event. A `deal.verbal-yes`. A service about to be cut off. A role that missed two runs.
+**Same morning, part 1, never held:** a failed payment. A tax, lender or court notice. A lookalike domain or payment instruction in any event. A `deal.verbal-yes`. A security notice or credential reset. A service about to be cut off. A role that missed two runs.
 
 ## 9. Review cadence and metric
 
 Weekly, from the closure report.
 
-- **Closure rate.** Closed over routed. Waiting-on-a-person is shown apart from open-with-the-team: a slow answer is not a team miss.
-- **Minutes on the digest.** The `min <n>` the reader types, else "not reported". Never estimated.
+- **Closure rate.** Closed over routed. Waiting on a person is shown apart from open with the team.
+- **Minutes on the digest.** The `min <n>` the reader types, else "not reported".
 - **Aged items.** Count older than five working days.
 
-**Ends the role:** a digest unanswered five working days after the pause. Closure not rising over four weeks. Minutes over ten for a week. An answer carried that the person did not give.
+**Ends the role:** a digest unanswered five working days after the pause. Closure flat for four weeks. Minutes over ten for a week. An answer carried that the person did not give.
 
 ## 10. Verification
 
 Five failures from audit 07.
 
-1. **One yes or no question open since 2026-11-17, fifteen runs, no answer.** Here: one part 3 item for the Commercial Lead, shown once, aging. **Partial.** The lead cannot make a person answer. Fix made: the pause rule and the aged count by seat.
-2. **182 proposed decisions against 157 decided. `_REVIEW` at 460 entries, none moved out in three sweeps.** Here: ten shown, the rest held and counted, asking stops past ten aged items. **Pass.** Fix made: the bundle rule. Without it 460 filings is 46 mornings.
+1. **One yes or no question open since 2026-11-17, fifteen runs, no answer.** Here: one part 3 item for the Commercial Lead, shown once, aging. **Partial.** The lead cannot make a person answer. Fix made: the pause rule, the aged count by seat.
+2. **182 proposed decisions against 157 decided. `_REVIEW` at 460 entries, none moved out in three sweeps.** Here: ten shown, the rest held and counted. Asking stops past ten aged items. **Pass.** Fix made: the bundle rule.
 3. **An escalation "recorded, not sent", in Drafts since 2026-12-01, raised to the wrong reader.** Here: the ask goes to the seat that owns the record, and a draft awaiting a human send is an open chain step. **Pass.** Scope catch: C7 step 3 has the lead judge scope. Here the request sits beside the clause and the Engagement Lead decides.
-4. **The registry called four dead roles live. "The cadence failed twice and nobody chased it."** Here: every run due is matched to a log each morning. **Pass** for the team. **Fail** for the lead: nothing notices a digest that never appeared. Fix made: the closure report counts digests due and found, and `ops-architect` reads it.
+4. **The registry called four dead roles live. "The cadence failed twice and nobody chased it."** Here: every run due is matched to a log each morning. **Pass** for the team. **Fail** for the lead: nothing notices a missing digest. Fix made: the closure report counts digests due and found, and `ops-architect` reads it.
 5. **Morning brief and inbox triage write to chat only. Runs in 30 days: not measured.** Here: every run writes a file and a log. **Partial.** Minutes depend on the reader typing `min`. Scope catch: C14 step 3 has the lead read HubSpot. Here the prep line comes from the ledger and the loops file.

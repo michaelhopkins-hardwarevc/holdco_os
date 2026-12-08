@@ -58,7 +58,7 @@ All under `_SHARED\OPS\`. Every file under 20KB. Every file and row carries `[op
 - **`OBLIGATIONS.md`.** One row per obligation. Rows are appended; a field change edits one row. At 16KB the keeper proposes a split by entity: `OBLIGATIONS_<entity>.md`, with the main file keeping Brooks Stevens Inc.
   `| id | entity | what | class | counterparty | cadence | next due | amount | how paid | owner | source evidence | last confirmed done | status | tag |`
   - `id`: `OB-<nnn>`, never reused.
-  - `class`: payroll; payroll tax; benefits; retirement plan; insurance; licence or annual report; tax filing; lender; lease or rent; utilities; software subscription; domain; registered agent; client vendor portal; contract term.
+  - `class`: payroll; payroll tax; benefits; retirement plan; insurance; licence or annual report; tax filing; lender; lease or rent; utilities; software subscription; domain; registered agent; client vendor portal; contract term; `other: <kind>`.
   - `how paid`: auto-pay card; ACH; wire; manual; not a payment.
   - `owner`: a title, never a name.
   - `status`: current; due; at risk; late; failed payment; asserted by third party, unverified; notice unread; ended; conflict.

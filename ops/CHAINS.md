@@ -144,7 +144,7 @@ Overdue:
 **Trigger:** `obligation.notice`. A renewal, a filing reminder, an insurance request, a tax notice, a licence, a registered agent mail. Clock: one working day.
 
 1. `obligations-keeper` adds or updates the row in `OBLIGATIONS.md`: what, entity, due date, amount, owner, source. **A1.**
-2. `obligations-keeper` lists what falls due in the next 30 days in the Monday digest.
+2. `obligations-keeper` hands `ops-lead` what falls due in the next 14 days every morning, and the next 30 days each Monday.
 3. `calendar-keeper` places a hold two weeks before any date with a penalty, or on the next working day where less than two weeks remain. No attendees. **A1.**
 4. `records-clerk` files the notice. OneDrive. **A1.**
 5. Anything from a tax authority, a lender or a court goes to **Only you** the same morning and is never summarised away.
@@ -153,7 +153,7 @@ Overdue:
 
 **Trigger:** `vendor.form-request`. A client's supplier onboarding, a W-9 request, a certificate of insurance request, an ACH form. Clock: two working days.
 
-1. `records-clerk` finds the current W-9 and COI in the firm folder and prepares the reply packet. Outlook draft with attachments. **A3**, human sends. The packet never carries the banking letter. The locked payment-instructions template is owned by the Operations Lead, and a person attaches and sends it.
+1. `records-clerk` finds the current W-9 and COI in the firm folder and lists them as the reply packet. `loop-tracker` drafts the reply. **A3**, human attaches and sends. The packet never carries the banking letter. The locked payment-instructions template is owned by the Operations Lead, and a person attaches and sends it.
 2. `loop-tracker` opens a loop: we owe the form. **A1.**
 3. `obligations-keeper` records any portal login or renewal the onboarding creates. **A1.**
 
@@ -180,7 +180,7 @@ Banking details go out only on a human send. No agent types an account number in
 
 **Trigger:** `document.arrived`. An attachment that matters, or a file in `_INBOX`. Clock: per the Friday sweep for bulk, one working day for anything signed or commercial.
 
-1. `records-clerk` classifies it. A signature request or a "completed document" notice is checked against the sender's domain and the envelope in the signing account before it counts as a document: 30 of 47 such notices in the audit window were phishing. Commercial and legal documents are filed to the program folder **and** listed in the digest, replacing the `_REVIEW` holding pattern for documents whose program is evident. Where the program is not evident it goes to `_REVIEW` as today. **A1** for the copy, the original stays where it was.
+1. `records-clerk` classifies it. A signature request or a "completed document" notice is checked against the sender's domain and the envelope in the signing account before it counts as a document: 30 of 47 such notices in the audit window were phishing. Commercial and legal documents are filed to the program folder **and** listed in the digest, replacing the `_REVIEW` holding pattern for documents whose program is evident. **A1** for the copy, the original stays where it was. Where the program is not evident nothing moves and the filing is proposed. **A2.**
 2. If it is signed: C5. If it is a bill: C10. If it is a notice: C11. If it is a proposal we sent: C3.
 
 ## C16. A decision is made

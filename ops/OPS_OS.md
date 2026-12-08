@@ -135,6 +135,7 @@ So authority is set per write type, by one question: **can this be put back from
 
 **Rules of the ladder.**
 
+- A role keeps its own files (its register, its log) at every level, shadow included. The ladder governs writes to systems other people act from.
 - Backfill and the first scheduled week are A0 for everything. The role writes what it would have done and touches nothing.
 - A write type moves up one level when, over ten working days, at least 95 percent of its proposals were accepted unchanged and none was reversed. The move is a line in `OPS_REGISTRY.md` with the measurement beside it.
 - A write type moves down on the first write a human has to undo, and the cause is written down.
