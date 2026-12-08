@@ -709,3 +709,10 @@ A documents-only addition. No app code, schema or dependency changed.
 - The operator creates the remaining tasks in the app from those prompts. A task made in the app carries connectors from the start, which a task made from a cloud session cannot.
 - The digest role's scheduled prompt forbids rewriting `OPS_REGISTRY.md`. An `always` reply is recorded in the answers file and the registry line is printed for a person to apply. The registry sits close to its size limit and the connector replaces whole files.
 - `ops/WHEN_YOU_RETURN.md` is the operator's ordered list of steps.
+
+## Ops team: the presentation of the design (2026-12-08, docs only)
+
+- `ops/presentation/index.html` is a 25-slide deck of the design in one file: why it was built, what it does, when it runs, the workflows, what the first pass found, and what the operator is asked to do. It opens in any browser. `ops/presentation/deck/` holds the slide sources it is built from.
+- Every figure on a slide comes from a file under `ops/` and each chart names its source. Nothing new was measured for the deck.
+- Charts use one color for the thing the headline is about and grays for the rest, with every mark labelled. The brand blue-to-cyan ramp did not pass the palette check for telling series apart, so color carries emphasis only.
+- The deck states the current state plainly: nothing runs on a schedule yet, and no prompt has fired as a scheduled run.

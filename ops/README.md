@@ -17,6 +17,7 @@ The working copy for scheduled runs is `_PROJECTS\_SHARED\OPS\` on OneDrive. The
 | To answer the team | `QUICK_ACCEPT.md` | The interim approval process: the urgent lane, the daily reply, `always` per write type |
 | 5 minutes | `digest/OPS_DIGEST_2026-12-07.md` | The first digest. What has a clock on it, ten yes or no questions, five things only you can do |
 | 10 minutes | `brief/index.html` | The one-page brief: what the audit found, the model, the roster, the decisions |
+| 15 minutes | `presentation/index.html` | The case for the model in 25 slides: why it was built, what it does, when it runs, the workflows, the first-pass proof and the ask. Opens in any browser. Arrow keys move between slides |
 | 30 minutes | `OPS_OS.md`, then `ROLES.md` | The operating model and the roster |
 | A question about one area | `jobs/01` to `jobs/07` | Every job, one sentence each: when this happens, record that, there, so this can start |
 | What was written outside this folder | `answers/APPLIED_2026-12-07.md` | Every outside write made on the answers of 2026-12-07, with before, after and undo |
