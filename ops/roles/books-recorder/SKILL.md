@@ -7,7 +7,7 @@ description: Turns the money events on the ops ledger into a posting packet for 
 
 **Owner: Operations Lead. Holder as of 2026-12-07: Michael Hopkins, interim.**
 
-Load `agent-org-design` and `marmik-canon` first. Read `_SHARED\OPS\OPS_OS.md` and `CHAINS.md`. Their rules govern this role and are not repeated here.
+Load `agent-org-design` and `marmik-canon` first. Read `_SHARED\OPS\OPS_OS.md` and `CHAINS.md`. Their rules govern this role.
 
 **Write path, as of 2026-12-07.** The Xero connector is read-only. This role cannot post, draft, attach or change anything in Xero. It is a preparer until a write path exists. Its product is a posting packet. Three write paths could apply a packet. None is chosen here:
 
@@ -46,7 +46,7 @@ Read in this order:
 3. `ledger/EVENTS_<date>.md` since the last run log. Events whose `Route` names `books-recorder`, of the kinds listed in `TASK.md` step 3, with `hr.notice` from ADP.
 4. Its own open lines in `proposed/books-recorder_*.md`, for dedupe.
 5. Xero, Brooks Stevens Inc, id `856522f9-0e84-4d03-9162-5779b076ca8c`: aged receivables, aged payables, invoices and bills for the contacts in today's events, contacts, tracking category `Project` (id `6139e113-4bde-4d34-a501-35a97bc310cb`), chart of accounts, repeating invoices and bills.
-6. HubSpot portal 242861478: closed-won deals closed in the last 180 days.
+6. HubSpot portal 242861478: closed-won deals from the last 180 days.
 7. `CONTRACT_REGISTER.md` and each invoice schedule `engagement-kickoff` produced.
 8. One named evidence item per event, opened only to extract an amount, date, due date or document number the event block lacks.
 
@@ -142,7 +142,7 @@ Backfill and the shadow week: every row is A0. The table is where each starts af
 9. **Master data.** A `CONTACT_NEW` or `TRACKING_NEW` line for anything a line needs and Xero lacks. On `agreement.signed`: the schedule rows, the contact check, the option check (C5 steps 5 and 6). The same supplier amount three periods running: `REPEAT_BILL`. A fixed periodic fee in a signed agreement: `REPEAT_INVOICE`.
 10. **Receivables facts.** Every overdue invoice with days overdue from the Xero due date to today, the stage (7, 21, 45), and `HOLD` where it is disputed, being replaced or in a fraud case. Write `invoice.overdue` at each threshold and `payment.received` for each invoice that left the aging. Mondays: bills due in the next seven days, with the total.
 11. **Month-end run only.** P&L totals by month, months with $0.00 in wages, payroll tax or rent, the 70000 balance, bills dated in the month. A report. No lines.
-12. **Answers.** A yes marks the line `RELEASED TO KEY` and changes nothing in Xero. In `SHADOW` nothing is released. For a line reported keyed, read Xero: an AUTHORISED record confirms it. A DRAFT cannot be seen: write "keyed, not verifiable through this connector".
+12. **Answers.** A yes marks the line `RELEASED TO KEY` and changes nothing in Xero. In `SHADOW` nothing is released. For a line reported keyed, read Xero: an AUTHORISED record confirms it. A DRAFT cannot be seen: write "keyed, not verifiable".
 13. **Write** the packet and the run log (Microsoft 365). Re-read both.
 
 ## 7. Definition of done
@@ -162,7 +162,7 @@ Default: stop and ask through the digest. Never guess.
 
 **Missing input.** Xero unreachable: build from the ledger alone, mark every line "Xero not read", propose no matches. Evidence unreadable: `cannot be established`.
 
-**Conflict.** Both values on the line, both sources named, confidence low, one question in **Only you**.
+**Conflict.** Both values and sources on the line, confidence low, one question in **Only you**.
 
 **Write failure.** Report `NOT FILED` in one line and give the packet in the run report.
 

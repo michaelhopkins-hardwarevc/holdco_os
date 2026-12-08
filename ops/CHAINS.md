@@ -78,7 +78,7 @@ This chain exists because of 11 August: a price set in a meeting with no artifac
 2. `crm-recorder` asks the Commercial Lead to mark the deal closed-won with amount basis `contracted`, the filed agreement as evidence. HubSpot. **A3.** Won and lost are never applied on a default.
 3. `ops-lead` starts `engagement-kickoff` with the filed document as its proof of commitment. That role produces the engagement record, phase hour budgets, task plan and invoice schedule as drafts.
 4. `board-recorder` proposes the client workspace board and the summary item on the sprint board from the kickoff's task plan. Monday. **A2.**
-5. `books-recorder` proposes the invoice schedule: each milestone or month with amount and date. Xero draft or repeating invoice. **A2.**
+5. `books-recorder` writes the invoice schedule into its posting packet: each milestone or month with amount and date. **A1** for the packet line. Anything that becomes a draft in Xero is **A3** and is keyed by the person who keeps the books, because the connector is read-only.
 6. `books-recorder` checks the client exists as a Xero contact with billing details, and the project exists as a tracking option. Proposes what is missing. **A2.**
 7. `obligations-keeper` adds any term, renewal or notice date to `OBLIGATIONS.md`. **A1.**
 8. `calendar-keeper` proposes the kickoff meeting. **A2.**
@@ -109,7 +109,7 @@ For an NDA only: steps 1 and 7.
 
 **Trigger:** `phase.complete`, or a date on the invoice schedule arriving, or month end for time-and-materials work. Clock: two working days.
 
-1. `books-recorder` assembles the draft invoice: client, lines from the schedule or from approved hours in HoldCo OS, tracking option, reference with project number and name. Xero draft through the HoldCo OS push, which already carries the reconciliation guard. **A2.**
+1. `books-recorder` assembles the invoice as a posting packet line: client, lines from the schedule or from approved hours in HoldCo OS, tracking option, reference with project number and name. **A1** for the packet. The draft in Xero is **A3**: a manager makes it through the HoldCo OS push, which carries the reconciliation guard, or the bookkeeper keys it. Xero drafts cannot be read back through the connector, so the packet line carries its own id and the role checks the next run for an invoice with that reference before listing it again.
 2. **Human:** Commercial Lead approves and sends the invoice.
 3. `crm-recorder` logs the invoice on the deal. HubSpot. **A1.**
 4. `board-recorder` proposes the phase closed and the next phase opened. Monday. **A2.**
@@ -121,7 +121,7 @@ For an NDA only: steps 1 and 7.
 **Trigger:** `payment.received` from a remittance mail or the bank feed. `invoice.overdue` from Xero aging. Clock: one working day.
 
 Received:
-1. `books-recorder` matches the payment to the invoice and proposes the reconciliation. Xero. **A2.** Where the connector cannot write, it lists the match for the bookkeeper.
+1. `books-recorder` matches the payment to the invoice and lists the match in its posting packet for the person who reconciles. **A1** for the packet line. The role never reconciles.
 2. `loop-tracker` closes the payment loop. **A1.**
 3. `crm-recorder` logs it on the deal. HubSpot. **A1.**
 
@@ -133,11 +133,11 @@ Overdue:
 
 **Trigger:** `bill.received` from mail or `_INBOX`. `bill.due` from `OBLIGATIONS.md` or Xero. `payment.failed` from a notice. Clock: one working day, same day for a failed payment.
 
-1. `books-recorder` extracts vendor, amount, date, due date, and proposes the bill with the account code used for that vendor last time. Xero draft. **A2.**
-2. `records-clerk` files the bill PDF. OneDrive. **A1.**
+1. `books-recorder` extracts vendor, amount, date and due date from the attachment on the mail itself, and lists the bill in its posting packet with the account code used for that vendor last time. Where that code is Suspense it proposes none and asks. **A1** for the packet line. The bill in Xero is keyed by the person who keeps the books.
+2. `records-clerk` files the bill PDF on its own run, after the books run. OneDrive. **A1.** The packet line gains the filed path the next day.
 3. `books-recorder` lists bills due in the next seven days in the digest, once a week, with the total.
 4. **Human:** payment is approved and made by a person. No agent pays.
-5. A failed payment or expiring card goes straight to **Dated and at risk** the same morning, once, with the service it will cut off and the date. Repeat notices for the same bill update that one line. Nine unread notices for one invoice is the failure this step exists to end.
+5. A failed payment or expiring card is routed by `ops-intake` to `ops-lead` at whichever of its three sweeps sees it, and goes straight to **Dated and at risk**, once, with the service it will cut off and the date. Repeat notices for the same bill update that one line. Nine unread notices for one invoice is the failure this step exists to end.
 
 ## C11. An obligation notice arrives
 

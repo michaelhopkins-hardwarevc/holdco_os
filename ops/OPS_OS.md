@@ -173,7 +173,7 @@ Everything the team writes about its own work lives in `_PROJECTS\_SHARED\OPS\`.
 
 | File | Writer | Contents |
 |---|---|---|
-| `ledger/EVENTS_<date>.md` | `ops-intake`, `meeting-scribe` | One block per event. See the format below |
+| `ledger/EVENTS_<date>.md` | `ops-intake`, `meeting-scribe`. A recorder adds an event first seen in its own system, such as an invoice falling due | One block per event. See the format below |
 | `proposed/<role>_<date>.md` | each recorder | What it would write or did write, with before, after, evidence, level. A role that runs twice a day adds `_pm` to the second file |
 | `runs/<role>_<date>_<HHMM>.md` | each role | The run log: sources read with counts and read times, what was skipped and why, dark surfaces named |
 | `OPS_DIGEST_<date>.md` | `ops-lead` | The approval queue |
@@ -196,6 +196,7 @@ Entity:      <an entity as `marmik-canon` names it, or Personal, or unknown. A c
 Program:     <program or "none">
 Counterparty: <person, company>
 What:        <one line, plain>
+Amount:      <figure with currency and its basis, or none>
 Kind:        <one of the event kinds in CHAINS.md>
 Weight:      <intention | commitment>
 Route:       <recorders that should act>
