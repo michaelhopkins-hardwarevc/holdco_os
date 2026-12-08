@@ -10,6 +10,7 @@ Written 2026-12-07. This folder is the design for a team of AI roles that keeps 
 
 | If you have | Read | What it is |
 |---|---|---|
+| To decide | `DECISIONS_FOR_YOU.md` | The twelve items that wait on you, each with context, a recommendation and the risk on both sides |
 | 5 minutes | `digest/OPS_DIGEST_2026-12-07.md` | The first digest. What has a clock on it, ten yes or no questions, five things only you can do |
 | 10 minutes | `brief/index.html` | The one-page brief: what the audit found, the model, the roster, the decisions |
 | 30 minutes | `OPS_OS.md`, then `ROLES.md` | The operating model and the roster |
