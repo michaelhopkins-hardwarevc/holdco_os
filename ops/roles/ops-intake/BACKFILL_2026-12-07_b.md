@@ -369,7 +369,7 @@ Confidence:  low, inside the contaminated window. The record's existence is high
 | `payment.failed` | 1 | `promise.made` | 1 |
 | `proposal.sent` | 1 | Total | 47 |
 
-Weight: 8 commitment, 39 intention. Confidence: 25 high, 15 medium, 7 low.
+Weight: 9 commitment, 38 intention. Confidence: 25 high, 16 medium, 6 low.
 
 ## What this run did not read
 

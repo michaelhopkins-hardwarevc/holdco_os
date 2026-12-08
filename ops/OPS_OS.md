@@ -173,7 +173,7 @@ Everything the team writes about its own work lives in `_PROJECTS\_SHARED\OPS\`.
 
 | File | Writer | Contents |
 |---|---|---|
-| `ledger/EVENTS_<date>.md` | `ops-intake`, `meeting-scribe`. A recorder adds an event first seen in its own system, such as an invoice falling due | One block per event. See the format below |
+| `ledger/EVENTS_<date>_<HHMM>.md` | `ops-intake`, `meeting-scribe`. A recorder adds an event first seen in its own system | One block per event, one file per run. A reader takes every file since its own last run |
 | `proposed/<role>_<date>.md` | each recorder | What it would write or did write, with before, after, evidence, level. A role that runs twice a day adds `_pm` to the second file |
 | `runs/<role>_<date>_<HHMM>.md` | each role | The run log: sources read with counts and read times, what was skipped and why, dark surfaces named |
 | `OPS_DIGEST_<date>.md` | `ops-lead` | The approval queue |
@@ -181,7 +181,7 @@ Everything the team writes about its own work lives in `_PROJECTS\_SHARED\OPS\`.
 | `OPEN_LOOPS.md` | `loop-tracker` | Promises made, promises owed, each with a date and a state |
 | `OBLIGATIONS.md` | `obligations-keeper` | Recurring obligations with next due date and owner |
 | `CONTRACT_REGISTER.md` | `records-clerk` | One row per agreement: parties, type, executed date, where filed, term, renewal |
-| `ROUTING_RULES.md` | `ops-architect`, human approved | Counterparty to entity and program. Learned rules. What to ignore |
+| `ROUTING_RULES.md` | Seeded by `ops-intake`, kept by `ops-architect`, human approved | Counterparty to entity and program. Learned rules. What to ignore |
 | `OPS_REGISTRY.md` | whoever changes a role | Live status and the authority level of every write type |
 
 **The event block.** Fixed fields, so every recorder reads it the same way.
@@ -190,7 +190,7 @@ Everything the team writes about its own work lives in `_PROJECTS\_SHARED\OPS\`.
 ### EV-<date>-<nnn>
 Parent:      <the meeting.held event this was extracted from, or none>
 When:        <timestamp US Central, or "cannot be established">
-Surface:     <mail | calendar | teams | granola | docusign | bank | inbox | form | monday | hubspot>
+Surface:     <mail | calendar | teams | granola | docusign | calendly | bank | xero | onedrive | form | monday | hubspot>
 Evidence:    <message id, event id, note id, envelope id, or file item id>
 Entity:      <an entity as `marmik-canon` names it, or Personal, or unknown. A client or counterparty is never an entity>
 Program:     <program or "none">

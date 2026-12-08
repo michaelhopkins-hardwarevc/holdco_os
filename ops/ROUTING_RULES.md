@@ -181,4 +181,4 @@ Each needs a rule. Proposed to `ops-architect`, decided by the Operations Lead.
 | A request the firm made to a vendor or client (a quote, an assessment) | `promise.received`, confidence lowered | No kind for a request we made |
 | Registration for the firm's own event | `contact.new`, confidence low | No kind for an event registration |
 | A board edit or a CRM record change with no evidence event behind it | none. Listed as a record change | Whether record changes are events |
-| Seventeen kinds in the vocabulary | routed by role scope | No chain in `CHAINS.md` names them as a trigger |
+| Sixteen kinds in the vocabulary, listed in the `ops-intake` spec | routed by role scope | No chain in `CHAINS.md` names them as a trigger |

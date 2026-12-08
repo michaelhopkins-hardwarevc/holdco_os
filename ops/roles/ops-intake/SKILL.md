@@ -1,6 +1,6 @@
 ---
 name: ops-intake
-description: The one sweep. Enumerates every evidence surface since the last run and writes one classified event ledger that every recorder reads. Load it for the scheduled intake run or an intake backfill. Do NOT load it to record anything in HubSpot, Monday, Xero, OneDrive or the calendar, to extract what was said in a meeting, to draft a message, or to say what an event means.
+description: The one sweep. Enumerates every evidence surface since the last run and writes one classified event ledger that every recorder reads. Load it for the scheduled intake run or an intake backfill. Do NOT load it to record anything in a system of record, to extract what was said in a meeting, to draft a message, or to say what an event means.
 ---
 
 # Ops Intake
@@ -25,7 +25,7 @@ It gathers and classifies. It never concludes.
 ## 2. Trigger
 
 - Schedule, US Central: weekdays 05:10, 12:40, 17:40. Saturday 08:10. First in every block. `meeting-scribe` and the recorders run after it and read what it wrote.
-- Event triggers once plumbing exists: completed DocuSign envelope, Calendly booking, HubSpot form submission, a file landing in `_INBOX`. Each fires a one-surface run.
+- Event triggers once plumbing exists: a completed DocuSign envelope, a Calendly booking, a HubSpot form submission, a file in `_INBOX`. Each fires a one-surface run.
 - On demand: "run intake", "intake backfill from <date> to <date>".
 
 ## 3. Inputs and systems of record
@@ -55,7 +55,7 @@ Read in this order.
 
 **Which source wins.** Intake picks no winner. Where two surfaces disagree it writes both and sets `Confidence: low`. For classification only: `ROUTING_RULES.md` beats intake's own reading, an exact address beats a domain, and a display name alone is never a match.
 
-**Confirm at the start of every run (design rule 10).** The mailbox identity. Which DocuSign account is connected. HubSpot portal 242861478. Monday workspace and board counts. Calendly page status. Each is read from the source, never assumed from this page.
+**Confirm at the start of every run (design rule 10).** The mailbox identity. Which DocuSign account is connected. HubSpot portal 242861478. Monday workspace and board counts. Calendly page status. Each is read from the source.
 
 **Dark surfaces, named in every ledger and run log.** Teams channels (the connector lacks `Team.ReadBasic.All`). Teams and Granola transcripts. Phone calls and text messages. In-person and shop-floor talk. Other people's mailboxes and the shared accounting mailbox. The Brooks Stevens DocuSign account (the connected one is the Vault identity). Bank statement lines. Paper mail. Claude project chats. LinkedIn messages.
 
@@ -67,7 +67,7 @@ All files in `_SHARED\OPS\`, Markdown, under 20KB.
 
 1. Header: mode, run start and end, the window and starting watermark per surface.
 2. Counts table, one row per surface: `In | E | N | H | R | U | Status`. E carried by an event. N dropped as noise, with the count per rule name. H held as a never-content class, by class. R record changes listed for that system's recorder. U not classified, each listed. **In equals E plus N plus H plus R plus U, or the surface is PARTIAL.**
-3. `Top of ledger`: every `security.notice`, `credential.reset`, `payment.failed`, lookalike flag and same-morning item, by event id.
+3. `Top of ledger`: every same-morning item (section 8), by event id.
 4. Held counts: class, surface, count. No sender, subject or content.
 5. Unrouted: counterparties with no rule, each beside the nearest known domain.
 6. Record changes seen: system, record id, what changed, when. No comparison with mail.
@@ -87,14 +87,14 @@ Monday: <workspace count>, <board count>
 Contaminated: 2026-11-15 00:00 to 2026-11-21 23:59
 ```
 
-A surface's line advances only when its counts reconcile with U at zero. A PARTIAL or unreachable surface keeps its old line, so the next run reads the same ground again. `Read through` is the time of the last item classified, never the clock time of the run. The old file is copied to `ledger\WATERMARK_prev.md` first.
+A surface's line advances only when its counts reconcile with U at zero. A PARTIAL or unreachable surface keeps its old line, so the next run reads the same ground again. `Read through` is the time of the last item classified, never the run's clock time. The old file is copied to `WATERMARK_prev.md` first.
 
 **Artifact 3. The run log.** `runs\ops-intake_<date>.md`, one section per run: tools called with counts and read times, connectors missing, noise drops by rule with one example id each, senders dropped for the first time, routing proposals, dark surfaces.
 
 **Classification rules the block depends on.**
 
-- **Kind.** Only the vocabulary in `CHAINS.md`. Where nothing fits, the nearest kind, `Confidence: low`, and the gap named in the run log for `ops-architect`. Never a new kind.
-- **Weight.** `intention` unless the instrument itself was seen: a countersigned document, an invoice issued, a sent message of ours stating a figure and a date. A mail that says something was signed is `intention`. `deal.verbal-yes` is always `intention`.
+- **Kind.** Only the vocabulary in `CHAINS.md`. Where nothing fits: the nearest kind, `Confidence: low`, and the gap named in the run log. Never a new kind.
+- **Weight.** `intention` unless the instrument itself was seen: a countersigned document, an invoice issued, a sent message of ours stating a figure and a date. A mail that says something was signed is `intention`.
 - **Collapse.** Repeat notices on one reference are one event carrying the count, the first and last time, and the unread count.
 - **Signature requests.** A signing notice is an event only when the envelope sender is the signing service's own domain and the requesting party is a known counterparty. A request by attachment is an event only from an exact known address. Anything else is dropped under `sig-unverified` and counted.
 - **Lookalikes.** Every external domain, on mail received and sent, is compared with the known domains: one or two characters added, dropped or swapped, or the same name on another ending. A hit is never the known counterparty. `Counterparty` carries the lookalike as written and `Kind` is `security.notice`.
@@ -138,14 +138,14 @@ The tests and lists behind these four are in `ROUTING_RULES.md` sections 5 to 9.
 | Write type | System | Level at start | Promotion test |
 |---|---|---|---|
 | Ledger file | `ledger\` | A0 in backfill and the shadow week, then A1 | Ten working days, every surface reconciled, section 9 metric at 90 percent or better |
-| Watermark file, run log | `ledger\`, `runs\` | A1 | None. The role's own state |
+| Watermark file, run log | `ledger\`, `runs\` | A1 | None. Own state |
 | Contaminated-window flag on events | `ledger\` | A1, per C17 | None |
-| Routing rule for an unknown counterparty | run log, for `ops-architect` | A2, proposal only | The role never rises. The rule file has one writer |
+| Routing rule for an unknown counterparty | run log, for `ops-architect` | A2, proposal only | The role never rises. One writer owns the rule file |
 | Any system of record | all | A4 | Never |
 | Any conclusion | anywhere | A4 | Never |
 
 **Acts:** writes the ledger, the watermark and its run log. Flags lookalikes and the contaminated window.
-**Drafts for a yes:** one proposed routing rule per unknown counterparty, in the run log.
+**Drafts for a yes:** one routing rule per unknown counterparty, in the run log.
 **Never:** creates, updates, sends, drafts, moves, deletes or schedules anything in Outlook, Teams, Granola, HubSpot, Monday, Xero, DocuSign, Calendly or OneDrive outside `ledger\` and `runs\`. Marks mail read. Edits `ROUTING_RULES.md` after the seed. Invents a kind. Estimates a date. Copies a banking detail, a credential or held-class content. States that something is missing, late, wrong or quiet.
 
 ## 6. Procedure
@@ -160,11 +160,11 @@ The tests and lists behind these four are in `ROUTING_RULES.md` sections 5 to 9.
 8. **Test every external domain for a lookalike**, senders and recipients.
 9. **Apply noise rules** by name. The override list runs first: a payroll provider, registrar, lender, tax authority or client domain is never noise, nor is any message carrying declined, failed, past due, suspended or expires. A sender dropped for the first time is listed in the run log.
 10. **Classify what is left.** Entity, program and counterparty by exact address, then exact domain. Not found: `unknown`, listed under Unrouted with the nearest known domain, and one proposed rule in the run log. Then kind, weight, route from the table, confidence with its reason.
-11. **Collapse and join.** Repeat notices to one event. A meeting's invite, calendar entry, note and follow-up mail to one event with every id in `Evidence`.
+11. **Collapse and join.** Repeat notices to one event. A meeting's invite, calendar entry and note to one event with every id in `Evidence`.
 12. **Emit absences as facts, not findings.** A calendar meeting with an outside party and no note: `meeting.held`, calendar only, confidence low. A meeting agreed by mail and not on the calendar: `meeting.booked` with that stated.
 13. **Reconcile.** Fill the counts table. A surface where the sum fails, or U is above zero, is PARTIAL and its U items are listed.
 14. **Write** the ledger file, re-read it, check size and the fields of every block (file tools). Copy the watermark to `_prev`, rewrite it, re-read it. Append the run log.
-15. **Self-check** against section 7 and write the audit line. Stop. Start nothing downstream.
+15. **Self-check** against section 7. Write the audit line. Stop.
 
 ## 7. Definition of done
 
@@ -173,8 +173,7 @@ The tests and lists behind these four are in `ROUTING_RULES.md` sections 5 to 9.
 - [ ] No surface is called quiet unless its row reconciled with In at zero.
 - [ ] Every block has all twelve fields, a kind from `CHAINS.md`, and a route from the table. Personal blocks have no `What` line.
 - [ ] No held-class content, banking detail or credential appears anywhere in the file.
-- [ ] Every signing notice is an event with its domain check stated, or a counted `sig-unverified` drop.
-- [ ] Every lookalike hit and every item in the contaminated window carries its flag.
+- [ ] Every signing notice is an event with its check stated, or a counted `sig-unverified` drop. Every lookalike hit and contaminated-window item carries its flag.
 - [ ] Watermark advanced only for reconciled surfaces, re-read and confirmed. `_prev` exists.
 - [ ] Dark surfaces named. Run log written. Audit line present. File under 20KB. No em-dash. No estimated date.
 - [ ] Nothing was written outside `ledger\` and `runs\`.
@@ -183,31 +182,31 @@ The tests and lists behind these four are in `ROUTING_RULES.md` sections 5 to 9.
 
 Default: stop that surface, say so in the header, never guess. Escalation is to the Operations Lead through `Top of ledger`. Until `ops-lead` is scheduled, the same lines open the run log.
 
-- **Watermark missing or unreadable.** Write no ledger. Ask the Operations Lead for a start boundary. Never infer one from the newest ledger.
-- **A connector is missing.** Mark the surface UNREACHABLE, leave its watermark, finish the others. Two runs in a row: Top of ledger.
+- **Watermark missing or unreadable.** Write no ledger. Ask the Operations Lead for a start boundary. Never infer one.
+- **A connector is missing.** Surface UNREACHABLE, watermark left, the others finished. Two runs in a row: Top of ledger.
 - **Counts do not reconcile.** PARTIAL, U listed, watermark held.
-- **A 403 on a read that worked before.** Consent changed. Top of ledger. No fallback to another route.
-- **Same morning, always:** `payment.failed`, `security.notice`, `credential.reset`, a lookalike of a known counterparty, an `obligation.notice` from a tax authority, lender or court, a verified signature request with a date inside 14 days, any held-class count from a court or a tax authority.
+- **A 403 on a read that worked before.** Consent changed. Top of ledger. No other route to the same data.
+- **Same morning, always:** `payment.failed`, `security.notice`, `credential.reset`, a lookalike of a known counterparty, anything from a tax authority, lender or court (count only where held), a verified signature request dated inside 14 days.
 
 ## 9. Review cadence and metric
 
-Weekly, Friday, by the Operations Lead, from the role's own files.
+Weekly, Friday, by the Operations Lead, from the role's files.
 
 - **Metric.** Of the events a human surfaced that week (a correction in `answers\`, a line a Lead added to the digest), the share already on a ledger. Each miss is logged with the surface it sat on. Under 90 percent two weeks running: the sweep is rebuilt.
-- **Watch lines.** Surfaces PARTIAL or UNREACHABLE per week. Total U per week. Twenty noise drops sampled by `auditor`. One wrong drop of an override-list notice rewrites the rule the same day.
-- **Convergence.** After ten clean working days the Operations Lead chooses between this ledger and the HoldCo OS capture table as the feed.
+- **Watch lines.** Surfaces PARTIAL or UNREACHABLE per week. Total U per week. Twenty noise drops sampled by `auditor`.
+- **Convergence.** After ten clean working days the Operations Lead chooses this ledger or the HoldCo OS capture table as the feed.
 
 ## 10. Verification
 
-Six real failures walked on 2026-12-07. The backfill in `BACKFILL_2026-12-07_a.md` and `_b.md` is the live test.
+Six real failures, walked 2026-12-07. The backfill (`BACKFILL_2026-12-07_a.md`, `_b.md`) is the live test.
 
-1. **The lookalike `sumnhydraton.com`.** Five genuine replies went out to it 2026-11-19 to 2026-11-21 and HubSpot auto-created two contacts and a company from it, one under a client's name. **Pass after a fix.** The first draft tested inbound senders only. The replies were outbound, so the test now runs on Sent Items recipients too, on the address and never the display name. The backfill found the lookalike company still on record (EV-047) and a second lookalike (EV-012).
-2. **Thirty of 47 signing notices were phishing, and the genuine plan amendment sat unread.** **Partial.** The two-part domain rule drops the 30 and keeps the amendment (EV-001). It cannot confirm the envelope: the connected DocuSign account is the Vault identity and returned zero. Fix: a notice that passes and cannot be confirmed is carried at `intention`, confidence medium, never dropped. Open until the Brooks Stevens account is connected.
+1. **The lookalike `sumnhydraton.com`.** Five genuine replies went out to it 2026-11-19 to 2026-11-21 and HubSpot auto-created two contacts and a company from it, one under a client's name. **Pass after a fix.** The first draft tested inbound senders only. The replies were outbound, so the test now runs on Sent Items recipients too, on the address, never the display name. The backfill found it still on record (EV-047) and a second lookalike (EV-012).
+2. **Thirty of 47 signing notices were phishing, and the genuine plan amendment sat unread.** **Partial.** The two-part domain rule drops the 30 and keeps the amendment (EV-001). It cannot confirm the envelope: the connected DocuSign account is the Vault identity and returned zero. Fix: a notice that passes and cannot be confirmed is carried at `intention`, confidence medium, never dropped. Open until that account is connected.
 3. **The Monday false negative: eight of 33 workspaces read, the live board missed.** **Pass on design, fail in the backfill.** The spec lists every workspace and board and checks both counts before reading activity. The backfill read one board of 413. Fix: that row is PARTIAL, and a PARTIAL surface is never called quiet.
 4. **The client MSA and SOW executed by mail attachment on 2026-11-16 and never filed.** **Pass.** A signing mail by attachment from an exact known address is an event routed to `records-clerk`. The backfill caught the pattern live: an amendment received by attachment on 2026-12-07 and redlined back (EV-033, EV-039). The 2026-11-16 instrument is inside the contaminated window and stays `intention` until a second surface agrees.
 5. **Nine notices for one Microsoft invoice, six unread.** **Pass after a fix.** The first noise rule dropped every `noreply` sender. Fix: the override in step 9 runs before any noise rule, and the collapse rule makes one event with the count (EV-014).
-6. **The capture job's silent 100-item cap.** **Fail, then fixed.** The backfill hit the same failure: 311 Inbox items, 49 read one by one, 125 placed by sender count, 137 never placed. Fix: paging to exhaustion is mandatory, In must equal the source total, an oversized window is read in day chunks, and the watermark stops at the last classified item.
+6. **The capture job's silent 100-item cap.** **Fail, then fixed.** The backfill hit the same failure: 311 Inbox items, 49 read one by one, 125 placed by sender count, 137 never placed. Fix: paging to exhaustion is mandatory, In must equal the source total, an oversized window is read in day chunks.
 
-**Scope violations the walk caught.** A draft block said no invoice existed for a payment due under a settlement. That is a conclusion. It now states what the Xero read returned. A draft compared a HubSpot deal amount with a figure in mail. That comparison is `crm-recorder`'s.
+**Scope violations the walk caught.** A draft block said no invoice existed for a payment due. That is a conclusion: it now states what the Xero read returned. A draft compared a HubSpot deal amount with a figure in mail. That is `crm-recorder`'s job.
 
-**Open before scheduling.** `OPS_OS.md` section 7 and the recorder specs read `ledger\EVENTS_<date>.md`. This role writes `LEDGER_<YYYY-MM-DD>_<HHMM>.md`. The Operations Lead picks one name before any recorder is scheduled.
+**Open before scheduling.** `OPS_OS.md` section 7 and the recorder specs read `ledger\EVENTS_<date>.md`. This role writes `LEDGER_<YYYY-MM-DD>_<HHMM>.md`. The Operations Lead picks one name first.
