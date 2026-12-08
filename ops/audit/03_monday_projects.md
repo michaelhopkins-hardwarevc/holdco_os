@@ -55,7 +55,7 @@ Client program boards that exist and are dead: LeMans - Phase 0: PLAN 1841277281
 
 The rule dated 2026-12-01 (client workspace board carries task detail, sprint board carries one summary item per program) is followed by 1 program, Masen KAES. Sum Hydration, MicroLumix, Vault and Slate, Brewer, Harley-Davidson and LeMans keep their task detail on the sprint subitems board. No Sum Hydration workspace or board exists.
 
-Users: the default `users` query returned 3 users (read 17:48 CST): Michael Hopkins 17848957, Justin Gasal 17945105, Ryan.Hahn 25604021. `get_user_context` reports `active_members_count` 3. Wesley and Marc McAllister have no monday user. Board owner fields still name people who are not among the 3 active users (Jesse Weidner, Brian Hubbard, Jack Killian, Grayson Kief, Scott Moeller, "Deleted member"). Jesse Weidner is the first listed owner on the largest share of dead boards.
+Users: the default `users` query returned 3 users (read 17:48 CST): Michael Hopkins 17848957, Justin Gasal 17945105, Ryan.Hahn 25604021. `get_user_context` reports `active_members_count` 3. Wesley and Marc McAllister have no monday user. Board owner fields still name people who are not among the 3 active users (Jesse Weidner, Brian Hubbard, Jack Killian, Grayson Kief, Scott Moeller, "Deleted member"). On the 281 dead boards the first listed owner is Michael Hopkins on 137, Jesse Weidner on 99, Brian Hubbard on 16, "Deleted member" on 9, Justin Gasal on 8, Ryan.Hahn on 7, Jack Killian on 4, Grayson Kief on 1.
 
 ### 1.2 Per-workspace summary
 
@@ -543,7 +543,7 @@ Source: `get_board_info` and GraphQL column reads, 2026-12-07 17:50 to 17:52 CST
 | Task owner | people | 24 |
 | Timeline | timeline | 8 (the 8 Sum Hydration items) |
 | Estimated Effort | numbers | 7 |
-| Agile - Roadmap | link to board 8501297970 | not measured per item; the linked board's last item change is 2025-04-29 |
+| Agile - Roadmap | link to board 8501297970 | not measured per item; the linked board's last item change is 2025-04-28 |
 | Goals (Projects) | link to board 8939965830 | not measured per item; the linked board is dead |
 | Priority, Type, Tags | mirror, status, tags | not measured per item |
 

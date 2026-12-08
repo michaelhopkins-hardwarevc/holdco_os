@@ -29,8 +29,8 @@ Source: Outlook Sent Items, fully paged, 208 messages, read 17:49 CST.
 
 - 208 sent items in the window. 14 are classified as likely written by the intruder (replies inside one client payment thread, 2026-11-16 to 2026-11-20). That classification is mine and is not confirmed. Genuine sent items: about 194.
 - Sent per day (Central): Nov 16 18, Nov 17 15, Nov 18 12, Nov 19 23, Nov 20 20, Nov 21 2, Nov 22 3, Nov 23 16, Nov 24 6, Nov 25 14, Nov 26 0, Nov 27 0, Nov 28 1, Nov 29 0, Nov 30 14, Dec 1 18, Dec 2 15, Dec 3 13, Dec 4 2, Dec 5 3, Dec 6 0, Dec 7 13.
-- Working-day average: about 14 sent items. Weekend average: about 1.
-- He sends at all hours. Sent items carry Central timestamps from 05:10 to 23:45, and there are items on 3 of 6 weekend days.
+- Working-day average: about 13 sent items (199 on 15 working days). Weekend total: 9 on 6 days.
+- He sends at all hours. Of the 194 genuine sent items, 38 were sent before 07:00 or after 18:00 Central, and 21 between 20:00 and 06:00. There are sent items on 4 of 6 weekend days.
 - 73 of 208 sent items (35 percent) are calendar mechanics: scheduling replies, invites he built, and accept or cancel responses.
 - 31 of 208 sent items carry the HubSpot BCC logging address. 11 of 18 prospect and proposal emails were logged that way. 3 of 17 collections emails were.
 
@@ -83,7 +83,7 @@ One full page of 25 consecutive messages on Dec 2 was read and classified: 17 ma
 ### Rhythm that repeats
 - Daily 09:00: Morning Standup (Ryan Hahn organises). 16 occurrences in the window.
 - Tuesday and Thursday 08:30: Catch-up with Marc McAllister. 6 occurrences.
-- Thursday 16:00: Strickland + Brooks meet (Ryan Hahn organises). 3 occurrences.
+- Thursday 16:00: Strickland + Brooks meet (Ryan Hahn organises). 3 occurrences, one of them on the holiday.
 - Every second Tuesday: sprint retro (Nov 24, next Dec 8).
 - Friday: Ryan Hahn emails a timesheet (seen Dec 4 17:12 CST; a reply to one on Nov 20).
 - Friday evening or Monday: MicroLumix weekly invoice from the accounting shared mailbox, with a weekly update email. Sent Nov 16 18:12, Nov 20 18:04, Nov 30 09:48, Dec 7 12:27 CST.
@@ -143,7 +143,7 @@ Source: Outlook Inbox, sender counts and targeted reads, 17:53 to 18:00 CST. Cou
 | System notices needing a response | Calendly "page temporarily deactivated" Nov 23 19:04 CST. Network Solutions "Confirmation of DNS Change" Dec 2. OneDrive mass-delete notice Dec 1. Microsoft Entra Connect Health security notices Nov 21 (2). Apollo trial ended Dec 2. GitHub 11 (content NOT MEASURED). | Irregular. | Calendly, Network Solutions and OneDrive notices unread. |
 | Event host notifications | Luma 166 registrations for his CES breakfast, six answers each. | Daily until January. | Mostly unread. No guest list system seen. |
 | Web leads and alias mail | "New Contact Form" Nov 19, forwarded by him to Ryan Hahn. Careers@ and Admin@ aliases deliver to his inbox. | Irregular. | Forwarded by hand. |
-| Creditor and lender notices (sensitive, counted only) | LEAF thread active through Dec 7. Headway Capital 3 or more, the latest Nov 23 15:50 CST redirecting him to an outside law firm. | Irregular, escalating. | LEAF answered. Headway redirect has no visible reply. |
+| Creditor and lender notices (sensitive, counted only) | LEAF thread active through Dec 7. Headway Capital (inbound count NOT MEASURED; 3 replies from him), the latest inbound Nov 23 15:50 CST redirecting him to an outside law firm. | Irregular, escalating. | LEAF answered. Headway redirect has no visible reply. |
 | Suspicious inbound | Lookalike client domain (Nov 17 to Nov 21). "Project enquiry" from an odd domain Nov 18. Third party sending RFQs in Cadence's name, which he reported to Cadence Dec 3. Debt-relief solicitations. | Irregular. | No triage rule seen. |
 
 ---
@@ -184,7 +184,7 @@ External business meetings (20): Quanttronix scope Nov 17. Tact PD reconnect pla
 - Invite sent by the other party: about 12.
 - Scheduled by Ryan Hahn: 3 (Strickland).
 - In person with no invite: 2.
-- Back-and-forth scheduling threads: 18 threads, 28 replies from Michael, 15 counterparties. The longest are Jay Ferracane (3 threads, 6 replies), Mechanical Industries (4 replies), Quanttronix (3 replies in one day).
+- Back-and-forth scheduling threads: 18 threads, 28 replies from Michael, 15 counterparties. The longest are Jay Ferracane (3 threads, 6 replies), Mechanical Industries (3 replies), Quanttronix (3 replies in one day).
 - Calendar hygiene: 3 duplicate entry pairs (two invites for the same meeting), and recurring meetings left on Thanksgiving.
 - 13 call and task reminders sit on the calendar because there is no task system he uses for them.
 
@@ -209,7 +209,7 @@ No external party chats with him in Teams. All Teams content is internal and muc
 
 Who asks Michael for what:
 
-- Marc McAllister asks for: collection status on client payments, a position on each creditor reply, the cash model, and an immediate call. "Can you talk" requests appear at least 8 times. Michael answers with long status messages late at night or early in the morning. At least 10 of his messages are multi-topic status reports to his partner.
+- Marc McAllister asks for: collection status on client payments, a position on each creditor reply, the cash model, and an immediate call. "Can you talk" requests appear at least 8 times. Michael answers with long status messages late at night or early in the morning. About 10 of his messages are multi-topic status reports to his partner (estimate from reading, not a tagged count).
 - Justin Gasal asks for or hands over: files for vendor quotes (3 handoffs: STEP zip, bill-of-materials sheets, a PDF drawing package), a request on Nov 24 11:03 CST that Michael update overdue SUM Hydration due dates in monday.com, a decision on where to store client prototypes, and alerts about the building.
 - Ryan Hahn posts daily design and client status into the group chat, asks for calls, and reports studio conditions. Michael asks Ryan for renders, holiday dates and client expectations.
 - The group asks Michael for IT help. About 35 messages on Nov 23 and Nov 24 are Michael personally running a password and two-step sign-in rollout, hunting for firewall and backup-drive credentials, and talking staff through setup. On Dec 3 he answers login questions for the HoldCo OS time tracking app.
@@ -218,7 +218,7 @@ Recurring request classes in Teams:
 
 1. Ad hoc call scheduling ("can you talk", "tried to call").
 2. Cash and collections status for the partner.
-3. Creditor and utility decisions (sensitive, counted only: about 40 messages).
+3. Creditor and utility decisions (sensitive, counted only: about 40 messages, estimate).
 4. File handoffs that Michael then forwards to vendors by email.
 5. IT administration and support.
 6. Standup absence and lateness notices.
@@ -270,7 +270,7 @@ Items 1, 2, 7, 8 and 18 share one likely cause: accounts and cards were reset af
 | 4 | Nov 30 09:58 | Brown Dog Gadgets | Payment of invoice 84140. Xero status: NOT MEASURED. | 5 |
 | 5 | Nov 23 16:11 | Ryan Hahn (internal, Teams) | Updated Slate fender renders for an event. Ryan's Dec 1 status says work is in progress. | 9 |
 
-Approaching the threshold (4 working days, no reply): Trek, Max Vandenberg, eMoto Racing Live, all sent Dec 1. Waiting 3 working days: STS Aviation Group on the valuation view sent Dec 2 18:32 CST. Earlier in the window he waited 6 working days on STS (Nov 20 to Nov 30) and chased by hand twice.
+Approaching the threshold (4 working days, no reply): Trek, Max Vandenberg, eMoto Racing Live, all sent Dec 1. Waiting 3 working days: STS Aviation Group on the valuation view sent Dec 2 18:32 CST. Earlier in the window he waited 5 working days on STS (Nov 20 to Nov 30) and chased by hand twice.
 
 Closed and not gaps: Douglas Dynamics declined on Nov 18 (HubSpot deal should be marked accordingly). Koch issued a PO acknowledgement on Dec 3. LEAF is in daily correspondence. Thomas Hoke is same-day.
 
@@ -296,12 +296,12 @@ All minutes are estimates. "Freed" applies a rough share to the estimate: (a) en
 | 12 | Client delivery notes and status to clients | 7 sent items | 12 | 84 | Judgment | monday.com, OneDrive | (b) | 42 |
 | 13 | Other invoice sends | 3 sent items | 15 | 45 | Clerical | Xero | (b) | 36 |
 | 14 | Bills, failed payments, renewals, signature requests | 18 notices (9 Microsoft billing, 4 DocuSign, 2 Calendly, 3 other) | 2 | 36 | Clerical | Xero bills, DocuSign, a renewals register | (b) pay or sign with one tap, (c) escalate | 29 |
-| 15 | Creditor and lender correspondence | 10 sent, 3 internal | 15 | 195 | Founder judgment | Decision ledger | (c) remind, keep the ledger | 20 |
-| 16 | IT and security administration | 6 sent items, about 45 Teams messages | 20 per email | 120 or more | Technical judgment | IT runbook, decision ledger | (c). This belongs with an IT provider, not the founder or an agent. | 12 |
-| 17 | Meeting recaps and next steps | 20 external business meetings; recap from Michael found for about 6 | 10 | 200 not currently done | Clerical from a transcript | OneDrive project folder, monday.com, HubSpot | (b) | New capacity, not freed time |
-| 18 | Call and task reminders moved off the calendar | 13 calendar entries | 2 | 26 | Clerical | monday.com or HoldCo OS tasks | (a) | 23 |
+| 15 | Call and task reminders moved off the calendar | 13 calendar entries | 2 | 26 | Clerical | monday.com or HoldCo OS tasks | (a) | 23 |
+| 16 | Creditor and lender correspondence | 10 sent, 3 internal | 15 | 195 | Founder judgment | Decision ledger | (c) remind, keep the ledger | 20 |
+| 17 | IT and security administration | 6 sent items, about 45 Teams messages | 20 per email | 120 or more | Technical judgment | IT runbook, decision ledger | (c). This belongs with an IT provider, not the founder or an agent. | 12 |
+| Unranked | Meeting recaps and next steps | 20 external business meetings; a written follow-up from Michael found for about 6 (estimate) | 10 | 200 not currently done | Clerical from a transcript | OneDrive project folder, monday.com, HubSpot | (b) | New capacity, not freed time |
 
-Estimated total across rows 1 to 16 and 18: about 2,150 minutes of visible communication and administration work in 21 days, of which about 1,110 minutes could be freed. Both figures are estimates built from counted items and assumed minutes.
+Estimated total across ranks 1 to 17: about 1,950 minutes of visible communication and administration work in 21 days, of which about 1,115 minutes could be freed. Both figures are estimates built from counted items and assumed minutes.
 
 Controls the ops team needs before it takes these jobs:
 
