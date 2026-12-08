@@ -17,7 +17,7 @@ Every number in this file carries one of these tags. The tag is its source and i
 
 Windows used: "21 days" = 2026-11-16 to 2026-12-07. "30 days" = since 2026-11-07. "60 days" = since 2026-10-08. "90 days" = since 2026-09-08.
 
-A fact that changes how every row below should be read: an internal email sent on 2026-11-23 says an outside party had access to Michael's mailbox from 2026-11-15 [OL-S]. The end date of that access cannot be established (the preview was cut off). Sent Items between 2026-11-16 and 2026-11-20 contain payment-instruction messages in the Sum Hydration threads, including 5 messages addressed to a lookalike domain (sumnhydraton.com) [OL-S]. Who wrote those messages cannot be established from Sent Items.
+A fact that changes how every row below should be read: an internal email sent on 2026-11-23 says an outside party had access to Michael's mailbox from 2026-11-15 [OL-S]. The end date of that access cannot be established (the preview was cut off). Sent Items between 2026-11-16 and 2026-11-20 contain payment-instruction messages in the Sum Hydration threads, including at least 5 messages addressed to a lookalike domain (sumnhydraton.com) [OL-S]. Who wrote those messages cannot be established from Sent Items.
 
 ---
 
@@ -73,9 +73,7 @@ All rows [HS]. Open total: 60 deals, $2,566,900. The Opportunity stage is a hold
 | hs_last_sales_activity_timestamp | Returned no value for any of the 60. Whether the field is truly empty or not exposed to the connector cannot be established. NOT MEASURED | [HS] |
 | Stage | 60 of 60 filled | [HS] |
 
-For 11 of the 20 no-company deals the company already exists in HubSpot and only the link is missing: Slate (2 deals), LeTourneau Plastics, Highline Warren, Trek Bikes, Harley-Davidson (2 deals), Obsidian (2 deals), Masen, Alion [HS]. The Obsidian and Alion company records were not searched by name. For those 3 deals, company existence is NOT MEASURED.
-
-Correction to the line above: confirmed existing companies are Slate, LeTourneau Plastics, Highline Warren, Trek Bikes, Harley-Davidson and Masen (stored under the domain kochcc.com). That covers 8 of the 20 no-company deals [HS].
+For 8 of the 20 no-company deals the company record already exists in HubSpot and only the link is missing: Slate (2 deals), Harley-Davidson (2 deals), LeTourneau Plastics, Highline Warren, Trek Bikes, and Masen (stored under the domain kochcc.com) [HS]. For the other 12, company existence was not searched. NOT MEASURED.
 
 ### Freshness of the 60 open deals
 
@@ -132,8 +130,8 @@ HubSpot user 164399227 is "HubSpot connector for Claude" acting for Michael [HS]
 | Deals created since 2026-09-08 | 5. All 5 by the connector. 0 by a person in the HubSpot screen | [HS] |
 | Last deal created by hand in the HubSpot screen | August 2026 (2 that month) | [HS] |
 | Deal modifications in the last 30 days | 23: connector 14, Michael by hand 9 | [HS] |
-| Deal modifications in the last 60 days | 36: connector 20, Michael 15, user 159132007 1 | [HS] |
-| Deal modifications in the last 90 days | 48: connector 31, Michael 16, user 159132007 1 | [HS] |
+| Deal modifications in the last 60 days | 36: connector 20, Michael 15, user id 159132007 (George Konstantakis, inactive) 1 | [HS] |
+| Deal modifications in the last 90 days | 48: connector 31, Michael 16, user id 159132007 1 | [HS] |
 
 How often: in bursts, when Michael opens a session. Dated examples: 2 Harley-Davidson deals created 2026-12-01. "[GAP] Masen" created and "Masen KAES Assembly and Test" set to Closed Won at 2026-12-06 02:37 to 02:38 UTC, 3 days after the PO email of 2026-12-03 [HS] [OL-S]. Where a session ran, the record is current (Harley-Davidson next step names the week of 7 Dec). Where none ran, the record is from August.
 
@@ -162,7 +160,7 @@ Email logging is connected and works, but it is opt-in per message.
 Mechanism, as observed: when Michael turns logging on for a message, the BCC address is added, and HubSpot then logs later replies in that thread in both directions. A message sent without the BCC, in a thread never logged before, does not reach HubSpot.
 
 Side effect: the same mechanism creates contacts and companies with no human check.
-- Contacts created in the last 30 days by source: Outlook extension 14, BCC 10, form 1, by hand 0 [HS] (November and December rows; November includes dates from 2026-11-01).
+- Contacts created in November and December 2026 to date, by source: Outlook extension 14, BCC 10, form 1, by hand 0 [HS]. These are calendar-month counts from 2026-11-01, not the 30-day window.
 - Companies are auto-created from the email domain: 6 in November, 7 in December so far [HS].
 - Result: creditors and a spoofing notice are now CRM contacts and companies. LEAF (created 2026-12-07), Headway Capital (2026-11-23), Cadence (2026-12-03) [HS].
 - Result: two contacts and one company exist on the lookalike domain sumnhydraton.com, created 2026-11-20 22:45 UTC by a BCC'd send [HS]. One of them carries the name "Tyler Hurd", the same name as the real contact.
@@ -214,13 +212,13 @@ Evidence is [OL-S] for emails and [OL-C] for meetings. "What HubSpot shows" is [
 | 12/07 | Sum Hydration | Redline of Amendment #1 to the MSA sent | Sent "Re: Amendment #1 to the MSA", no BCC | Nothing. Phase 1 EVT deal ($145,000) has close date 2026-10-15, no contact, last modified 2026-09-01 | Email activity. Next step and close date on the Phase 1 deal | I |
 | 11/19 | LeMans / Parts Unlimited (Steve Weir) | Michael writes that Phase 1 is approved and asks to kick off 11/30. Steve Weir is the new owner of the program | Sent "Plow Project - PH 1 Kickoff" (logged) | Email logged. PH1 deal still Qualified To Buy, close date 2026-09-25, no contact. Steve Weir contact has 0 deals | Contact link, stage review, close date. A signed MSA or PO was not seen, so this stays I | I |
 | 12/02 | LeMans / Parts Unlimited | "Moose Plow Project - Follow Up" meeting | Calendar, organizer Steve Weir | No meeting record | Meeting activity | I |
-| 11/19 to 12/03 | Kipp Podlewski, now at Elevate Performance Group | Left Parts Unlimited. 5 meetings with Michael. Mutual NDA in place by 12/02. Agenda names a client DFM project and Vault body panels | Calendar 11/19, 11/20, 11/24, 12/03 and Sent invites. NDA thread logged | New contact auto-created 11/30. Company record has no name. Old Parts Unlimited contact still tied to the LeMans deal. 0 of 5 meetings recorded. No deal | Job-change note, meeting activities, company name. A deal only if Michael says one exists | I |
-| 11/24 | Masen / Koch (Eric Peterson, Brooks Butler) | Proposal sent: analyzer build, $5,000 fixed fee, mid-January target | Sent "Analyzer build", 11/25 05:45 UTC, no BCC at send | Deal created 12 days later as Closed Won | The proposal stage never existed in HubSpot | I |
+| 11/19 to 12/03 | Kipp Podlewski, now at Elevate Performance Group | Left Parts Unlimited. 4 meetings with Michael. Mutual NDA in place by 12/02. Agenda names a client DFM project and Vault body panels | Calendar 11/19, 11/20, 11/24, 12/03 and Sent invites. NDA thread logged | New contact auto-created 11/30. Company record has no name. Old Parts Unlimited contact still tied to the LeMans deal. 0 of 4 meetings recorded. No deal | Job-change note, meeting activities, company name. A deal only if Michael says one exists | I |
+| 11/24 | Masen / Koch (Eric Peterson, Brooks Butler) | Proposal sent: analyzer build, $5,000 fixed fee, mid-January target | Sent "Analyzer build", 11/25 05:45 UTC, no BCC at send | The deal reads Closed Won as of 2026-12-06 02:38 UTC. Whether its stage moved when the proposal went out cannot be established (stage history not read) | Email activity for the proposal | I |
 | 11/24 | Masen / Koch | "Masen / KAES project" meeting | Calendar | No meeting record | Meeting activity | I |
 | 12/03 | Masen / Koch | PO MAS-PO1952 received | Sent "Analyzer build" thanks (logged) | Closed Won entered 2026-12-06 02:38 UTC by a Claude session, $5,000 | Recorded, 3 days late | C |
 | 12/07 | Masen / Koch | Invoice 84142, $2,500 prepayment | Sent, no BCC | Nothing on the deal | Note or activity | C |
 | 11/19 | Masen / Koch | Eric asks about an EE role. Michael offers an EE firm | Sent "Storage from November 1" (thread logged) | Emails logged. No deal | Possible new opportunity. Needs Michael's call | I |
-| 11/17, 11/20, 11/30, 12/07 | MicroLumix (Chris Hickey and 2 others) | 4 weekly updates and 4 weekly invoices (84137, 84138, 84139, 84141). The 12/07 invoice is 22.0 hours at $175, $3,850 | Sent, none logged | November renewal deal still open at 80%, close date 2026-10-31. December renewal still open at 40%, close date 2026-11-30. Both have no contact | Two stage changes to Closed Won, with invoice numbers as evidence | C |
+| 11/17, 11/20, 11/30, 12/07 | MicroLumix (Chris Hickey and 2 others) | 3 weekly updates and 4 weekly invoices (84137, 84138, 84139, 84141). The 12/07 invoice is 22.0 hours at $175, $3,850 | Sent, none logged | November renewal deal still open at 80%, close date 2026-10-31. December renewal still open at 40%, close date 2026-11-30. Both have no contact | Two stage changes to Closed Won, with invoice numbers as evidence | C |
 | 12/07 | MicroLumix | Email on Ryan's visit, year end and 2027 | Sent, no BCC | Nothing. "Renewal H1 2027 (indicative)" deal, $89,250, last modified 2026-08-15 | Email activity, next step on the 2027 deal | I |
 | 11/30 | Brown Dog Gadgets (Joshua) | Invoice 84140, $2,500 fixed fee, scope complete | Sent, no BCC | No contact, no company, no deal | Contact, company, and a Closed Won deal. Paid work with no CRM trace | C |
 | 12/02 and 12/07 | Tim Calhoun, Powersports Pros | Call on 12/02. On 12/07 Michael sent engagement options for a lock product. Prospect met at SEMA and is ready to fund patent and design work | Calendar block "Tim Calhoun". Sent "Your lock idea: a few ways to start", no BCC | A nameless contact on his personal address from 2025-11-18. No company. No deal. No activity | Contact update, company, deal at Opportunity, 2 activities | I |
@@ -229,8 +227,8 @@ Evidence is [OL-S] for emails and [OL-C] for meetings. "What HubSpot shows" is [
 | 11/18 and 12/01 | Slate (Jen Foote) | November check-in email, then a meeting | Sent 11/18 (logged). Calendar 12/01 | Email logged. Meeting not. "Slate accessories sourcing support" has no company and no contact. Her last name is stored as "Fotte" | Meeting activity, links, name fix | I |
 | 11/18 | Douglas Dynamics (Matt Smith) | Sweeper decision confirmed lost. Michael notes Seth has other projects in mind | Sent "Re: Review Rotary Broom Proposal" | Sweeper deal Closed Lost 11/17. Two company records named Douglas Dynamics | No trace of the new-project signal. Duplicate company | I |
 | 11/18 | WolfStar Technologies (Tim Hunter), for Michels | Michael advises WolfStar to quote Michels directly at standard rate plus $50 per hour | Sent, no BCC | All Michels deals closed, last touched 2026-08-06 | Note. Whether this earns Brooks Stevens money cannot be established from the preview | I |
-| 11/18 to 12/07 | Jay Ferracane (Angry Bovine), Josh Kellogg (Jett Development Group) | 2 meetings, a thread of notes, then an introduction to Jett | Calendar 11/25, 12/02. Sent, 6 or more messages, only the 12/07 one logged | Both contacts and both companies were created on 2026-12-07 22:08 UTC, 3 weeks after the first exchange. No meetings | 2 meeting activities, earlier emails | I |
-| 11/25, 12/01 | Mikey Tremblay (Creative Control), Scot Hull (Hull Design) | 2 or 3 meetings, subject "Area51Unlimited" | Calendar and Sent | No contacts, no companies, nothing | Contacts, companies, activities. Nature of the talks cannot be established | I |
+| 11/18 to 12/07 | Jay Ferracane (Angry Bovine), Josh Kellogg (Jett Development Group) | 2 meetings, a thread of notes, then an introduction to Jett | Calendar 11/25, 12/02. Sent: 5 or more unlogged messages, then the 12/07 one logged | Both contacts and both companies were created on 2026-12-07 22:08 UTC, 3 weeks after the first exchange. No meetings | 2 meeting activities, earlier emails | I |
+| 11/25, 12/01 | Mikey Tremblay (Creative Control), Scot Hull (Hull Design) | 2 meetings in the window and a third accepted, subject "Area51Unlimited" | Calendar and Sent | No contacts, no companies, nothing | Contacts, companies, activities. Nature of the talks cannot be established | I |
 | 11/19 | Tact Product Development (Tom Keegan, Jon Lake) | Reconnect meeting | Calendar | Meeting recorded. Jon Lake is not a contact | Contact | I |
 | 12/01 to 12/07 | SEMA follow-ups: Max Vandenberg, eMoto Racing Live, Ford (2 people) | Follow-up emails about 4 weeks after SEMA | Sent, all logged | Contacts auto-created without names. sgilmor3@ford.com was created 12/07 while steven.gilmore@ford.com exists since 2025-11-18 with 1 deal. Whether they are the same person cannot be established | Names. Duplicate check | I |
 | 12/03 and 12/06 | Caruso Ventures (Noah, Spencer) | Open house in Boulder, then a thank-you | Calendar. Sent (logged) | Contacts auto-created without names. No meeting | Names | I |
@@ -240,9 +238,9 @@ Evidence is [OL-S] for emails and [OL-C] for meetings. "What HubSpot shows" is [
 | 12/07 | Mechanical Industries (Derek Harrington) | Supplier meeting for Vault | Calendar | No meeting. Email thread logged | Meeting activity. Supplier, not a sale | I |
 | 11/19 | Henry Adams (case.edu) | Website contact form | Sent "New Contact Form", forwarded to Ryan | No contact | Contact and inbound note | I |
 | 11/19, 11/26, 12/03 | Strickland Motor Co | Weekly meeting | Calendar | 3 meetings recorded. No deal | None. Correct. Unpaid advisory, NOT an opportunity [CTX] | n/a |
-| 8 dates | Unknown people: "Call Floyd", "Perry Evans - Coffee", "Eric", "Call Eric", "Lunch with Ryan Lewis", "Call Anthony", and 2 more | Calls and meetings held as calendar blocks with no attendee | Calendar | Cannot be matched | Cannot be established without Michael | n/a |
+| 6 dates | People not identified: "Call Floyd", "Perry Evans - Coffee", "Eric", "Call Eric", "Lunch with Ryan Lewis", "Call Anthony" | 6 calls and meetings held as calendar blocks with no attendee | Calendar | Cannot be matched | Cannot be established without Michael | n/a |
 
-Totals for the window: 28 external meeting slots, 21 not in HubSpot [OL-C] [HS]. 208 sent messages, 31 logged at send [OL-S]. 7 invoice emails (84133, 84137 to 84142) [OL-S], of which 1 has a matching deal change inside the window (Masen).
+Totals for the window: 28 external meeting slots, 21 not in HubSpot [OL-C] [HS]. 208 sent messages, 31 logged at send [OL-S]. 7 invoice emails (84133, 84137 to 84142) [OL-S]. Only the Masen one coincides with a deal change inside the window [HS].
 
 Not sales, and correctly should stay out of a deal pipeline, though several were logged: LEAF and Headway Capital (creditors), a law firm, a debt-relief solicitation, STS Aviation (corporate development), a spoofing warning to Cadence, mentoring calls.
 
@@ -255,16 +253,16 @@ Not sales, and correctly should stay out of a deal pipeline, though several were
 | 1 | Decides, message by message, whether an email is logged to HubSpot | 31 of 208 sent messages carry the BCC [OL-S] | About 1.5 logged sends per day |
 | 2 | Opens a Claude session to create or update deals | 14 connector modifications and 3 connector-created deals in 30 days [HS] | Bursts on at least 2 dates in 30 days (12/01 and the evening of 12/05 Central) |
 | 3 | Closes deals by hand in the HubSpot screen | 9 hand modifications in 30 days, including 1 Closed Won and 1 Closed Lost on 11/17 and a bulk touch on 12/03 [HS] | A few times a month |
-| 4 | Writes and sends the weekly MicroLumix update, and the invoice goes out the same day | 4 updates and 4 invoices in 21 days. At least 2 invoices were sent as accounting@brooksstevens.com and sit in his Sent Items [OL-S] | Weekly |
+| 4 | Writes and sends the weekly MicroLumix update, and the invoice goes out the same day | 3 updates and 4 invoices in 21 days. At least 2 invoices were sent as accounting@brooksstevens.com and sit in his Sent Items [OL-S] | Weekly |
 | 5 | Sends invoices | 7 invoice emails in 21 days [OL-S] | About 2 per week |
 | 6 | Creates meeting invitations himself | 15 or more Teams invitations to external people in 21 days [OL-S] [OL-C] | About 5 per week |
 | 7 | Drafts and sends proposals, SOWs, NDAs and contract redlines | Sum MSA and SOW (11/16), Quanttronix NDA (11/16), Masen proposal (11/24), Harley-Davidson proposals (11/30), Elevate NDA (11/30 to 12/02), Tim Calhoun options (12/07), Sum Amendment #1 (12/07) [OL-S] | 7 in 21 days |
 | 8 | Chases payment and purchase orders | 12 or more messages on the Sum wire, 11/16 to 11/20. "Approved? PO?" to Masen 12/02 [OL-S] | As needed. Heavy in this window |
-| 9 | Follows up trade-show contacts and plans the next show | 4 SEMA follow-ups sent 12/01 to 12/07. 5 CES event acceptances and 1 co-hosted breakfast [OL-S] | Seasonal |
+| 9 | Follows up trade-show contacts and plans the next show | 3 SEMA follow-up emails sent 12/01 to 12/07. 4 CES event acceptances and 1 co-hosted breakfast [OL-S] | Seasonal |
 | 10 | Routes inbound website enquiries | 1 form email forwarded to Ryan 11/19. 1 enquiry answered 11/18 [OL-S] | 2 in 21 days |
 | 11 | Remembers which contact changed jobs and who replaced them | Kipp Podlewski to Elevate. Steve Weir takes the plow program [OL-S] | 1 in 21 days |
 
-Nobody else writes to HubSpot. Marc McAllister and Ryan Hahn appear in no deal modification in 90 days [HS].
+No one else keeps HubSpot. Marc McAllister appears in no deal modification in 90 days, and Ryan Hahn is not a HubSpot user [HS].
 
 ---
 
