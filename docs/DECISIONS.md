@@ -2,6 +2,28 @@
 
 Short notes on non-obvious choices. Newest first.
 
+## 2026-12-03: Sign-in is Microsoft only
+
+- **Operator decision, December 3, 2026.** The spec named email and Google.
+  The team already has Brooks Stevens Microsoft 365 accounts, so the login page
+  now offers "Continue with Microsoft" and the Google button is gone. Email and
+  password stays as the fallback (it is how the first owner got in, and how
+  anyone gets in if the Microsoft secret lapses).
+- **No new dependency.** Supabase Auth has the provider built in, under the
+  name `azure`. It must be asked for the `email` scope.
+- **One tenant.** The Supabase "Azure Tenant URL" is set to the company tenant,
+  not `/common`. Combined with membership (a new user sees nothing until an
+  admin adds them to an entity), a stranger's Microsoft account gets nowhere.
+- **Existing people keep their records.** `ensureAppUser` links a first
+  sign-in to the existing `user` row by email, so a person invited by email who
+  later signs in with Microsoft lands on the same timesheet and role. This
+  holds only if their Microsoft email matches the address they were added
+  under.
+- **`xms_edov`.** Supabase recommends this optional claim so it can tell that
+  Entra has verified the email domain. The README setup includes it.
+- **The Google provider in Supabase** should be switched off in the dashboard.
+  Removing the button does not disable it.
+
 ## 2026-12-03: The database enforces the money rule (migration 0022)
 
 Operator approval, December 3, 2026: column grants plus owner-only money views
