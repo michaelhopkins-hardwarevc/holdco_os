@@ -34,11 +34,11 @@ HOLIDAYS: not set
 | Operations Lead | Michael Hopkins, interim, from 2026-12-07 | Answers the daily digest. Every role escalates here by title |
 | Bookkeeper | The Operations Lead, interim, for the catch-up. Decided 2026-12-07 | Approves each draft batch, reconciles, closes the month. `books-recorder` does the data entry, now and going forward. Until Zapier Xero is connected `ops-lead` reports the packet's line count and oldest line each Monday |
 | IT provider | Vacant | Security response, credential resets, DNS, sign-in rollout. No agent does this work |
-| Commercial Lead | Not named in `ROLES.md` | Price, and anything sent to a prospect |
-| Engagement Lead | Not named in `ROLES.md` | Client commitments, sign-off on status sent to a client |
-| Technical Lead | Not named in `ROLES.md` | Design and technical sign-off, task-level board records |
+| Commercial Lead | Michael Hopkins, interim, from 2026-12-08 | Price, and anything sent to a prospect |
+| Engagement Lead | Michael Hopkins, interim, from 2026-12-08 | Client commitments, sign-off on status sent to a client |
+| Technical Lead | Michael Hopkins, interim, from 2026-12-08 | Design and technical sign-off, task-level board records |
 
-The three Lead holders are in `_SHARED\AGENT_REGISTRY.md`, which was not read when this file was written. The Operations Lead fills the three lines. Where two seats are one person, their items arrive in one digest.
+Decided 2026-12-08 by the Operations Lead: he holds all three Lead seats until he names another person. An answer from him counts for each. Their items arrive in one digest.
 
 ## 3. Roles
 

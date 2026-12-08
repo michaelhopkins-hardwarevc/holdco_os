@@ -13,15 +13,18 @@ Where things are. Scheduled tasks: `claude.ai/code/routines`, or the Code tab of
 - [x] You answered the digest the same morning. Five answers are recorded. Five are copied and not carried: see section 8.
 - Not yet fired: `meeting-scribe` (13:10 the same day), `auditor` (Monday), the Friday closure and `ops-architect` (Friday).
 
-Five things differ from the design. Each is one edit in the task's **Edit** screen, or say the word in the design session and it is set from there.
+Four schedules differ from the design. The design session cannot change a task you created in the app, so each is yours: open the task, **Edit**, set the frequency to **Custom**, paste the line, save.
 
-| Done | Task | Is | Should be |
+| Done | Task | Is | Paste this |
 |---|---|---|---|
-| [ ] | `ops-lead Friday closure (shadow)` | Friday 17:50 | Friday 15:50. `ops-architect` reads the closure at 16:20 |
-| [ ] | `records-clerk (shadow)` | Every day 06:10 | Weekdays |
-| [ ] | `books-recorder (shadow)` | Every day 06:00 | Weekdays |
-| [ ] | `ops-lead daily digest (shadow)` | Every day 06:50 | Weekdays |
-| [ ] | `ops-intake (shadow)` | Seven connectors, no Xero | Add Xero. The sweep of 2026-12-08 could not reach it |
+| [ ] | `ops-lead Friday closure (shadow)` | Friday 17:50 | `CRON_TZ=America/Chicago 50 15 * * 5` |
+| [ ] | `records-clerk (shadow)` | Every day 06:10 | `CRON_TZ=America/Chicago 10 6 * * 1-5` |
+| [ ] | `books-recorder (shadow)` | Every day 06:00 | `CRON_TZ=America/Chicago 0 6 * * 1-5` |
+| [ ] | `ops-lead daily digest (shadow)` | Every day 06:50 | `CRON_TZ=America/Chicago 50 6 * * 1-5` |
+
+The closure matters most: `ops-architect` reads it at 16:20 on Friday. A weekend run of the other three writes a short log and stops.
+
+- [x] `ops-intake (shadow)` now holds Xero. Added by you on 2026-12-08, read back the same day: eight connectors.
 
 What the last message of a run means. `QUIET:` and counts: it worked, nothing new is urgent. A block that starts `U1.`: it worked and found something urgent, answer `yes U1`, `no U1` or `later U1` there. `NOT RUN:` or `NOT FILED:`: Microsoft 365 did not attach. Say so in the design session.
 
@@ -58,7 +61,7 @@ Search HubSpot for LOOKALIKE to find all three. An archived record sits in the r
 ## 6. The three five-minute fixes
 
 - [ ] Reactivate Calendly.
-- [ ] Put a working card on the Microsoft account.
+- [ ] Put a working card on the Microsoft account. You reported the invoice paid on 2026-12-08. Microsoft's notice of that day said the subscription was canceled: read in the admin center that it shows active.
 - [ ] Connect the Brooks Stevens DocuSign login.
 
 ---
@@ -73,7 +76,7 @@ Search HubSpot for LOOKALIKE to find all three. An archived record sits in the r
 
 The roles write "cannot be established" until these exist. Give them in the design session and they are written to `OPS_REGISTRY.md`.
 
-- [ ] Who holds the Commercial Lead, Engagement Lead and Technical Lead seats. **This one now blocks work.** Your yes to items 1, 7, 8, 9 and 10 of the 2026-12-08 digest is copied and not carried, because an answer counts only from the seat the ask names and those three seats have no holder.
+- [x] The Commercial Lead, Engagement Lead and Technical Lead seats. Decided 2026-12-08: you hold all three until you name another person. Written to `OPS_REGISTRY.md` the same day. Your yes to items 1, 7, 8, 9 and 10 of the 2026-12-08 digest is carried by the next digest run.
 - [ ] The firm's holidays for the next twelve months.
 - [ ] The keep-current start date for the books. Before it is the catch-up, after it is daily entry.
 - [ ] Whether the Technical Lead agrees to `roles\board-recorder\TECHNICAL_LEAD_AGREEMENT.md`.
