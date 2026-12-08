@@ -43,7 +43,7 @@ Read in this order.
 
 **Which source wins.** HubSpot owns the CRM fact. A ledger event that disagrees with it becomes a proposal, never a silent overwrite. A signed document beats mail, mail beats a meeting note, a note beats a calendar entry. Two evidence items that disagree: write both, decide nothing, route to **Only you**.
 
-**Confirm at the start of every run.** The portal id is 242861478. The pipeline is "Deals pipeline" with stages `1727922884` (Opportunity), `appointmentscheduled`, `qualifiedtobuy`, `presentationscheduled`, `decisionmakerboughtin`, `contractsent`, `closedwon`, `closedlost`. Owners: 80335435 and 161550831 active, 159132007 inactive. The ledger file for today exists. The file write tools are present. If any check fails, section 8.
+**Confirm at the start of every run.** The portal id is 242861478. The pipeline is "Deals pipeline" with stages `1727922884` (Opportunity), `appointmentscheduled`, `qualifiedtobuy`, `presentationscheduled`, `decisionmakerboughtin`, `contractsent`, `closedwon`, `closedlost`. Today's ledger file exists. The file write tools are present. A failed check goes to section 8.
 
 **Dark surfaces, named in every run log.** Phone calls, texts, LinkedIn, in-person talks, Claude project chats. Mailboxes the ledger does not cover. HubSpot workflows, sequences, forms and connected-app status. `hs_last_sales_activity_timestamp` (returns no value).
 
@@ -86,11 +86,11 @@ Mode is read from `OPS_REGISTRY.md` at run start. In `MODE: SHADOW` every row is
 
 | Write type (registry key) | System | Level at start | Mode at start | Promotion test |
 |---|---|---|---|---|
-| Log note or activity on an existing record (`crm.activity`) | HubSpot | A1 | Act and report | Goes live after 10 shadow working days with every sampled proposal on the right record. First undo returns it to A0 |
-| Create contact, known domain (`crm.contact.known`) | HubSpot | A1 | Act and report | Same. Guard in step 5 is not relaxed by promotion |
+| Log note or activity on an existing record (`crm.activity`) | HubSpot | A1 | Act and report | Live after 10 shadow working days with every sampled proposal on the right record. First undo returns it to A0 |
+| Create contact, known domain (`crm.contact.known`) | HubSpot | A1 | Act and report | Same. Promotion never relaxes the step 6 guard |
 | Create contact, new domain (`crm.contact.new`) | HubSpot | A3 | ASK, Operations Lead | Fixed. Does not promote |
 | Create company (`crm.company`) | HubSpot | A1 when the domain passes the guard, else A3 | Act and report, or ASK, Operations Lead | A3 branch is fixed |
-| Associate deal to company (`crm.deal.company`) | HubSpot | A2 | ASK | DEFAULT after 10 working days, 95 percent accepted unchanged, none reversed, and a dated registry line by the Operations Lead |
+| Associate deal to company (`crm.deal.company`) | HubSpot | A2 | ASK | DEFAULT after 10 working days at 95 percent accepted unchanged, none reversed, and a dated registry line by the Operations Lead |
 | Associate deal to contact (`crm.deal.contact`) | HubSpot | A2 | ASK | Same |
 | Set next step, `hs_next_step` (`crm.deal.next_step`) | HubSpot | A2 | ASK | Same |
 | Set close date, `closedate` (`crm.deal.close_date`) | HubSpot | A2 | ASK | Same. The date always comes from evidence or a Lead |
@@ -122,22 +122,22 @@ Tools: HubSpot connector, reads (`get_user_details`, `search_crm_objects`, `quer
    - `Entity: Personal` or `Family Office`: skip, counted.
    - Related company under RD-45: skip, counted.
    - Counterparty on the ignore list: no contact, no company, no deal. If HubSpot already auto-created a record, `crm.flag`.
-   - Compromise window: `Surface: mail`, Sent Items, dated inside `COMPROMISE_WINDOW`. Requires a second source: an inbound message from the counterparty's established address, a calendar event the counterparty organized or accepted, a DocuSign envelope, a bank or Xero line on the ledger, or a Lead's word in the answers file. No second source: `State: held`, nothing recorded, listed for **Only you**.
+   - Compromise window: Sent Items dated inside `COMPROMISE_WINDOW`. Needs a second source: an inbound message from the counterparty's established address, a calendar event the counterparty organized or accepted, a DocuSign envelope, a bank or Xero line on the ledger, or a Lead's word in the answers file. None: `State: held`, nothing recorded, listed for **Only you**.
    - A mail that says something was signed is checked against the DocuSign envelope before it counts as a commitment.
    - Never-an-opportunity list: activities may be logged, a deal is never created or proposed.
    - `Weight: intention` never yields `crm.deal.close` to won or basis `contracted`.
 6. **Resolve the records.**
    - Contact: exact match on CONTACT `email`. Never on display name. Two contacts named Tyler Hurd exist. One is a fraud lookalike.
    - Company: exact match on COMPANY `domain`. Free-mail domains (gmail.com, hotmail.com, outlook.com, yahoo.com, icloud.com, comcast.net) never match a company.
-   - **Creation guard.** The recorder creates a contact at A1 only when the address domain already belongs to a COMPANY `domain` in HubSpot, or to a counterparty whose ledger shows a two-way exchange older than 30 days. It creates a company at A1 only on that second condition. Any other domain is `crm.contact.new` or `crm.company` at A3.
-   - **Lookalike check, on every domain not already in HubSpot.** Compare it with every COMPANY `domain` and every CONTACT `hs_email_domain`. Edit distance 1 or 2, or a transposed, dropped or doubled letter: hazard. Create nothing, `crm.flag` any record already on it, escalate the same morning. Reference case: sumnhydraton.com against sumhydration.com, distance 2.
-   - Deal: the open deals on the company. One fits the program: use it. Several fit or none: log on contact and company only and put the deal choice in the proposal as a question. Two company records with one domain (Douglas Dynamics): pick neither, flag both.
+   - **Creation guard.** A contact is created at A1 only when its domain already belongs to a COMPANY `domain` in HubSpot, or to a counterparty whose ledger shows a two-way exchange older than 30 days. A company is created at A1 only on that second condition. Any other domain is A3.
+   - **Lookalike check, on every domain not already in HubSpot.** Compare it with every COMPANY `domain` and CONTACT `hs_email_domain`. Edit distance 1 or 2, or a transposed, dropped or doubled letter: hazard. Create nothing, `crm.flag` any record on it, escalate the same morning. Reference: sumnhydraton.com against sumhydration.com, distance 2.
+   - Deal: the open deals on the company. One fits the program: use it. Several or none: log on contact and company only and ask which deal. Two companies on one domain (Douglas Dynamics): pick neither, flag both.
 7. **Decide the writes by event kind.**
 
 | Kind | Writes |
 |---|---|
 | `contact.new`, `intro.made`, `lead.inbound` | Contact and company through the guard. `crm.activity` for the exchange. If evidently work for hire: `crm.deal.create` |
-| `meeting.held` | MEETING activity on contact, company and deal, the scribe's extract as body. Check `hs_meeting_start_time` and `hs_meeting_title` first so a synced meeting is not logged twice. `crm.deal.next_step` only from a scribe next-step event. `Evidence: calendar only`: log title, time, attendees, nothing else |
+| `meeting.held` | MEETING activity on contact, company and deal, the scribe's extract as body. Check `hs_meeting_start_time` and `hs_meeting_title` first so a synced meeting is not logged twice. `crm.deal.next_step` only from a scribe next-step event. `Evidence: calendar only`: title, time, attendees, nothing else |
 | `proposal.sent` | `crm.activity` with the filed link. `crm.deal.stage` to `presentationscheduled`. `crm.deal.amount` from the document, basis `quoted`. `crm.deal.close_date` only if the document states one |
 | `deal.verbal-yes` | `crm.deal.stage` to `decisionmakerboughtin`, basis `verbal`. Weight stays intention |
 | `agreement.sent` | `crm.deal.stage` to `contractsent` |
