@@ -1,0 +1,262 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ops Team Brief</title>
+<meta name="claude:search" content="A one-page brief on an operations team of AI agents that keeps business records current. It shows what an audit of sales, books, projects, documents and admin found, the twelve roles and how they hand work to each other, what comes off the founder's plate, and the open decisions. A dark header over a light industrial report layout with tables and a flow diagram. Also called an ops team design summary or operating model overview.">
+<style>
+/* Layout idea: one dark editorial header, then a single reading column of hairline tables and square accent cards. */
+:root{
+  --bg:#F5F6F8; --surface:#FFFFFF; --surface-alt:#F0F2F7; --border:#DDE1EA; --divider:#E4E7EF;
+  --ink:#1A1D23; --ink-soft:#3A4258; --muted:#64697A;
+  --blue:#384C85; --blue-dark:#2C3D6B; --cyan:#03CFFD; --cyan-text:#007C99; --dark:#212529;
+  --on-dark:#FFFFFF; --on-dark-subtle:#CAD2E5; --on-dark-muted:#8993B3;
+  --risk:#B3261E; --warn:#8A5A00; --ok:#1F6F43;
+  --display:"Arial Black","Arial Bold",Arial,"Helvetica Neue",sans-serif;
+  --body:Calibri,"Segoe UI",Carlito,-apple-system,BlinkMacSystemFont,Roboto,"Helvetica Neue",Arial,sans-serif;
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    color-scheme:dark;
+    --bg:#16181C; --surface:#1E2126; --surface-alt:#23272E; --border:#353B48; --divider:#2B303A;
+    --ink:#EEF0F5; --ink-soft:#CAD2E5; --muted:#9DA3B5;
+    --blue:#8FA3DB; --blue-dark:#2C3D6B; --cyan:#03CFFD; --cyan-text:#4FDDFE; --dark:#0F1114;
+    --risk:#FF8A80; --warn:#F2C26B; --ok:#7FD4A3;
+  }
+}
+:root[data-theme="dark"]{
+  color-scheme:dark;
+  --bg:#16181C; --surface:#1E2126; --surface-alt:#23272E; --border:#353B48; --divider:#2B303A;
+  --ink:#EEF0F5; --ink-soft:#CAD2E5; --muted:#9DA3B5;
+  --blue:#8FA3DB; --blue-dark:#2C3D6B; --cyan:#03CFFD; --cyan-text:#4FDDFE; --dark:#0F1114;
+  --risk:#FF8A80; --warn:#F2C26B; --ok:#7FD4A3;
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--body);font-size:17px;line-height:1.5}
+a{color:var(--cyan-text)}
+a:focus-visible,summary:focus-visible{outline:2px solid var(--cyan);outline-offset:2px}
+.wrap{max-width:1040px;margin:0 auto;padding:0 20px}
+.hero{background:linear-gradient(135deg,#212529 0%,#2A3550 55%,#384C85 100%);color:var(--on-dark);border-bottom:4px solid var(--cyan)}
+.hero .wrap{padding-top:36px;padding-bottom:36px}
+.ctx{font-size:12px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--cyan);display:flex;gap:12px;align-items:center;flex-wrap:wrap}
+.ctx b{color:var(--on-dark);font-family:var(--display);letter-spacing:.04em}
+.ctx i{display:inline-block;width:1px;height:16px;background:var(--on-dark-muted)}
+h1{font-family:var(--display);font-size:clamp(30px,6vw,54px);line-height:1.04;letter-spacing:-.02em;margin:22px 0 14px;text-wrap:balance}
+h1 span{color:var(--cyan)}
+.lede{font-style:italic;font-weight:300;color:var(--on-dark-subtle);max-width:62ch;font-size:19px;margin:0}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:20px;margin-top:30px}
+.stat{border-top:2px solid var(--cyan);padding-top:8px}
+.stat small{display:block;font-size:11px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--on-dark-muted)}
+.stat strong{font-family:var(--display);font-size:30px;letter-spacing:-.01em;font-variant-numeric:tabular-nums}
+section{padding:40px 0 8px}
+.eyebrow{display:flex;align-items:center;gap:12px;font-size:12px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--cyan-text);margin:0 0 6px}
+.eyebrow::before{content:"";width:22px;height:2px;background:var(--cyan)}
+h2{font-family:var(--display);font-size:clamp(22px,3.6vw,32px);line-height:1.1;letter-spacing:-.015em;margin:0 0 10px;text-wrap:balance}
+h3{font-size:16px;font-weight:700;margin:0 0 4px}
+p{margin:0 0 12px;max-width:68ch}
+.note{color:var(--muted);font-size:15px}
+.tbl{overflow-x:auto;border:1px solid var(--border);background:var(--surface);margin:14px 0 6px}
+table{border-collapse:collapse;width:100%;font-size:15.5px}
+th{background:var(--dark);color:#fff;text-align:left;font-size:11px;letter-spacing:.1em;text-transform:uppercase;padding:9px 12px;white-space:nowrap}
+td{padding:9px 12px;border-top:1px solid var(--divider);vertical-align:top}
+tr:nth-child(even) td{background:color-mix(in srgb,var(--surface-alt) 55%,transparent)}
+td.n,th.n{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+td code,p code,li code{font-family:ui-monospace,Consolas,monospace;font-size:.88em;background:var(--surface-alt);padding:1px 5px}
+.pill{display:inline-block;font-size:11px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;padding:2px 8px;border:1px solid currentColor;white-space:nowrap}
+.risk{color:var(--risk)} .warn{color:var(--warn)} .ok{color:var(--ok)} .mut{color:var(--muted)}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;margin:16px 0}
+.card{background:var(--surface);border:1px solid var(--border);border-top:4px solid var(--cyan);padding:16px 18px;min-width:0}
+.card .big{font-family:var(--display);font-size:26px;letter-spacing:-.01em;line-height:1.1;margin:2px 0 6px;font-variant-numeric:tabular-nums}
+.card ul{margin:6px 0 0;padding-left:18px}
+.card li{margin:3px 0}
+.card .sys{font-size:11px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--muted)}
+.flow{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:0;margin:18px 0 8px;border:1px solid var(--border);background:var(--surface)}
+.step{padding:14px 14px 16px;border-left:1px solid var(--divider);min-width:0}
+.step:first-child{border-left:0}
+.step b{display:block;font-family:var(--display);font-size:15px;margin:4px 0 6px}
+.step small{display:block;font-size:11px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--cyan-text)}
+.step p{font-size:14.5px;margin:0;color:var(--ink-soft)}
+.step.dk{background:var(--dark);color:#fff;border-top:4px solid var(--cyan)}
+.step.dk p{color:var(--on-dark-subtle)} .step.dk small{color:var(--cyan)}
+.bar{display:block;height:6px;background:var(--blue);margin-top:5px}
+.cta{background:var(--dark);color:#fff;border-top:4px solid var(--cyan);padding:22px 24px;margin:18px 0}
+.cta h3{font-family:var(--display);font-size:20px;margin-bottom:8px}
+.cta p{color:var(--on-dark-subtle)}
+.cta ol{margin:8px 0 0;padding-left:22px} .cta li{margin:6px 0;color:#fff}
+.cta li span{color:var(--on-dark-subtle)}
+ol.dec{padding-left:0;list-style:none;counter-reset:d;margin:14px 0}
+ol.dec>li{counter-increment:d;background:var(--surface);border:1px solid var(--border);border-left:4px solid var(--blue);padding:14px 18px 12px 62px;position:relative;margin-bottom:12px}
+ol.dec>li::before{content:counter(d,decimal-leading-zero);position:absolute;left:16px;top:12px;font-family:var(--display);font-size:22px;color:var(--cyan-text)}
+ol.dec p{margin:0 0 6px}
+.rec{font-size:15px;color:var(--ink-soft)} .rec b{color:var(--ink)}
+footer{border-top:1px solid var(--divider);margin-top:40px;padding:18px 0 40px;color:var(--muted);font-size:13px;display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
+@media (max-width:760px){
+  .stats{grid-template-columns:repeat(2,1fr)} .grid{grid-template-columns:1fr}
+  .flow{grid-template-columns:1fr} .step{border-left:0;border-top:1px solid var(--divider)} .step:first-child{border-top:0}
+  body{font-size:16px}
+}
+</style>
+</head>
+<body>
+
+<header class="hero"><div class="wrap">
+  <div class="ctx"><b>BROOKS STEVENS</b><i></i><span>Operations · Team design · 7 December 2026</span></div>
+  <h1>The work happens.<br>The record follows.<br><span>Nobody has to remember.</span></h1>
+  <p class="lede">An operations team of twelve agent roles that sees what happened in mail, meetings, signatures and payments, writes it into the system that owns it, and starts the next step.</p>
+  <div class="stats">
+    <div class="stat"><small>Audits run</small><strong>8</strong></div>
+    <div class="stat"><small>Roles specified</small><strong>12</strong></div>
+    <div class="stat"><small>Event chains</small><strong>17</strong></div>
+    <div class="stat"><small>Writes to any system</small><strong>0</strong></div>
+  </div>
+</div></header>
+
+<main class="wrap">
+
+<section id="at-risk">
+  <p class="eyebrow">Dated and at risk</p>
+  <h2>Nine things with a clock on them.</h2>
+  <p>The audit read your mail, calendar and systems on the evening of 7 December. These surfaced on the way. Each comes from a notice or a note the audit read. None has been checked against the vendor's own page.</p>
+  <div class="tbl"><table>
+    <thead><tr><th>When</th><th>What</th><th>What it costs</th><th>State</th></tr></thead>
+    <tbody>
+      <tr><td>Now</td><td>Microsoft 365 invoice G200597491, $155.10. Card declined three times. Six of nine notices unread.</td><td>The 6 December notice said suspension in one day. Mail and Teams run on it.</td><td><span class="pill risk">Past due</span></td></tr>
+      <tr><td>8 Dec</td><td>Check-in with Steve Weir. Scope options were promised before it.</td><td>A $34,000 deal sits open on a project that went on hold 2 December.</td><td><span class="pill warn">Owed</span></td></tr>
+      <tr><td>17 Dec</td><td>A domain cancels. Two registrar notices, both unread. Which domain cannot be established from the notice summary.</td><td>A site or mail domain lapses.</td><td><span class="pill risk">Unread</span></td></tr>
+      <tr><td>18 Dec</td><td>SUM Hydration Gate 0 review, agreed in a meeting.</td><td>Not on any calendar.</td><td><span class="pill warn">Missing</span></td></tr>
+      <tr><td>31 Dec</td><td>401(k) SECURE 2.0 plan amendment. Unsigned since 23 November. Three reminders unread.</td><td>A plan compliance deadline.</td><td><span class="pill risk">Unsigned</span></td></tr>
+      <tr><td>Since 23 Nov</td><td>Calendly page deactivated. Notice unread.</td><td>18 scheduling threads done by hand against 1 booking.</td><td><span class="pill warn">Off</span></td></tr>
+      <tr><td>Each pay date</td><td>Payroll funding arrived late on 10/30, 11/13 and 11/30.</td><td>Late pay. The processor chased by phone.</td><td><span class="pill risk">Pattern</span></td></tr>
+      <tr><td>Since 18 Nov</td><td>Freebowler replied that they still want a fixed-cost engagement. No answer visible.</td><td>A live prospect waiting 12 working days.</td><td><span class="pill warn">Unanswered</span></td></tr>
+      <tr><td>Since 20 Nov</td><td>HubSpot holds two contacts and a company on <code>sumnhydraton.com</code>, a lookalike of a client domain. One carries a real contact's name.</td><td>The next payment instruction could go to the wrong party again.</td><td><span class="pill risk">Untouched</span></td></tr>
+    </tbody>
+  </table></div>
+</section>
+
+<section id="audit">
+  <p class="eyebrow">What the audit found</p>
+  <h2>Records are written when you act. Otherwise they are not written.</h2>
+  <p>Eight read-only audits covered how each record gets made today. The pattern is the same in every system: the record exists when you personally sat down and made it, usually through an agent session, in a burst. Between bursts nothing moves.</p>
+  <div class="grid">
+    <div class="card"><div class="sys">Sales · HubSpot</div><div class="big">0 notes in 90 days</div><ul><li>All 5 deals created in 90 days were made by you in a Claude session.</li><li>60 open deals, $2,566,900: 27 past their close date, 43 with no next step.</li><li>Calendar sync stopped 18 November. 7 of 28 outside meetings reached HubSpot.</li></ul></div>
+    <div class="card"><div class="sys">Books · Xero</div><div class="big">No bill since 3 August</div><ul><li>178 bills, $465,257.40, all showing overdue.</li><li>$164,827.19 sits in Suspense. Year-to-date profit is not usable.</li><li>Nobody keeps the books. The connector here is read-only.</li></ul></div>
+    <div class="card"><div class="sys">Projects · monday.com</div><div class="big">0 of 24 on time</div><ul><li>Of 24 commitments tested, the board was right and on time for none. Lags ran 7 to 14 days.</li><li>68% of board changes in 30 days were agent writes under your login, in three bursts.</li><li>413 boards. 3 hold live project work.</li></ul></div>
+    <div class="card"><div class="sys">Meetings</div><div class="big">31 of 63 went nowhere</div><ul><li>75 meetings in 30 days. 51 have a Granola note. None has a transcript.</li><li>Of 63 outcomes traced, 24 reached the right system.</li><li>11 of 15 decisions left no trace anywhere.</li></ul></div>
+    <div class="card"><div class="sys">Documents and contracts</div><div class="big">5 of 19 programs</div><ul><li>5 of 19 programs have a signed governing agreement on file.</li><li>The review folder holds at least 569 files, the oldest 116 days old.</li><li>30 of 47 signature-notice emails were phishing.</li></ul></div>
+    <div class="card"><div class="sys">Admin and obligations</div><div class="big">No register exists</div><ul><li>15 classes of recurring obligation. No calendar, register or log for any.</li><li>8 late, failed or escalated items in 60 days.</li><li>Most of the notices are unread.</li></ul></div>
+    <div class="card"><div class="sys">Your day · mail and calendar</div><div class="big">64 inbound a day</div><ul><li>208 sent items in 21 days. 73 were scheduling.</li><li>About 1,950 minutes of visible admin and communication work. About 1,115 could come off. Both are estimates.</li><li>20 dated follow-through gaps.</li></ul></div>
+    <div class="card"><div class="sys">Automation and agents</div><div class="big">0 live workflows</div><ul><li>No Zapier workflow, no monday automation, the one HubSpot workflow is off.</li><li>3 scheduled agents are useful. 4 run and are not read. 5 have been dead since September.</li><li>The standing failure: agents flag, one person cannot answer them all.</li></ul></div>
+  </div>
+</section>
+
+<section id="model">
+  <p class="eyebrow">How it works</p>
+  <h2>Event. Record. Chain.</h2>
+  <p>Something happens. It belongs in exactly one system. Writing it there starts the next steps. Each role answers one of three questions: did it happen, is it recorded, did the next step start.</p>
+  <div class="flow">
+    <div class="step"><small>Where work shows up</small><b>Evidence</b><p>Mail, calendar, Teams, meeting notes, signature notices, bank and billing notices, files arriving.</p></div>
+    <div class="step"><small>Layer 0 and 1</small><b>Intake and scribe</b><p>One sweep reads everything and writes one dated list of events. Meetings are broken into decisions, promises and dates.</p></div>
+    <div class="step"><small>Layer 2</small><b>Seven recorders</b><p>One per system. Each takes its events and writes or proposes the record. One writer per system, so nothing is recorded twice.</p></div>
+    <div class="step"><small>Layer 3</small><b>The lead</b><p>Checks every event reached a record, starts the next step, and assembles one short daily digest.</p></div>
+    <div class="step dk"><small>The human seat</small><b>You, then a hire</b><p>Five minutes a day. Yes or no by number. Designed to hand to an assistant with a one-line edit.</p></div>
+  </div>
+
+  <h3 style="margin-top:22px">What an agent may write, and when it asks</h3>
+  <p>One question sets the level: can this be put back from the log alone?</p>
+  <div class="tbl"><table>
+    <thead><tr><th>Level</th><th>Rule</th><th>Example</th></tr></thead>
+    <tbody>
+      <tr><td><b>Observe</b></td><td>Reads. Writes only its own log.</td><td>Every role during the first week.</td></tr>
+      <tr><td><b>Act and report</b></td><td>Adds something. Changes no existing value.</td><td>A note on a deal. A signed PDF copied to its project folder. A row in a register.</td></tr>
+      <tr><td><b>Act unless stopped</b></td><td>Changes a value inside the firm. The log holds the old value.</td><td>A deal's next step or close date. A board status.</td></tr>
+      <tr><td><b>Ask</b></td><td>Leaves the firm, cannot be undone, or commits money. Goes to whoever owns that record.</td><td>Any message to a client. Marking a deal won. A draft invoice becoming real.</td></tr>
+      <tr><td><b>Never</b></td><td>Not available to any agent.</td><td>Sending. Signing. Paying. Payroll. Deleting. Setting a price. Bank details.</td></tr>
+    </tbody>
+  </table></div>
+  <p class="note">Every agent write carries a visible signature in the record, so anyone can tell an agent entry from a human one and find the line that undoes it. The digest is capped at ten yes-or-no items and five that only you can settle. If more than ten items sit unanswered past five working days, the team stops asking and says so.</p>
+</section>
+
+<section id="roster">
+  <p class="eyebrow">The roster</p>
+  <h2>Twelve roles. One human seat.</h2>
+  <div class="tbl"><table>
+    <thead><tr><th>Start</th><th>Role</th><th>What it does</th><th>Writes to</th><th>Runs</th></tr></thead>
+    <tbody>
+      <tr><td class="n">1</td><td><code>ops-intake</code></td><td>Reads every surface and writes one list of what happened.</td><td>Event ledger</td><td>3 times a day</td></tr>
+      <tr><td class="n">2</td><td><code>meeting-scribe</code></td><td>Turns each meeting into decisions, promises, figures and next steps.</td><td>Event ledger</td><td>Twice a day</td></tr>
+      <tr><td class="n">3</td><td><code>obligations-keeper</code></td><td>Keeps the register of renewals, filings, payroll dates and what falls due.</td><td>Obligations register</td><td>Daily</td></tr>
+      <tr><td class="n">4</td><td><code>loop-tracker</code></td><td>Tracks every promise made and owed, and drafts the message that closes it.</td><td>Open loops, drafts</td><td>Daily</td></tr>
+      <tr><td class="n">5</td><td><code>books-recorder</code></td><td>Puts every bill, invoice trigger and payment in front of the books.</td><td>Xero, by proposal</td><td>Daily</td></tr>
+      <tr><td class="n">6</td><td><code>crm-recorder</code></td><td>Keeps contacts, companies, deals and activity matching what happened.</td><td>HubSpot</td><td>Twice a day</td></tr>
+      <tr><td class="n">7</td><td><code>calendar-keeper</code></td><td>Gets meetings scheduled and puts deadlines on the calendar.</td><td>Outlook calendar</td><td>Twice a day</td></tr>
+      <tr><td class="n">8</td><td><code>records-clerk</code></td><td>Files every document that matters and keeps the contract register.</td><td>OneDrive</td><td>Daily</td></tr>
+      <tr><td class="n">9</td><td><code>board-recorder</code></td><td>Keeps items, statuses and dates on the project board current.</td><td>monday.com</td><td>Twice a day</td></tr>
+      <tr><td class="n">10</td><td><code>ops-lead</code></td><td>Checks closure, starts next steps, assembles the digest.</td><td>Daily digest</td><td>Daily, weekly report</td></tr>
+      <tr><td class="n">11</td><td><code>ops-architect</code></td><td>Finds work done by hand three times and proposes the next job.</td><td>Proposals</td><td>Fridays</td></tr>
+      <tr><td class="n mut">Existing</td><td><code>auditor</code></td><td>Samples the recorders' writes and grades any figure they carried.</td><td>Audit file</td><td>Mondays</td></tr>
+    </tbody>
+  </table></div>
+  <p class="note">The start order follows where the dated exposure and the largest hand work are. Each role starts only after the one before it has a clean week. Three things stay with a named lead and never move to the team: price and anything a prospect sees, client commitments, and design and technical sign-off.</p>
+</section>
+
+<section id="plate">
+  <p class="eyebrow">Off your plate</p>
+  <h2>What you do by hand today, ranked.</h2>
+  <p>From 21 days of your sent mail, calendar and Teams. Minutes are estimates built from counted items and an assumed time for each.</p>
+  <div class="tbl"><table>
+    <thead><tr><th>Job</th><th class="n">Seen</th><th class="n">Min. freed</th><th>Taken by</th><th>What stays with you</th></tr></thead>
+    <tbody>
+      <tr><td>Scheduling, invites, RSVPs</td><td class="n">73</td><td class="n">193<span class="bar" style="width:100%"></span></td><td><code>calendar-keeper</code></td><td>Saying yes to the time.</td></tr>
+      <tr><td>Prospect follow-up and HubSpot logging</td><td class="n">18</td><td class="n">162<span class="bar" style="width:84%"></span></td><td><code>loop-tracker</code>, <code>crm-recorder</code></td><td>The content and the send.</td></tr>
+      <tr><td>Collections chasing</td><td class="n">17</td><td class="n">122<span class="bar" style="width:63%"></span></td><td><code>books-recorder</code>, <code>loop-tracker</code></td><td>Terms. Payment details, always.</td></tr>
+      <tr><td>Event registrations into a guest list</td><td class="n">166</td><td class="n">75<span class="bar" style="width:39%"></span></td><td>New job, not yet owned</td><td>Nothing.</td></tr>
+      <tr><td>NDA and signature paperwork</td><td class="n">11</td><td class="n">66<span class="bar" style="width:34%"></span></td><td><code>records-clerk</code></td><td>Redlines and the signature.</td></tr>
+      <tr><td>Weekly timesheet to invoice and update</td><td class="n">4</td><td class="n">64<span class="bar" style="width:33%"></span></td><td><code>books-recorder</code></td><td>Approving the invoice.</td></tr>
+      <tr><td>Client access and onboarding</td><td class="n">8</td><td class="n">64<span class="bar" style="width:33%"></span></td><td><code>board-recorder</code></td><td>Nothing.</td></tr>
+      <tr><td>Vendor RFQ packets</td><td class="n">10</td><td class="n">60<span class="bar" style="width:31%"></span></td><td>New job, not yet owned</td><td>Choosing the vendor.</td></tr>
+      <tr><td>Daily partner brief on cash and pipeline</td><td class="n">10</td><td class="n">60<span class="bar" style="width:31%"></span></td><td><code>ops-lead</code></td><td>The decisions in it.</td></tr>
+      <tr><td>Inbox noise</td><td class="n">1,000</td><td class="n">45<span class="bar" style="width:23%"></span></td><td><code>ops-intake</code></td><td>Nothing.</td></tr>
+    </tbody>
+  </table></div>
+  <p class="note">Stays human on purpose: negotiation, price, creditor and privileged legal matters, payroll approval, design sign-off, and security response. The team reminds, tracks and files around those. It does not do them.</p>
+</section>
+
+<!--FIRSTRUN-->
+
+<section id="decisions">
+  <p class="eyebrow">Only you</p>
+  <h2>Six decisions the team cannot make.</h2>
+  <ol class="dec">
+    <li><p><b>May the team apply a change when nobody says no?</b> Today's standing rule is that no agent fixes a record without approval. The audit shows that rule is why records go stale.</p><p class="rec"><b>Recommendation:</b> keep every change on ask for the first two weeks. Then allow apply-after-two-days for one write type at a time, starting with deal next steps and board statuses, once each has ten clean days.</p></li>
+    <li><p><b>Who keeps the books?</b> No bill has been entered since August and the connector here cannot write to Xero. An agent can prepare the work. It cannot be the bookkeeper.</p><p class="rec"><b>Recommendation:</b> a fractional bookkeeper for a one-time catch-up of August to December, working from the list <code>books-recorder</code> produces each week. Decide the write path after that.</p></li>
+    <li><p><b>Start the scheduled runs?</b> Nothing is scheduled. Each role's prompt is written and starts in shadow mode, where it reports what it would have written and touches nothing.</p><p class="rec"><b>Recommendation:</b> start the first three (intake, meeting scribe, obligations) in shadow this week. They write only to their own files.</p></li>
+    <li><p><b>Remove the lookalike records from HubSpot?</b> Two contacts and a company on the fraud domain. Nothing has been touched.</p><p class="rec"><b>Recommendation:</b> yes. Mark them as fraud first so the history survives, then archive.</p></li>
+    <li><p><b>Copy the design into the firm's canon?</b> The files live in the HoldCo OS repository. The agent registry in OneDrive does not know these roles exist, and it is at its size limit.</p><p class="rec"><b>Recommendation:</b> yes, as one approved step, with a snapshot first. The registry gets a pointer to a separate ops registry.</p></li>
+    <li><p><b>Three five-minute fixes that remove more work than any agent.</b> Reactivate Calendly. Put a working card on the Microsoft account. Connect the Brooks Stevens DocuSign login, since the connected one belongs to another entity.</p><p class="rec"><b>Recommendation:</b> do these first. The first one alone cuts the largest job on the list.</p></li>
+  </ol>
+</section>
+
+<section id="status">
+  <p class="eyebrow">Status</p>
+  <h2>What is built and what is not.</h2>
+  <div class="tbl"><table>
+    <thead><tr><th>Piece</th><th>State</th><th>Where</th></tr></thead>
+    <tbody>
+      <tr><td>Eight audits of how work is recorded today</td><td><span class="pill ok">Done</span></td><td><code>ops/audit/</code></td></tr>
+      <tr><td>Operating model, chains, roster</td><td><span class="pill ok">Done</span></td><td><code>ops/OPS_OS.md</code>, <code>CHAINS.md</code>, <code>ROLES.md</code></td></tr>
+      <tr><td>Job catalog</td><td><span class="pill ok" id="st-jobs">Done</span></td><td><code>ops/JOBS.md</code>, <code>ops/jobs/</code></td></tr>
+      <tr><td>Role specs, run prompts, first read-only runs</td><td><span class="pill ok" id="st-roles">Done</span></td><td><code>ops/roles/</code></td></tr>
+      <tr><td>Scheduled runs</td><td><span class="pill warn">Not started</span></td><td>Waits on decision 3</td></tr>
+      <tr><td>Any write to HubSpot, Xero, monday.com, Outlook or OneDrive</td><td><span class="pill warn">None made</span></td><td>Waits on decisions 1 and 5</td></tr>
+    </tbody>
+  </table></div>
+</section>
+
+</main>
+
+<div class="wrap"><footer><span>Brooks Stevens · Operations team design · Confidential</span><span>Read 7 December 2026, evening, US Central. Figures are as the audits reported them.</span></footer></div>
+
+</body>
+</html>
