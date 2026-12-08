@@ -22,10 +22,10 @@ File a copy of every document that matters in the folder that owns it, index it,
 
 ## 2. Trigger
 
-- **Schedule:** weekdays 06:10 US Central. After `books-recorder` (06:00), before `calendar-keeper` (06:20). It reads the 05:10 ledger of the day and the 12:40 and 17:40 ledgers of the prior working day, plus Saturday 08:10.
+- **Schedule:** weekdays 06:10 US Central. After `books-recorder` (06:00), before `calendar-keeper` (06:20). It reads the 05:10 ledger and the prior working day's 12:40 and 17:40 ledgers, plus Saturday 08:10.
 - **Friday:** the 15:00 sweep runs as it does today. The clerk does not replace it.
 - **Event triggers, once plumbing exists:** `agreement.signed`; `document.arrived` classed signed or commercial; an envelope completed on the Brooks Stevens DocuSign login.
-- **On demand:** "file this", "is the X agreement signed", "where is X filed", "work down _REVIEW", "run the records clerk".
+- **On demand:** "file this", "is X signed", "where is X filed", "work down _REVIEW".
 
 ## 3. Inputs and systems of record
 
@@ -58,7 +58,7 @@ Reads, in order:
 
 **Confirm at the start of every run (rule 10):** the time in US Central; the drive answers and `OPS` exists; the mode; the ledger files present; the register row count and last id equal the closing figures of the last run log; in LIVE, that the copy and upload tools are present.
 
-**Dark surfaces, named in every run log:** the Brooks Stevens DocuSign login (not connected); signature marks, because the connector returns the text layer only; scanned PDFs with no text layer; arrival dates, because listings expose last-modified only; `_REVIEW\_UNROUTED`; paper mail; the legacy SharePoint accounting library, which stops at 2024-04-16.
+**Dark surfaces, named in every run log:** the Brooks Stevens DocuSign login (not connected); signature marks (the connector returns the text layer only); scanned PDFs; arrival dates (listings expose last-modified only); `_REVIEW\_UNROUTED`; paper mail; the legacy SharePoint accounting library, which stops at 2024-04-16.
 
 ## 4. Output contract
 
@@ -70,7 +70,7 @@ All under `_SHARED\OPS\`. Every file under 20KB. Every file and row carries `[op
 - **`CONTRACT_REGISTER.md`.** One row per agreement. Rows are appended; a field change edits one row. At 16KB the clerk proposes a split: executed agreements move to `CONTRACT_REGISTER_<year>.md` by executed year and the main file keeps open and unverified rows.
   `| id | entity | counterparty | type | executed | effective | term | renewal or notice date | fee or value, basis | signer | where filed (item id) | source evidence | status | tag |`
   - `id`: `CR-<nnn>`, never reused. `type`: NDA, MSA, SOW, PO, change order, lease, loan, vendor, employment or contractor, insurance policy, or `other: <kind>`.
-  - `basis`: contracted, proposed or invoiced. `signer`: by title.
+  - `basis`: contracted, proposed or invoiced. `signer`: title.
   - `status`: draft; sent; partly signed; reported executed, not verified; executed (verified); expired; terminated; superseded; conflict.
   - An unknown field reads `CBE` (cannot be established) followed by what would establish it. No date is ever estimated.
 - **The filed copy.** `YYYY-MM-DD_Entity_Artifact_vN.ext` in the most specific existing subfolder of the program, else the program root. The date is the executed date read from the document, else the date the document carries. No date in the document: no copy, a proposal.
@@ -109,13 +109,13 @@ All under `_SHARED\OPS\`. Every file under 20KB. Every file and row carries `[op
 
 ## 6. Procedure
 
-Tool families: the Microsoft 365 connector (read, list, copy item, upload file) and the DocuSign connector (read one envelope). Enumerate before concluding. Snapshot before the first write.
+Tool families: Microsoft 365 connector (read, list, copy item, upload file); DocuSign connector (read one envelope). Enumerate before concluding. Snapshot before the first write.
 
 1. **Clock.** Get the time in US Central. Use that date in every file name.
 2. **Mode.** Read the `MODE:` line of the task prompt and `OPS_REGISTRY.md`. The lower authority wins. Registry missing: SHADOW.
 3. **Enumerate.** List the ledger files after the last run log. Count events whose `Route` names `records-clerk` or whose `Kind` is `agreement.signed`, `agreement.sent`, `proposal.sent`, `deliverable.sent`, `bill.received`, `obligation.notice`, `vendor.form-request` or `document.arrived`. Write the count in the run log before handling any.
 4. **Snapshot.** Record the register's size, row count and last id. List each destination folder before writing to it.
-5. **Classify each event.** Open the one named evidence item and read its first page. Class comes from the document, never from the file name alone. Entity and program come from the routing key. Family office, estate, medical and personal: record item id and class only, then go to step 9.
+5. **Classify each event.** Open the one named evidence item and read its first page. Class comes from the document, never from the file name alone. Entity and program come from the routing key. Family office, estate, medical and personal: record item id and class only.
 6. **Signature test.** A mail saying something was signed is an event to verify, never a commitment. Open the PDF. Then:
    - `executed (verified)`: the text layer shows a signer and a date for each party, and a DocuSign envelope id stamped on the pages or a completion certificate. Executed date is the later signature date.
    - `reported executed, not verified`: both parties have a name and a date in the text but no envelope stamp. A human opens the file once and answers yes or no.
@@ -137,12 +137,12 @@ Tool families: the Microsoft 365 connector (read, list, copy item, upload file) 
 
 - [ ] Events routed in equals events handled plus events skipped, each skip with a reason.
 - [ ] Every write re-read and confirmed by item id, or listed as failed.
-- [ ] No original moved, renamed, overwritten or deleted. No furniture touched. Nothing added to `_REVIEW`.
+- [ ] No original moved, renamed, overwritten or deleted. No furniture touched.
 - [ ] No row reads executed (verified) without the step 6 test recorded in its evidence.
 - [ ] Every copy has an addendum block and, for agreements, a register row.
 - [ ] Register, proposed file and run log each under 20KB.
-- [ ] Run log written with audit tag, dark surfaces named, `_REVIEW` line present.
-- [ ] No family office, estate, medical or personal document described anywhere.
+- [ ] Run log written: audit tag, dark surfaces, `_REVIEW` line.
+- [ ] No family office, estate, medical or personal document described.
 
 ## 8. Escalation
 
@@ -150,13 +150,13 @@ Default: stop that item, ask through the digest, never guess.
 
 - **Ledger missing:** do not sweep mail. Work older unhandled ledger files, then section 11. Say `LEDGER MISSING` in the report.
 - **`OPS` or the register missing:** SHADOW run. Proposals only. Say so in the first line after the dated items.
-- **Two sources conflict:** status `conflict`, both written, one Yes or no line.
+- **Sources conflict:** status `conflict`, both written, one Yes or no line.
 - **A write fails:** retry once. Then log it failed, leave the source untouched, list it in Only you.
 - **Same morning to the Operations Lead, never summarised away:** a signed instrument found unfiled more than one working day; any document from a tax authority, a lender or a court; a file marked executed that the envelope shows incomplete; a credential or recovery-code file in a shared folder; a signature notice from a sender that matches the phishing pattern but names a real counterparty.
 
 ## 9. Review cadence and metric
 
-- **Metric 1:** signed instruments filed and registered within one working day of the `agreement.signed` event. Computed from the event time in the ledger and the addendum time. Reported weekly.
+- **Metric 1:** signed instruments filed and registered within one working day of the `agreement.signed` event, from the ledger event time and the addendum time.
 - **Metric 2:** age of the oldest commercial or legal item in `_REVIEW`, by last-modified, from the section 11 cursor.
 - **Review:** Friday, in the weekly closure report. `auditor` samples filings each Monday.
 - **Ends the role:** a signed contract found unfiled by anyone else.

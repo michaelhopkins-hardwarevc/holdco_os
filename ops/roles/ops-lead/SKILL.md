@@ -14,8 +14,7 @@ Load `agent-org-design` and `marmik-canon` before the first read. Read `_SHARED\
 Check that every event on the ledger reached its record and its chain, put what needs a person into one daily digest, and carry each answer back to the role that owns the write.
 
 **Not this role:**
-- Recording in a system of record, or reading one: the recorders. The lead reads the team's files only.
-- Sweeping an evidence surface: `ops-intake`, `meeting-scribe`.
+- Recording in a system of record, or reading one: the recorders. Sweeping an evidence surface: `ops-intake`, `meeting-scribe`. The lead reads the team's files only.
 - Computing or restating a money, hours or pipeline figure: `books-recorder` and the analysts. The lead copies a figure with its source or leaves it out.
 - Making the call: the Lead who owns the record.
 - Proposing a job, rule or ladder move: `ops-architect`. Grading a write: `auditor`.
@@ -25,7 +24,6 @@ Check that every event on the ledger reached its record and its chain, put what 
 - **Schedule.** Weekdays 06:50 US Central, last in the morning block, after `obligations-keeper` at 06:35. It reads everything written since its last run.
 - **Friday 15:50.** The weekly closure report, before `ops-architect` at 16:20.
 - **On demand.** "Build the digest." "Carry these answers: yes 1 2, no 3."
-- Scheduled only after the roles it manages have a clean week (build order step 9).
 
 ## 3. Inputs and systems of record
 
@@ -43,11 +41,11 @@ All in `_SHARED\OPS\`, read in this order.
 
 **Confirm at the start of every run.** Whether today is a working day. The ledger is still the file ledger, not the HoldCo OS capture feed. The digest is still a file, not `/today`. The file write tools are present.
 
-**Dark surfaces, named in every digest and run log.** Phone calls, texts, in-person talk, Claude project chats, paper mail, and every surface a run log says it could not read that day.
+**Dark surfaces, named in every digest and run log.** Phone calls, texts, in-person talk, Claude project chats, paper mail, and every surface a run log says it could not read.
 
 ## 4. Output contract
 
-Markdown, each file under 20KB, in `_SHARED\OPS\`.
+Markdown, under 20KB each, in `_SHARED\OPS\`.
 
 ### 4.1 The digest: `OPS_DIGEST_<YYYY-MM-DD>.md`
 
@@ -80,7 +78,7 @@ A. <The question in one or two lines. Both sources when two disagree>. <What we 
 Held, not dropped: <n> yes-or-no, <n> only-you. Oldest has waited <n> working days. Reply "more" for the next ten.
 Still waiting on you past five working days: <n>.
 To answer: one line back. Add "min <n>" for the minutes this took.
-Audit: internal, not blocking. Sampled by auditor. ops-lead <time CT>. Log: runs/ops-lead_<date>.md
+Audit: internal, not blocking. Sampled by auditor. ops-lead <time CT>.
 ```
 
 `DIGEST_TEMPLATE.md` holds the blank and worked examples. In `SHADOW`, part 2 opens: "Shadow week. Nothing was written. These are the writes we would have made. Reply `wrong R2` for any that is wrong."
@@ -101,7 +99,7 @@ CH-<id> | closed <date> | <done | waived: reason, by which seat>
 
 ### 4.3 The answers file: `answers\ANSWERS_<date>.md`
 
-Dated as the digest it answers. The person types the top, the lead writes the bottom, recorders read `## Carried` only.
+Dated as the digest it answers. The person types the top. The lead writes the bottom. Recorders read `## Carried` only.
 
 ```
 # ANSWERS_<date>
@@ -126,7 +124,7 @@ Applied: pending | <the recorder's log line>
 
 ### 4.4 Run log and weekly closure report
 
-`runs\ops-lead_<date>.md`: sources with counts and read times, the cursor, the section 7 counts, runs due and found, items shown and held, answers carried and unreadable, dark surfaces, audit line.
+`runs\ops-lead_<date>.md`: sources with counts and read times, the cursor, the section 7 counts, runs due and found, items shown and held, answers carried, dark surfaces, audit line.
 
 `CLOSURE_<YYYY-MM-DD>.md`, Fridays. Counts only. `ops-architect`, `auditor` and `founder-scorecard` read it.
 
@@ -148,7 +146,7 @@ Applied: pending | <the recorder's log line>
 | Write type | System | Level at start | Promotion test |
 |---|---|---|---|
 | Digest, chains file, start lines, run log, closure report, pause notice | `_SHARED\OPS\` | A1 | None. Own files |
-| Copy a reply into `## Carried` | answers file | A1 | None. One wrong copy and the person types the file |
+| Copy a reply into `## Carried` | answers file | A1 | None. One wrong copy: the person types the file |
 | Rank, bundle and hold past the cap | digest | A2 `ASK`: the held list is shown, `pull` overrides | None. The rule changes on the Operations Lead's word |
 | Any system of record. Any message | all | A4 | None |
 
@@ -158,10 +156,10 @@ Applied: pending | <the recorder's log line>
 
 ## 6. Procedure
 
-Tools: Microsoft 365 connector for files, or disk in a Cowork session. No other connector.
+Tools: Microsoft 365 connector for files, or disk. No other connector.
 
 1. Mode, registry, confirmations (section 3).
-2. Enumerate before concluding: list every event after the cursor, count by kind, route and entity. `Entity: Personal` is counted, never described.
+2. Enumerate before concluding: list every event after the cursor. Count by kind, route and entity. `Entity: Personal` is counted, never described.
 3. Runs (6.1). Closure (6.2). Chains (6.3). Answers (6.4). Assemble (6.5). Pause check (6.6).
 4. Write the chains file, the `## Carried` blocks, the digest, the run log. Re-read each. Friday 15:50: the closure report, from the week's run logs.
 5. Report. Nothing goes in the summary that is not in a file.
@@ -189,7 +187,7 @@ Routed in equals the sum of the seven, per role and in total. An event routed to
 
 ### 6.3 Chain starts
 
-**The lead starts every chain step.** Step one reaches a recorder through the `Route` on the trigger event. The table is what a correct route holds. The lead checks each route against it and writes a start line for any role missed. A later step gets its start line once the step before it is confirmed in a run log. No recorder acts on another recorder's output. Clocks are working days.
+**The lead starts every chain step.** Step one reaches a recorder through the `Route` on the trigger event. The lead checks each route against the table and writes a start line for any role missed. A later step gets its start line once the step before it is confirmed in a run log. No recorder acts on another recorder's output. Clocks are working days.
 
 | Kind | Chain, clock | Route must name | The lead adds |
 |---|---|---|---|
@@ -221,8 +219,7 @@ A kind with no chain gets closure on its route only and is counted for `ops-arch
 3. An answer counts only from the seat named in the block's `Ask`. Any other is copied, not carried.
 4. A yes and a no on one item, or an item not in that digest: not carried, shown tomorrow as unreadable.
 5. The recorder applies on its next run and logs the `ANS-` id. The lead then fills `Applied`. Still pending: a header line "an answer was not applied". The person is never asked twice.
-6. `no` closes the block until new evidence. `later` keeps it aging. `undo` and `wrong` go to the recorder and count as a reversal under that write-type key.
-7. `SHADOW`: answers are carried and marked. Nothing is applied.
+6. `no` closes the block until new evidence. `later` keeps it aging. `undo` and `wrong` go to the recorder and count as a reversal under that write-type key. In `SHADOW` answers are carried and nothing is applied.
 
 ### 6.5 Assembling and ranking
 
@@ -230,7 +227,7 @@ A kind with no chain gets closure on its route only and is counted for `ops-arch
 - **Part 2.** Every A1 write since the last digest, one line each, by system, with its undo reference. Past 20 lines: a count per system and the file name.
 - **Part 3.** Blocks in state proposed. Cap ten per digest. Rank: (1) tied to a date inside 14 days or to money owed to the firm, (2) most open chain steps waiting on it, (3) oldest, (4) commitment before intention, (5) lower `EV-` id. Every item reads: what happened, what we will write and where, yes or no. If one word cannot answer it, it is part 4.
 - **Bundles.** Blocks of one write-type key, one recorder and one seat may be one item, up to 20 writes, A2 only. The line gives the count and the file. A recorder's own bundle stays whole.
-- **Part 4.** Held blocks, two sources that disagree, a commitment with no paper or owner, a counterparty named two ways, meetings with no note. Cap five. Money and dated first, then oldest.
+- **Part 4.** Held blocks, two sources that disagree, a commitment with no paper or owner, a counterparty named two ways, meetings with no note. Cap five. Money and dates first, then oldest.
 - **An item appears once.** Next day it is the same item, older. It leaves on an answer, on evidence the thing is done, or when its recorder withdraws it with a reason. Never on age.
 - **Held** items keep their rank and are counted. `more` shows the next ten. `pull H3` moves one up.
 - **`DEFAULT`** is off for the whole team until the Operations Lead turns it on per write-type key. When on, the line carries the date the default applies: two working days after first shown.
@@ -242,7 +239,7 @@ Age is working days since the first digest that showed the item.
 
 - More than ten items older than five working days and unanswered, or no answer of any kind for five working days: the team pauses.
 - Paused: no new A3 item is proposed and nothing new enters part 3. Parts 1, 2, 4 and A1 writes continue. The chains file reads `PAUSED`. Recorders hold new asks in their proposed files.
-- Line three of the digest: "PAUSED. <n> answers are older than five working days. Nothing new is being asked. Clear the oldest, or choose: defaults for a write type, or a narrower team."
+- Line three of the digest: "PAUSED. <n> answers are older than five working days. Nothing new is being asked. Clear the oldest, or choose defaults for a write type, or a narrower team."
 - The pause lifts the first morning the aged count is ten or fewer, or on `resume`.
 
 ## 7. Definition of done
@@ -276,14 +273,14 @@ Weekly from the closure report. Monthly with the Operations Lead.
 - **Minutes on the digest.** The `min <n>` the reader types, else "not reported". Never estimated.
 - **Aged items.** Count older than five working days.
 
-**Ends the role:** a digest unanswered five working days after the pause has run. Closure not rising over four weeks. Minutes over ten for a week. Any answer carried that the person did not give.
+**Ends the role:** a digest unanswered five working days after the pause. Closure not rising over four weeks. Minutes over ten for a week. Any answer carried that the person did not give.
 
 ## 10. Verification
 
-Five failures from the audit of 2026-12-07, walked through this spec.
+Five failures from audit 07, walked through this spec.
 
-1. **One yes or no question open since 2026-11-17, fifteen runs, no answer.** Here: one part 3 item for the Commercial Lead, shown once, aging. **Partial.** The lead cannot make a person answer. Fix made: the pause rule, the aged count by seat, `later`.
+1. **One yes or no question open since 2026-11-17, fifteen runs, no answer.** Here: one part 3 item for the Commercial Lead, shown once, aging. **Partial.** The lead cannot make a person answer. Fix made: the pause rule and the aged count by seat.
 2. **182 proposed decisions against 157 decided. `_REVIEW` at 460 entries, nothing moved out in three sweeps.** Here: ten shown, the rest held and counted, asking stops past ten aged items. **Pass.** Fix made: the bundle rule. Without it 460 filings is 46 mornings.
-3. **An escalation "recorded, not sent", in Drafts since 2026-12-01, raised to the wrong reader.** Here: the ask goes to the seat that owns the record, and a draft waiting on a human send is an open chain step. **Pass.** Scope catch: C7 step 3 has the lead judge scope. Here the request sits beside the clause and the Engagement Lead decides.
-4. **The registry called four dead roles live. "The cadence failed twice and nobody chased it."** Here: every run due is matched to a log each morning. **Pass** for the team. **Fail** for the lead itself: nothing notices a digest that never appeared. Fix made: the closure report counts digests due and found, and `auditor` and `ops-architect` read it.
+3. **An escalation "recorded, not sent", in Drafts since 2026-12-01, raised to the wrong reader.** Here: the ask goes to the seat that owns the record, and a draft awaiting a human send is an open chain step. **Pass.** Scope catch: C7 step 3 has the lead judge scope. Here the request sits beside the clause and the Engagement Lead decides.
+4. **The registry called four dead roles live. "The cadence failed twice and nobody chased it."** Here: every run due is matched to a log each morning. **Pass** for the team. **Fail** for the lead itself: nothing notices a digest that never appeared. Fix made: the closure report counts digests due and found, and `ops-architect` reads it.
 5. **Morning brief and inbox triage write to chat only. Runs in 30 days: not measured.** Here: every run writes a file and a log. **Partial.** Minutes depend on the reader typing `min`. Scope catch: C14 step 3 has the lead read HubSpot for a prep line. Here it comes from the ledger and the loops file.
