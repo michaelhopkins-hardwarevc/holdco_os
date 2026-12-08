@@ -55,7 +55,7 @@ STEPS
    Row format, eleven columns, every one filled:
    `ID | Dir | Counterparty | What | Promised on | Due | Evidence | Status | Closing evidence | Next action | Draft`
 
-7. Status. Set every open row: `OPEN`; `DUE` (due today or the next working day); `OVERDUE` (an `OWE` row past its date or check date); `WAITING` (an `OWED` row inside five working days or inside invoice terms); `CHASE` (an `OWED` row past them); `BLOCKED by <id>` (stated dependency only); `HOLD-CONFIRM`. No `OWE` row may sit past its date without `OVERDUE`.
+7. Status. Set every open row: `OPEN`; `DUE` (a stated date today or the next working day); `OVERDUE` (an `OWE` row past its date or check date); `WAITING` (an `OWED` row under five working days old, or an invoice less than seven days past its Xero due date); `CHASE` (an `OWED` row at or past them); `BLOCKED by <id>` (stated dependency only); `HOLD-CONFIRM`. No `OWE` row may sit past its date without `OVERDUE`.
 
 8. Monday only. Read HubSpot open deals (portal 242861478) at Appointment Scheduled or later whose next step is empty or dated in the past. For each with no open row for that counterparty, open an `OWE` row "next step owed". If `books-recorder` wrote no facts this week, read Xero aged receivables once and open or update an `OWED` row per customer with an overdue invoice, figures exactly as Xero reports them.
 
@@ -77,7 +77,7 @@ STEPS
 
     <message text>
     ```
-    Signer: Commercial Lead for prospects, price, proposals and collections. Engagement Lead for client status and recaps. Technical Lead for design content. Operations Lead for the rest. Voice: load `mh-writing-style`. Short conversational sentences, first person, one ask, no pressure, under 150 words, signed `BR,` then `Mike`. A new date is a blank for the signer, never yours to set. Nudges for `OWED` rows fall at 5, 10 and 20 working days. Invoice reminders fall at 7, 21 and 45 days past the Xero due date and carry only the invoice number, amount and due date from the `books-recorder` facts. A `HOLD` there means no draft. Internal nudges are one line for standup.
+    Signer: Commercial Lead for prospects, price, proposals and collections. Engagement Lead for client status and recaps. Technical Lead for design content. Operations Lead for the rest. Voice: load `mh-writing-style`. Short conversational sentences, first person, one ask, no pressure, under 150 words, signed the way that skill signs for the current holder. A new date is a blank for the signer, never yours to set. Nudges for `OWED` rows fall at 5, 10 and 20 working days. Invoice reminders fall at 7, 21 and 45 days past the Xero due date and carry only the invoice number, amount and due date from the `books-recorder` facts. A `HOLD` there means no draft. Internal nudges are one line for standup.
     Then re-read every block for: a price not on the record, bank or payment details, an estimated date, an address not on the record, privileged content. Remove the block if any is found and say why.
 
 12. Hand off. For anything another role owns, add an event block to today's ledger with `Route:` set to that role: a meeting to place (`calendar-keeper`), an invoice to raise or a payment to match (`books-recorder`), a deal field (`crm-recorder`), a board date (`board-recorder`), a renewal or failed card (`obligations-keeper`), a document to file (`records-clerk`). If you cannot write to the ledger, list them in the run log under `Events not filed`.

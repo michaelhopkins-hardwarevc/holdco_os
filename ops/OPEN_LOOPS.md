@@ -28,7 +28,7 @@ Counts: 56 open rows. 28 I owe, 28 owed to me. Two rows are held for confirmatio
 | LP-2026-12-07-016 | OWE | Elevate Performance Group, kpodlewski@elevateperfgroup.com | Project overview, financial overview, introduction, partner structure | 11-24 and 12-03 (8 wd) | no date stated; check 12-02 | Meetings 11-24 and 12-03. No trace of a send | OVERDUE | none | Operations Lead decides whether this role may draft. Sensitive content | none |
 | LP-2026-12-07-017 | OWE | Parts Unlimited | LeMans Phase 0 final report | cannot be established | 10-12 | STATE via audit 07. No send in evidence | OVERDUE | none | Raise at the 12-08 call | blank in D-03 |
 | LP-2026-12-07-018 | OWE | SUM Hydration, Joe | Updated program schedule once the Phase 1 start date is known | 12-07 13:15 (0 wd) | no date stated | Sent mail 12-07 13:15 | BLOCKED by 037 | none | Wait for 037 | none |
-| LP-2026-12-07-019 | OWE | Justin Gasal (internal) | Fix the overdue SUM due dates in Monday | Asked 11-24 11:03, Teams (8 wd) | no date stated; check 12-02 | No Teams reply. Monday: 8 SUM items updated 12-07 09:29 (audit 05). Date values not read | OPEN | none | `board-recorder` reads the dates. Closes if they are current | none |
+| LP-2026-12-07-019 | OWE | Justin Gasal (internal) | Fix the overdue SUM due dates in Monday | Asked 11-24 11:03, Teams (8 wd) | no date stated; check 12-02 | No Teams reply. Monday: 8 SUM items updated 12-07 09:29 (audit 05). Date values not read | OVERDUE | none | `board-recorder` reads the dates. Closes if they are current | none |
 | LP-2026-12-07-020 | OWE | Harley-Davidson | Supplier setup response | cannot be established | cannot be established | STATE via audit 07 only. Source thread not found | HOLD-CONFIRM | none | Find the thread before this is a loop | none |
 | LP-2026-12-07-021 | OWE | Freebowler, pratt@freebowler.com | Reply on a fixed-cost engagement | In 11-18 02:40 (12 wd) | none until confirmed | Found only in the contaminated window. Authorship of the 11-17 20:12 send cannot be established. Thread began 10-29 | HOLD-CONFIRM | none | One question to the Commercial Lead: is this live | none |
 | LP-2026-12-07-022 | OWE | Kent Solberg, kent@solberg.design | Set a three-way call with Kent and Joe | 11-12 meeting (16 wd) | no date stated; check 11-19 | No trace. Kent's 11-17 18:48 reply on another thread is unread | OVERDUE | none | Commercial Lead says go or drop | none yet |
@@ -36,8 +36,8 @@ Counts: 56 open rows. 28 I owe, 28 owed to me. Two rows are held for confirmatio
 | LP-2026-12-07-024 | OWE | LeTourneau Plastics, Randy Kress | Rear and front fender CAD | 11-23 (9 wd) | no date stated; check 12-01 | Owner is the engineer. That mailbox is dark | OVERDUE | none | Technical Lead confirms sent or not | none |
 | LP-2026-12-07-025 | OWE | Parts Unlimited | Invoice promised at the 11-12 meeting | 11-12 (16 wd) | no date stated; check 11-19 | No Parts Unlimited invoice open in Xero. Paid invoices not read | OVERDUE | none | `books-recorder`: raised and paid, or never raised | none |
 | LP-2026-12-07-026 | OWE | Ryan Hahn (internal) | Silent programs escalation: Marquette, Foxxtecca, Obsidian, Ferris | cannot be established | no date stated | Audit 07: drafted 12-01, flagged every run since the week of 11-20, never sent. Drafts folder not read | OPEN | none | Technical Lead sends or raises it at standup | none |
-| LP-2026-12-07-027 | OWE | Headway Capital | [creditor: no content] | In 11-23 15:50 (9 wd) | cannot be established | No outbound visible | OPEN | none | Remind the Operations Lead only | none (A4) |
-| LP-2026-12-07-028 | OWE | Internal | [privileged: no content] | 11-30 (5 wd) | cannot be established | Thread exists | OPEN | none | Remind the Operations Lead only | none (A4) |
+| LP-2026-12-07-027 | OWE | Headway Capital | [creditor: no content] | In 11-23 15:50 (9 wd) | no date stated; check 12-01 | No outbound visible | OVERDUE | none | Remind the Operations Lead only | none (A4) |
+| LP-2026-12-07-028 | OWE | Internal | [privileged: no content] | 11-30 (5 wd) | no date stated; check 12-07 | Thread exists | OPEN | none | Remind the Operations Lead only | none (A4) |
 
 ## Owed to me
 
@@ -54,7 +54,7 @@ Counts: 56 open rows. 28 I owe, 28 owed to me. Two rows are held for confirmatio
 | LP-2026-12-07-037 | OWED | SUM Hydration, Joe | Phase 1 start date, funding, and a mark-up of the schedule | Asked 12-02 15:49 (3 wd) | check 12-09 | Joe said first or second week of January on 12-02. No mark-up back | WAITING | none | Ask inside D-02. Unblocks 018 | in D-02 |
 | LP-2026-12-07-038 | OWED | Parts Unlimited legal | Signed MSA | Asked 11-17 15:29 (13 wd) | check 11-24 | Asked through a person who has since left. Nothing from parts-unltd.com since 12-01. Granola 12-02: program on hold, IP ownership open | CHASE | none | Raise at the 12-08 call | blank in D-03 |
 | LP-2026-12-07-039 | OWED | SUM Hydration | Remaining $6,250 if recovered. Recovery status | 12-04 08:38 (1 wd) | no date stated | Sent mail 12-04 | WAITING | none | Ask at Gate 0. No draft: touches the fraud matter | none |
-| LP-2026-12-07-040 | OWED | Masen and Koch: brooks.butler@kochcc.com, financeops@masen.pro, eric.peterson@kochcc.com | Prepayment on invoice 84142, $2,500, against PO MAS-PO1952 | Sent 12-07 12:38 (0 wd) | 12-05 in Xero | The Xero due date is before the send date | WAITING | none | `books-recorder` confirms the due date. First reminder 7 days past it | none |
+| LP-2026-12-07-040 | OWED | Masen and Koch: brooks.butler@kochcc.com, financeops@masen.pro, eric.peterson@kochcc.com | Prepayment on invoice 84142, $2,500, against PO MAS-PO1952 | Sent 12-07 12:38 (0 wd) | 12-05 in Xero | The Xero due date is before the send date. Two days past it | WAITING | none | `books-recorder` confirms the due date. First reminder 7 days past it | none |
 | LP-2026-12-07-041 | OWED | MicroLumix, chris@microlumix.com | Invoice 84141, $3,850, net 14 | 12-04 (1 wd) | 12-18 | Xero | WAITING | none | Inside terms | none |
 | LP-2026-12-07-042 | OWED | Highline Warren | Invoice 84133, $2,645.55 | cannot be established | 12-20 | Xero. Audit 04 listed it as a 10 wd wait. It is inside terms | WAITING | none | Inside terms | none |
 | LP-2026-12-07-043 | OWED | STS Aviation Group | Response to the valuation view | Sent 12-02 18:32 (3 wd) | check 12-09 | No reply found | WAITING | none | No draft from this role without the Operations Lead: deal content | none |
@@ -70,7 +70,7 @@ Counts: 56 open rows. 28 I owe, 28 owed to me. Two rows are held for confirmatio
 | LP-2026-12-07-053 | OWED | Jett Development Group, jkellogg@jett-group.com | Reply to the introduction | Sent 12-07 16:08 (0 wd) | check 12-14 | Sent Items | WAITING | none | Same | none |
 | LP-2026-12-07-054 | OWED | Soul Mobility | Invoice 74051, $2,500 | cannot be established | 2025-02-20 | Xero. No chase on record | CHASE | none | Past 45 days: Only you. Collect or write off | none |
 | LP-2026-12-07-055 | OWED | Sunset Engineers | Invoice 74048, $2,500 | cannot be established | 2025-02-09 | Xero. No chase on record | CHASE | none | Same | none |
-| LP-2026-12-07-056 | OWED | LEAF | [creditor: no content] | Sent 12-07 13:26 (0 wd) | cannot be established | Sent Items | WAITING | none | Remind the Operations Lead only | none (A4) |
+| LP-2026-12-07-056 | OWED | LEAF | [creditor: no content] | Sent 12-07 13:26 (0 wd) | check 12-14 | Sent Items | WAITING | none | Remind the Operations Lead only | none (A4) |
 
 ## Found closed, released or reclassified on evidence (first pass)
 

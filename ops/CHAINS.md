@@ -153,7 +153,7 @@ Overdue:
 
 **Trigger:** `vendor.form-request`. A client's supplier onboarding, a W-9 request, a certificate of insurance request, an ACH form. Clock: two working days.
 
-1. `records-clerk` finds the current W-9, COI and banking letter in the firm folder and prepares the reply packet. Outlook draft with attachments. **A2**, human sends.
+1. `records-clerk` finds the current W-9 and COI in the firm folder and prepares the reply packet. Outlook draft with attachments. **A3**, human sends. The packet never carries the banking letter. The locked payment-instructions template is owned by the Operations Lead, and a person attaches and sends it.
 2. `loop-tracker` opens a loop: we owe the form. **A1.**
 3. `obligations-keeper` records any portal login or renewal the onboarding creates. **A1.**
 

@@ -67,7 +67,7 @@ Three files in `_SHARED\OPS\`, each under 20KB.
 | Next action | Who by role, and what |
 | Draft | `D-nn`, `in D-nn`, `none`, `none yet` or `none (A4)` |
 
-Statuses: `OPEN`. `DUE` (due today or the next working day). `OVERDUE` (an `OWE` row past its date or check date). `WAITING` (an `OWED` row inside five working days or inside invoice terms). `CHASE` (an `OWED` row past them). `BLOCKED by <id>` (only on a stated dependency, never an inferred one). `HOLD-CONFIRM` (seen on one doubtful source, not yet a loop, no draft). `CLOSED`, `RELEASED` (the counterparty let it go) and `DROPPED` (a human answer id). Closed rows move to the closed block with their evidence and leave the file after 30 days, into the run log of that day.
+Statuses: `OPEN`. `DUE` (a stated date today or the next working day). `OVERDUE` (an `OWE` row past its date or check date). `WAITING` (an `OWED` row under five working days old, or an invoice less than seven days past its Xero due date). `CHASE` (an `OWED` row at or past them). `BLOCKED by <id>` (only on a stated dependency, never an inferred one). `HOLD-CONFIRM` (seen on one doubtful source, not yet a loop, no draft). `CLOSED`, `RELEASED` (the counterparty let it go) and `DROPPED` (a human answer id). Closed rows move to the closed block with their evidence and leave the file after 30 days, into the run log of that day.
 
 Two sections, I owe and Owed to me. Row order inside a section is the rank (section 6, step 9).
 
@@ -89,7 +89,7 @@ Subject: <subject>
 
 `DRAFT` becomes `AUDITED` when the Lead or the `auditor` has read it, and `ISSUED` only when Sent Items shows it went. The role records each draft as sent unchanged, sent edited or not used.
 
-Draft rules. Michael's voice per `mh-writing-style`. Under 150 words. One ask. No price, fee, term or date that is not already in a message the counterparty has seen or in Xero, with the source in `Rests on`. No bank or payment details, ever. No promise of a new date: a new date is a blank. No attachment implied that does not exist. Internal nudges are one line for standup, not mail.
+Draft rules. The signer's voice. For the current holder that is `mh-writing-style`. Under 150 words. One ask. No price, fee, term or date that is not already in a message the counterparty has seen or in Xero, with the source in `Rests on`. No bank or payment details, ever. No promise of a new date: a new date is a blank. No attachment implied that does not exist. Internal nudges are one line for standup, not mail.
 
 **C. `runs/loop-tracker_<date>.md`.** Mode, sources and read times, counts, loops opened, closed, held, dropped, drafts written, items held past the cut, dark surfaces, events written for other recorders, and the audit line.
 
