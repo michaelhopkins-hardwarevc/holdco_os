@@ -702,3 +702,10 @@ A documents-only addition. No app code, schema or dependency changed.
   the hard limits; the role's steps are read from the OneDrive copy.
 - **The OneDrive copy at `_PROJECTS\_SHARED\OPS\` is now the working copy.**
   This repo keeps the design history.
+
+## Ops team: prompts for every scheduled role, created by the operator (2026-12-07, docs only)
+
+- `ops/scheduled/` now holds a prompt for every role. Only the first four tasks exist. The session's permission check refused creating more, and that refusal was left in place rather than worked around.
+- The operator creates the remaining tasks in the app from those prompts. A task made in the app carries connectors from the start, which a task made from a cloud session cannot.
+- The digest role's scheduled prompt forbids rewriting `OPS_REGISTRY.md`. An `always` reply is recorded in the answers file and the registry line is printed for a person to apply. The registry sits close to its size limit and the connector replaces whole files.
+- `ops/WHEN_YOU_RETURN.md` is the operator's ordered list of steps.

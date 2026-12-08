@@ -13,6 +13,7 @@ The working copy for scheduled runs is `_PROJECTS\_SHARED\OPS\` on OneDrive. The
 | If you have | Read | What it is |
 |---|---|---|
 | To decide | `DECISIONS_FOR_YOU.md` | The twelve items that wait on you, each with context, a recommendation and the risk on both sides |
+| Steps to take | `WHEN_YOU_RETURN.md` | The ordered list of what only you can do: switch on tasks, create the rest, the fixes |
 | To answer the team | `QUICK_ACCEPT.md` | The interim approval process: the urgent lane, the daily reply, `always` per write type |
 | 5 minutes | `digest/OPS_DIGEST_2026-12-07.md` | The first digest. What has a clock on it, ten yes or no questions, five things only you can do |
 | 10 minutes | `brief/index.html` | The one-page brief: what the audit found, the model, the roster, the decisions |
