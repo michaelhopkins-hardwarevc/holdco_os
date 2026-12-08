@@ -32,7 +32,7 @@ All in `_SHARED\OPS\`, read in this order.
 1. The `MODE:` line of the task prompt.
 2. `OPS_REGISTRY.md`: stage, roles scheduled, level and mode per write-type key, who holds each Lead seat, firm holidays.
 3. Its own last run log, for the last `EV-` id checked. Every `ledger\EVENTS_<date>.md` after that id.
-4. Every `runs\<role>_<date>*.md` and `proposed\<role>_<date>*.md` since. Names vary by role (`_pm`, `_<hhmm>`). Blocks carry each recorder's prefix: `CRM-`, `BP-`, `BR-`.
+4. Every `runs\<role>_<date>*.md` and `proposed\<role>_<date>*.md` since. Names vary by role (`_pm`, `_<hhmm>`). Blocks carry the role's prefix: `CRM-`, `BP-`, `BR-`, `AP-`.
 5. `answers\ANSWERS_<date>.md` since, and replies in an agreed channel.
 6. `OPEN_LOOPS.md`, `OBLIGATIONS.md`, `CONTRACT_REGISTER.md`.
 7. Yesterday's digest and chains file, for open items and ages. The latest `auditor` file, for writes graded wrong.

@@ -86,6 +86,8 @@ td code,p code,li code{font-family:ui-monospace,Consolas,monospace;font-size:.88
 .cta p{color:var(--on-dark-subtle)}
 .cta ol{margin:8px 0 0;padding-left:22px} .cta li{margin:6px 0;color:#fff}
 .cta li span{color:var(--on-dark-subtle)}
+.cta code{background:rgba(255,255,255,.12);color:#fff}
+td code{white-space:nowrap}
 ol.dec{padding-left:0;list-style:none;counter-reset:d;margin:14px 0}
 ol.dec>li{counter-increment:d;background:var(--surface);border:1px solid var(--border);border-left:4px solid var(--blue);padding:14px 18px 12px 62px;position:relative;margin-bottom:12px}
 ol.dec>li::before{content:counter(d,decimal-leading-zero);position:absolute;left:16px;top:12px;font-family:var(--display);font-size:22px;color:var(--cyan-text)}
@@ -108,7 +110,7 @@ footer{border-top:1px solid var(--divider);margin-top:40px;padding:18px 0 40px;c
   <div class="stats">
     <div class="stat"><small>Audits run</small><strong>8</strong></div>
     <div class="stat"><small>Roles specified</small><strong>12</strong></div>
-    <div class="stat"><small>Event chains</small><strong>17</strong></div>
+    <div class="stat"><small>Jobs catalogued</small><strong>273</strong></div>
     <div class="stat"><small>Writes to any system</small><strong>0</strong></div>
   </div>
 </div></header>
@@ -117,20 +119,26 @@ footer{border-top:1px solid var(--divider);margin-top:40px;padding:18px 0 40px;c
 
 <section id="at-risk">
   <p class="eyebrow">Dated and at risk</p>
-  <h2>Nine things with a clock on them.</h2>
-  <p>The audit read your mail, calendar and systems on the evening of 7 December. These surfaced on the way. Each comes from a notice or a note the audit read. None has been checked against the vendor's own page.</p>
+  <h2>What has a clock on it.</h2>
+  <p>The audits and first runs read your mail, calendar and systems on the evening of 7 December. These surfaced on the way. Each comes from a notice, a note or a record that was read. None has been checked against the vendor's or lender's own page.</p>
   <div class="tbl"><table>
-    <thead><tr><th>When</th><th>What</th><th>What it costs</th><th>State</th></tr></thead>
+    <thead><tr><th>When</th><th>What</th><th>What rides on it</th><th>State</th></tr></thead>
     <tbody>
-      <tr><td>Now</td><td>Microsoft 365 invoice G200597491, $155.10. Card declined three times. Six of nine notices unread.</td><td>The 6 December notice said suspension in one day. Mail and Teams run on it.</td><td><span class="pill risk">Past due</span></td></tr>
-      <tr><td>8 Dec</td><td>Check-in with Steve Weir. Scope options were promised before it.</td><td>A $34,000 deal sits open on a project that went on hold 2 December.</td><td><span class="pill warn">Owed</span></td></tr>
-      <tr><td>17 Dec</td><td>A domain cancels. Two registrar notices, both unread. Which domain cannot be established from the notice summary.</td><td>A site or mail domain lapses.</td><td><span class="pill risk">Unread</span></td></tr>
-      <tr><td>18 Dec</td><td>SUM Hydration Gate 0 review, agreed in a meeting.</td><td>Not on any calendar.</td><td><span class="pill warn">Missing</span></td></tr>
-      <tr><td>31 Dec</td><td>401(k) SECURE 2.0 plan amendment. Unsigned since 23 November. Three reminders unread.</td><td>A plan compliance deadline.</td><td><span class="pill risk">Unsigned</span></td></tr>
-      <tr><td>Since 23 Nov</td><td>Calendly page deactivated. Notice unread.</td><td>18 scheduling threads done by hand against 1 booking.</td><td><span class="pill warn">Off</span></td></tr>
-      <tr><td>Each pay date</td><td>Payroll funding arrived late on 10/30, 11/13 and 11/30.</td><td>Late pay. The processor chased by phone.</td><td><span class="pill risk">Pattern</span></td></tr>
-      <tr><td>Since 18 Nov</td><td>Freebowler replied that they still want a fixed-cost engagement. No answer visible.</td><td>A live prospect waiting 12 working days.</td><td><span class="pill warn">Unanswered</span></td></tr>
-      <tr><td>Since 20 Nov</td><td>HubSpot holds two contacts and a company on <code>sumnhydraton.com</code>, a lookalike of a client domain. One carries a real contact's name.</td><td>The next payment instruction could go to the wrong party again.</td><td><span class="pill risk">Untouched</span></td></tr>
+      <tr><td>Now</td><td>Microsoft 365 invoice G200597491, $155.10. Card declined 11/21, 11/30 and 12/03.</td><td>The 6 December notice said suspension in one day. Mail, calendar and Teams run on it.</td><td><span class="pill risk">Past due</span></td></tr>
+      <tr><td>Tue 8 Dec, 10:30</td><td>Call with Steve Weir, Parts Unlimited. Scope options for three areas were promised on 2 December. Nothing has gone to him since.</td><td>The MSA is unsigned after 13 working days. The Phase 0 final report shows no send.</td><td><span class="pill warn">Owed</span></td></tr>
+      <tr><td>Tue 8 Dec, 3:30 Central</td><td>Coffee with Thomas Hoke in Denver, agreed by mail on 7 December.</td><td>Not on the calendar. His last reply is unread.</td><td><span class="pill warn">Missing</span></td></tr>
+      <tr><td>Fri 11 Dec</td><td>SUM Hydration replacement invoice, promised in writing.</td><td>$6,250.00. Not raised in Xero.</td><td><span class="pill warn">Unraised</span></td></tr>
+      <tr><td>Mon 14 Dec</td><td>In-person visit in Bailey, CO, invited by Craft Crate. Unanswered.</td><td>Craft Crate owes $42,030 on three invoices, the oldest due 19 April. No chase on record.</td><td><span class="pill warn">Decide</span></td></tr>
+      <tr><td>Thu 17 Dec</td><td>A GoDaddy domain cancels. $22.99 to renew. Two notices unread. Which domain cannot be established from the notice.</td><td>A site or mail domain lapses.</td><td><span class="pill risk">Unread</span></td></tr>
+      <tr><td>Fri 18 Dec</td><td>SUM Hydration Gate 0 review, agreed twice. Gate 0 balance invoice of $12,500.00 due the same day.</td><td>No invite exists. No invoice exists. SUM has said the Phase 1 start payment is unlikely by this date.</td><td><span class="pill warn">Missing</span></td></tr>
+      <tr><td>Thu 31 Dec</td><td>401(k) SECURE 2.0 plan amendment. Unsigned since 23 November.</td><td>A plan compliance deadline. Separately, the record keeper has sent URGENT notices 17 days running, 22 of 23 unread.</td><td><span class="pill risk">Unsigned</span></td></tr>
+      <tr><td>Thu 31 Dec</td><td>LEAF payment plan, instalment 2 of 8, $1,750.00.</td><td>LEAF wrote on 3 December of litigation and charge-off this month. Their written acceptance of the plan has not been seen.</td><td><span class="pill risk">Unconfirmed</span></td></tr>
+      <tr><td>No date read</td><td>Headway Capital: a 4 November notice states $204,902.73 past due, with a settlement offer. CapNOW: a thread at 91 days or more, a form requested 1 December.</td><td>The offer's terms and expiry were not read.</td><td><span class="pill risk">Lender</span></td></tr>
+      <tr><td>No date read</td><td>ADP benefits invoice 6266278, $6,769.33, wire only.</td><td>ADP held payroll on 29 October over an unpaid one. Payroll funding was late on 10/30, 11/13 and 11/30.</td><td><span class="pill risk">Pattern</span></td></tr>
+      <tr><td>No date read</td><td>Business insurance premium on auto-pay. Office rent due the first by ACH. A firm card was declined on 3 December.</td><td>Whether either cleared for December cannot be established from mail.</td><td><span class="pill warn">Check</span></td></tr>
+      <tr><td>Since 23 Nov</td><td>Calendly is deactivated. The link in your email signature offers no slots.</td><td>18 scheduling threads done by hand against 1 booking.</td><td><span class="pill warn">Off</span></td></tr>
+      <tr><td>Since 20 Nov</td><td>HubSpot holds two contacts and a company on <code>sumnhydraton.com</code>, a lookalike of a client domain. A name search returns two Tyler Hurds.</td><td>The next payment instruction could go to the wrong party again.</td><td><span class="pill risk">Untouched</span></td></tr>
+      <tr><td>7 Dec, 3:03 am</td><td>A signature request through ContractWorks for a Slate agreement with Vault Aftermarket, from a sender not on record. Unread.</td><td>Verify with your Slate contact before opening it.</td><td><span class="pill warn">Verify</span></td></tr>
     </tbody>
   </table></div>
 </section>
@@ -180,7 +188,7 @@ footer{border-top:1px solid var(--divider);margin-top:40px;padding:18px 0 40px;c
 
 <section id="roster">
   <p class="eyebrow">The roster</p>
-  <h2>Twelve roles. One human seat.</h2>
+  <h2>Twelve roles. Three human seats, two of them vacant.</h2>
   <div class="tbl"><table>
     <thead><tr><th>Start</th><th>Role</th><th>What it does</th><th>Writes to</th><th>Runs</th></tr></thead>
     <tbody>
@@ -195,9 +203,10 @@ footer{border-top:1px solid var(--divider);margin-top:40px;padding:18px 0 40px;c
       <tr><td class="n">9</td><td><code>board-recorder</code></td><td>Keeps items, statuses and dates on the project board current.</td><td>monday.com</td><td>Twice a day</td></tr>
       <tr><td class="n">10</td><td><code>ops-lead</code></td><td>Checks closure, starts next steps, assembles the digest.</td><td>Daily digest</td><td>Daily, weekly report</td></tr>
       <tr><td class="n">11</td><td><code>ops-architect</code></td><td>Finds work done by hand three times and proposes the next job.</td><td>Proposals</td><td>Fridays</td></tr>
-      <tr><td class="n mut">Existing</td><td><code>auditor</code></td><td>Samples the recorders' writes and grades any figure they carried.</td><td>Audit file</td><td>Mondays</td></tr>
+      <tr><td class="n mut">Existing</td><td><code>auditor</code></td><td>Samples the recorders' writes and grades any figure they carried. It has not run since 14 September and goes back on its schedule before any recorder writes.</td><td>Audit file</td><td>Mondays, once restarted</td></tr>
     </tbody>
   </table></div>
+  <p class="note"><b>The seats.</b> Operations Lead: you, for now, and built to hand to an assistant or an operations hire with a one-line edit. Bookkeeper: vacant. It keys and reconciles what <code>books-recorder</code> prepares. IT provider: vacant. It owns sign-in, security and the reconnect checklist after a password reset. No agent fills either.</p>
   <p class="note">The start order follows where the dated exposure and the largest hand work are. Each role starts only after the one before it has a clean week. Three things stay with a named lead and never move to the team: price and anything a prospect sees, client commitments, and design and technical sign-off.</p>
 </section>
 
@@ -211,11 +220,11 @@ footer{border-top:1px solid var(--divider);margin-top:40px;padding:18px 0 40px;c
       <tr><td>Scheduling, invites, RSVPs</td><td class="n">73</td><td class="n">193<span class="bar" style="width:100%"></span></td><td><code>calendar-keeper</code></td><td>Saying yes to the time.</td></tr>
       <tr><td>Prospect follow-up and HubSpot logging</td><td class="n">18</td><td class="n">162<span class="bar" style="width:84%"></span></td><td><code>loop-tracker</code>, <code>crm-recorder</code></td><td>The content and the send.</td></tr>
       <tr><td>Collections chasing</td><td class="n">17</td><td class="n">122<span class="bar" style="width:63%"></span></td><td><code>books-recorder</code>, <code>loop-tracker</code></td><td>Terms. Payment details, always.</td></tr>
-      <tr><td>Event registrations into a guest list</td><td class="n">166</td><td class="n">75<span class="bar" style="width:39%"></span></td><td>New job, not yet owned</td><td>Nothing.</td></tr>
+      <tr><td>Event registrations into a guest list</td><td class="n">166</td><td class="n">75<span class="bar" style="width:39%"></span></td><td>Gap. Proposed: <code>crm-recorder</code></td><td>Nothing.</td></tr>
       <tr><td>NDA and signature paperwork</td><td class="n">11</td><td class="n">66<span class="bar" style="width:34%"></span></td><td><code>records-clerk</code></td><td>Redlines and the signature.</td></tr>
       <tr><td>Weekly timesheet to invoice and update</td><td class="n">4</td><td class="n">64<span class="bar" style="width:33%"></span></td><td><code>books-recorder</code></td><td>Approving the invoice.</td></tr>
       <tr><td>Client access and onboarding</td><td class="n">8</td><td class="n">64<span class="bar" style="width:33%"></span></td><td><code>board-recorder</code></td><td>Nothing.</td></tr>
-      <tr><td>Vendor RFQ packets</td><td class="n">10</td><td class="n">60<span class="bar" style="width:31%"></span></td><td>New job, not yet owned</td><td>Choosing the vendor.</td></tr>
+      <tr><td>Vendor RFQ packets</td><td class="n">10</td><td class="n">60<span class="bar" style="width:31%"></span></td><td>Gap. Proposed: <code>records-clerk</code>, <code>loop-tracker</code></td><td>Choosing the vendor.</td></tr>
       <tr><td>Daily partner brief on cash and pipeline</td><td class="n">10</td><td class="n">60<span class="bar" style="width:31%"></span></td><td><code>ops-lead</code></td><td>The decisions in it.</td></tr>
       <tr><td>Inbox noise</td><td class="n">1,000</td><td class="n">45<span class="bar" style="width:23%"></span></td><td><code>ops-intake</code></td><td>Nothing.</td></tr>
     </tbody>
@@ -223,17 +232,46 @@ footer{border-top:1px solid var(--divider);margin-top:40px;padding:18px 0 40px;c
   <p class="note">Stays human on purpose: negotiation, price, creditor and privileged legal matters, payroll approval, design sign-off, and security response. The team reminds, tracks and files around those. It does not do them.</p>
 </section>
 
-<!--FIRSTRUN-->
+<section id="first-run">
+  <p class="eyebrow">First runs</p>
+  <h2>What happened and was never recorded.</h2>
+  <p>Each role was run once by hand, read-only, over recent weeks. Every line it produced is a proposal you can answer by number. Nothing was written anywhere.</p>
+  <div class="tbl"><table>
+    <thead><tr><th>Role</th><th class="n">Found</th><th>What it is</th><th>Read it in</th></tr></thead>
+    <tbody>
+      <tr><td><code>ops-intake</code></td><td class="n">47</td><td>Dated events from 3 to 7 December, in the fixed format every recorder reads. It classified 153 of 311 inbox messages and says so.</td><td><code>roles/ops-intake/</code></td></tr>
+      <tr><td><code>meeting-scribe</code></td><td class="n">68</td><td>Meeting outcomes that reached no system or the wrong one: 16 decisions, 13 promises, 6 meetings to schedule. 43 questions for the people who were in the room.</td><td><code>roles/meeting-scribe/</code></td></tr>
+      <tr><td><code>loop-tracker</code></td><td class="n">56</td><td>Open loops. 28 you owe, 28 owed to you. 11 overdue. Ten drafts written as text. Ten audit gaps found already closed.</td><td><code>OPEN_LOOPS.md</code></td></tr>
+      <tr><td><code>crm-recorder</code></td><td class="n">116</td><td>Proposed HubSpot writes, plus 24 questions on stale close dates. 7 flag the fraud records. 72 record things that happened.</td><td><code>roles/crm-recorder/</code></td></tr>
+      <tr><td><code>books-recorder</code></td><td class="n">45</td><td>Lines a bookkeeper can key without opening an email. $18,750 due and unraised. $69,430 overdue. At least 29 catch-up entries over five months.</td><td><code>roles/books-recorder/</code></td></tr>
+      <tr><td><code>obligations-keeper</code></td><td class="n">46</td><td>The first register of everything recurring the firm owes or must file. 17 dated or at risk. 35 with no due date readable from mail.</td><td><code>roles/obligations-keeper/</code></td></tr>
+      <tr><td><code>records-clerk</code></td><td class="n">50</td><td>The first contract register. 1 agreement verified as executed. 28 signed-looking documents unfiled. 41 filing actions proposed.</td><td><code>roles/records-clerk/</code></td></tr>
+      <tr><td><code>calendar-keeper</code></td><td class="n">10</td><td>Agreed meetings missing from the calendar. 15 open scheduling threads, 17 unanswered invitations, 8 deadline holds proposed.</td><td><code>roles/calendar-keeper/</code></td></tr>
+      <tr><td><code>board-recorder</code></td><td class="n">31</td><td>Proposed board writes. A project with a purchase order and an invoice still reads as not started. No sprint exists for the one starting 9 December.</td><td><code>roles/board-recorder/</code></td></tr>
+    </tbody>
+  </table></div>
+  <div class="cta">
+    <h3>The catalog: 273 jobs. 172 are done by nobody.</h3>
+    <p>Every job is one sentence: when this happens, record that, there, so this can start. 70 are done by hand today, 29 by an agent or an automation, and 31 work as they should.</p>
+    <ol>
+      <li>Two seats no agent fills. <span>A bookkeeper to key and reconcile. An IT provider for security and sign-in.</span></li>
+      <li>Jobs with no owner yet. <span>Event guest lists, vendor quote packets, the client access checklist, the daily partner brief.</span></li>
+      <li>The builders found 21 places where the design contradicted the evidence. <span>Each has a ruling, recorded in <code>ops/REVIEW_2026-12-07.md</code>.</span></li>
+    </ol>
+  </div>
+</section>
+
 
 <section id="decisions">
   <p class="eyebrow">Only you</p>
-  <h2>Six decisions the team cannot make.</h2>
+  <h2>Seven decisions the team cannot make.</h2>
   <ol class="dec">
     <li><p><b>May the team apply a change when nobody says no?</b> Today's standing rule is that no agent fixes a record without approval. The audit shows that rule is why records go stale.</p><p class="rec"><b>Recommendation:</b> keep every change on ask for the first two weeks. Then allow apply-after-two-days for one write type at a time, starting with deal next steps and board statuses, once each has ten clean days.</p></li>
-    <li><p><b>Who keeps the books?</b> No bill has been entered since August and the connector here cannot write to Xero. An agent can prepare the work. It cannot be the bookkeeper.</p><p class="rec"><b>Recommendation:</b> a fractional bookkeeper for a one-time catch-up of August to December, working from the list <code>books-recorder</code> produces each week. Decide the write path after that.</p></li>
-    <li><p><b>Start the scheduled runs?</b> Nothing is scheduled. Each role's prompt is written and starts in shadow mode, where it reports what it would have written and touches nothing.</p><p class="rec"><b>Recommendation:</b> start the first three (intake, meeting scribe, obligations) in shadow this week. They write only to their own files.</p></li>
+    <li><p><b>Who keeps the books?</b> No bill has been entered since August and the connector here cannot write to Xero. An agent can prepare the work. It cannot be the bookkeeper.</p><p class="rec"><b>Recommendation:</b> a fractional bookkeeper for a one-time catch-up of August to December, working from the packet <code>books-recorder</code> produces. The first packet exists: 45 lines. Decide the write path after that.</p></li>
+    <li><p><b>Start the scheduled runs?</b> Nothing is scheduled. Each role's prompt is written and starts in shadow mode, where it reports what it would have written and touches nothing.</p><p class="rec"><b>Recommendation:</b> start the first three (intake, meeting scribe, obligations) in shadow this week. They write only to their own files. Put <code>auditor</code> back on its Monday schedule at the same time: no write type can be promoted while nothing samples the writes.</p></li>
     <li><p><b>Remove the lookalike records from HubSpot?</b> Two contacts and a company on the fraud domain. Nothing has been touched.</p><p class="rec"><b>Recommendation:</b> yes. Mark them as fraud first so the history survives, then archive.</p></li>
     <li><p><b>Copy the design into the firm's canon?</b> The files live in the HoldCo OS repository. The agent registry in OneDrive does not know these roles exist, and it is at its size limit.</p><p class="rec"><b>Recommendation:</b> yes, as one approved step, with a snapshot first. The registry gets a pointer to a separate ops registry.</p></li>
+    <li><p><b>Turn off automatic contact creation from logged mail in HubSpot?</b> That setting is how the fraud domain got into the CRM, and it is now creating records from creditor mail. The connector cannot read or change it.</p><p class="rec"><b>Recommendation:</b> yes. The recorder creates contacts from real exchanges, on known domains, and asks about new ones.</p></li>
     <li><p><b>Three five-minute fixes that remove more work than any agent.</b> Reactivate Calendly. Put a working card on the Microsoft account. Connect the Brooks Stevens DocuSign login, since the connected one belongs to another entity.</p><p class="rec"><b>Recommendation:</b> do these first. The first one alone cuts the largest job on the list.</p></li>
   </ol>
 </section>
