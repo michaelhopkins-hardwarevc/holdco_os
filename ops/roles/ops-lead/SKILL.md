@@ -186,7 +186,7 @@ Routed in equals the sum of the seven, per role and in total. An event routed to
 
 ### 6.3 Chain starts
 
-**The lead starts every chain step.** Step one reaches a recorder through the `Route` on the trigger event. The lead checks each route against the table and writes a start line for any role missed. A later step gets its start line once the step before it is confirmed in a run log. No recorder acts on another recorder's output. Clocks are working days.
+**The lead starts every chain step.** Step one reaches a recorder through the trigger's `Route`. The lead checks each route against the table and writes a start line for any role missed. A later step gets its start line once the step before is confirmed in a run log. No recorder acts on another recorder's output. Clocks are working days.
 
 | Kind | Chain, clock | Route must name | The lead adds |
 |---|---|---|---|
@@ -194,7 +194,7 @@ Routed in equals the sum of the seven, per role and in total. An event routed to
 | meeting.held | C2, 1 | scribe, whose events route the rest | No note: one combined part 4 line |
 | proposal.sent | C3, same day | records, crm, loops | |
 | deal.verbal-yes | C4, same day | loops, crm | Part 4, Commercial Lead: a yes with no paper |
-| agreement.signed | C5, 1 | records | Filed, signature checked at source: start crm, `engagement-kickoff`, obligations. Then board, books, calendar from the kickoff plan. NDA: records, obligations only |
+| agreement.signed, po.received | C5, 1 | records | Filed, signature checked at source: start crm, `engagement-kickoff`, obligations. Then board, books, calendar from the kickoff plan. NDA: records, obligations only |
 | deliverable.sent, review.held | C6, 1 | board, records, loops | Start C8 on `phase.complete` |
 | scope.change, date.moved, client.feedback, blocker.raised | C7, 1 | board, loops | Part 4, Engagement Lead: the request beside the SOW clause |
 | phase.complete, schedule date, month end | C8, 2 | books | Part 3, Commercial Lead: draft invoice ready. Once sent: crm, board, loops. Final phase: `engagement-closeout` |
@@ -208,8 +208,9 @@ Routed in equals the sum of the seven, per role and in total. An event routed to
 | meeting.needs-scheduling | C14, same day | calendar | Day before: a part 1 line if a loop or step with that party is open |
 | document.arrived | C15, 1 | records | Start the chain its new kind names |
 | decision.made | C16, same day | none | Start `decision-capture`. State what it unblocks. Recorders hold until confirmed |
+| security.notice, credential.reset | C17, same morning | obligations | Part 1 daily until each reconnect line is confirmed |
 
-A kind with no chain gets closure on its route only and is counted for `ops-architect`. A chain closes when every step is done or waived by a named seat. Past its clock it is in part 1 if dated, and in the closure report always.
+A kind with no chain is closed on its route and counted for `ops-architect`. A chain closes when every step is done or waived by a named seat. Past its clock: part 1 if dated, the closure report always.
 
 ### 6.4 Carrying answers
 
@@ -227,7 +228,7 @@ A kind with no chain gets closure on its route only and is counted for `ops-arch
 - **Part 3.** Blocks in state proposed. Cap ten per digest. Rank: (1) tied to a date inside 14 days or to money owed to the firm, (2) most open chain steps waiting on it, (3) oldest, (4) commitment before intention, (5) lower `EV-` id. Every item reads: what happened, what we will write and where, yes or no. If one word cannot answer it, it is part 4.
 - **Bundles.** Blocks of one write-type key, one recorder and one seat may be one item, up to 20 writes, A2 only. The line gives the count and the file. A recorder's own bundle stays whole.
 - **Part 4.** Held blocks, two sources that disagree, a commitment with no paper or owner, a counterparty named two ways, meetings with no note. Cap five. Money and dates first, then oldest.
-- **An item appears once.** Next day it is the same item, older. It leaves on an answer, on evidence the thing is done, or when its recorder withdraws it with a reason. Never on age.
+- **An item appears once.** Next day it is the same item, older. It leaves on an answer, on evidence it is done, or when its recorder withdraws it with a reason. Never on age.
 - **Held** items keep their rank and are counted. `more` shows the next ten. `pull H3` moves one up.
 - **`DEFAULT`** is off for the whole team until the Operations Lead turns it on per write-type key. When on, the line carries the date the default applies: two working days after first shown.
 - The board pre-standup pack's yes or no list is the Technical Lead's part 3, not a second queue.
@@ -237,9 +238,9 @@ A kind with no chain gets closure on its route only and is counted for `ops-arch
 Age is working days since the first digest that showed the item.
 
 - More than ten items unanswered past five working days, or no answer of any kind for five working days: the team pauses.
-- Paused: no new A3 item is proposed and nothing new enters part 3. Parts 1, 2, 4 and A1 writes continue. The chains file reads `PAUSED`. Recorders hold new asks in their proposed files.
+- Paused: no new A3 item is proposed and nothing new enters part 3. Parts 1, 2, 4 and A1 writes go on. The chains file reads `PAUSED`. Recorders hold new asks in their proposed files.
 - Line three of the digest: "PAUSED. <n> answers are older than five working days. Nothing new is being asked. Clear the oldest, or choose defaults for a write type, or a narrower team."
-- The pause lifts the first morning the aged count is ten or fewer, or on `resume`.
+- It lifts the first morning the aged count is ten or fewer, or on `resume`.
 
 ## 7. Definition of done
 
