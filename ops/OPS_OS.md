@@ -175,7 +175,7 @@ Everything the team writes about its own work lives in `_PROJECTS\_SHARED\OPS\`.
 |---|---|---|
 | `ledger/EVENTS_<date>.md` | `ops-intake`, `meeting-scribe` | One block per event. See the format below |
 | `proposed/<role>_<date>.md` | each recorder | What it would write or did write, with before, after, evidence, level. A role that runs twice a day adds `_pm` to the second file |
-| `runs/<role>_<date>.md` | each role | The run log: sources read with counts and read times, what was skipped and why, dark surfaces named |
+| `runs/<role>_<date>_<HHMM>.md` | each role | The run log: sources read with counts and read times, what was skipped and why, dark surfaces named |
 | `OPS_DIGEST_<date>.md` | `ops-lead` | The approval queue |
 | `answers/ANSWERS_<date>.md` | Michael, or `ops-lead` transcribing his reply | The yes and no |
 | `OPEN_LOOPS.md` | `loop-tracker` | Promises made, promises owed, each with a date and a state |
@@ -188,10 +188,11 @@ Everything the team writes about its own work lives in `_PROJECTS\_SHARED\OPS\`.
 
 ```
 ### EV-<date>-<nnn>
+Parent:      <the meeting.held event this was extracted from, or none>
 When:        <timestamp US Central, or "cannot be established">
 Surface:     <mail | calendar | teams | granola | docusign | bank | inbox | form | monday | hubspot>
 Evidence:    <message id, event id, note id, envelope id, or file item id>
-Entity:      <Brooks Stevens | Marmik | Vault | Slate | Design Intelligence | Family Office | Personal | unknown>
+Entity:      <an entity as `marmik-canon` names it, or Personal, or unknown. A client or counterparty is never an entity>
 Program:     <program or "none">
 Counterparty: <person, company>
 What:        <one line, plain>
@@ -201,7 +202,7 @@ Route:       <recorders that should act>
 Confidence:  <high | medium | low>, with the reason when not high
 ```
 
-Personal and family events are counted and never described. They get an event id, `Entity: Personal`, and no `What` line.
+Personal and family events are counted and never described. They get an event id, `Entity: Personal`, and no `What` line. A ledger file that would pass 20KB continues in a second file with `_b` before the extension. Where two surfaces give one event different ids, the block carries both.
 
 ---
 
@@ -221,16 +222,11 @@ Every scheduled role states its place in the day's sequence and what it reads fr
 
 ## 9. What this does to the existing team
 
-Nothing is retired tonight. Design rule 11 holds: a running task keeps running until its replacement carries every part of its scope.
+Nothing is retired tonight. Design rule 11 holds: a running task keeps running until its replacement carries every part of its scope. The role by role mapping is the table in `ROLES.md`, "How this maps to what already exists". Three points carry the weight:
 
-- `delivery-scribe` keeps its nightly sweep and its `STATE.md` write. When `ops-intake` has ten clean working days, the scribe is re-pointed to read the ledger for its nine programs and stops sweeping. One sweep, two write targets, as already decided.
-- The morning brief and inbox triage keep running. The Ops Digest is designed to absorb both. They are retired only when Michael says the digest replaced them.
-- `commercial-hygiene`, `account-growth`, `commercial-lead` and `time-and-margin` are analysts, not recorders. They read records. They get better when the records are current and they stay out of the recording path. `account-growth` stops having to find conversations that reached no system, because fewer will exist.
-- `follow-up-drafter` from the Compound design is `loop-tracker`'s drafting half and is built there, not twice.
-- `engagement-kickoff` is a link in the signed-agreement chain. `records-clerk` files the document and the Operations Lead starts the kickoff.
-- The Studio Coordinator, deferred to 2027, is `board-recorder`. The board-status half of its scope is built here under a narrower name. Its unblocking half stays deferred.
-- `auditor` gains the recorders' logs as a sampled input.
-- The HoldCo OS capture job is the same enumeration as `ops-intake` in structured form. The ledger file is the interim. The capture table becomes the feed when the app can serve it. Both are held open on purpose until one proves better.
+- `delivery-scribe`, the morning brief and inbox triage keep running. The scribe is re-pointed to the ledger after `ops-intake` has ten clean working days. The brief and triage are retired only when the Operations Lead says the digest replaced them.
+- The analysts (`commercial-hygiene`, `account-growth`, `commercial-lead`, `time-and-margin`) read records and stay out of the recording path.
+- The HoldCo OS capture job is the same enumeration as `ops-intake` in structured form. The ledger file is the interim. Both are held open on purpose until one proves better.
 
 ---
 

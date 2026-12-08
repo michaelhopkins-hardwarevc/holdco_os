@@ -48,7 +48,7 @@ Read in this order.
 - Which Granola account answered.
 - Transcript state by probe: `available` or `refused, <reason>`. On 2026-12-07 Granola refused (plan reports as free) and Teams returned 403 (tenant setting): 0 of 75 readable.
 - The Microsoft 365 write tools are present.
-- The offset each source returns. Measured 2026-12-08: Granola `-07:00`, calendar Central, different ids for the same event.
+- The offset each source returns. Measured 2026-12-07: Granola `-07:00`, calendar Central, different ids for the same event.
 
 **Dark surfaces, named in every run log.** Phone calls. In-person and shop floor talk. Texts. Meetings on someone else's link. Meetings the note owner did not attend. Notes in another person's Granola. Teams transcripts while the tenant blocks them.
 

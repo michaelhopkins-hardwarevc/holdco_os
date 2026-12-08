@@ -16,11 +16,11 @@ The fixed vocabulary `ops-intake` and `meeting-scribe` use in the `Kind` field. 
 |---|---|
 | Relationship | `contact.new`, `intro.made`, `lead.inbound`, `meeting.booked`, `meeting.held`, `relationship.quiet` |
 | Sale | `proposal.requested`, `proposal.sent`, `proposal.response`, `deal.verbal-yes`, `agreement.sent`, `agreement.signed`, `deal.lost` |
-| Delivery | `program.kickoff`, `deliverable.sent`, `client.feedback`, `review.held`, `date.moved`, `scope.change`, `blocker.raised`, `phase.complete`, `program.closed` |
+| Delivery | `program.kickoff`, `deliverable.sent`, `client.feedback`, `review.held`, `date.moved`, `scope.change`, `blocker.raised`, `program.on-hold`, `program.resumed`, `phase.complete`, `program.closed` |
 | Money in | `invoice.due`, `invoice.sent`, `payment.received`, `invoice.overdue` |
 | Money out | `bill.received`, `bill.due`, `payment.made`, `expense.receipt`, `payment.failed` |
 | Admin | `obligation.notice`, `vendor.form-request`, `contractor.engaged`, `subscription.change`, `hr.notice`, `security.notice`, `credential.reset` |
-| Cross-cutting | `decision.made`, `promise.made`, `promise.received`, `request.received`, `meeting.needs-scheduling`, `document.arrived` |
+| Cross-cutting | `decision.made`, `figure.stated`, `promise.made`, `promise.received`, `request.received`, `meeting.needs-scheduling`, `document.arrived` |
 
 ---
 
@@ -38,14 +38,14 @@ Not in this chain: vendors, recruiters, sales pitches to the firm. Those route t
 
 ## C2. A meeting is held
 
-**Trigger:** `meeting.held`. A calendar event with an outside party whose end time has passed, or a Granola note, or a Teams transcript. Clock: one working day.
+**Trigger:** `meeting.held`. A calendar event whose end time has passed, or a Granola note, or a Teams transcript. Internal meetings are in scope: the standup is where most open items are carried aloud. Steps 2, 3 and 6 apply only where an outside party attended. Clock: one working day.
 
 1. `meeting-scribe` reads the note or transcript and emits one event per decision, commitment, figure, scope change, new party and next step. Ledger. **A0.** If there is no note and no transcript, it emits a single `meeting.held` event marked `Evidence: calendar only` and asks one question in the digest: what came out of it.
 2. `crm-recorder` logs the meeting on the contact, company and deal, with the scribe's extract as the note body. HubSpot. **A1.**
 3. `crm-recorder` proposes the next step and its date on the deal. HubSpot. **A2.**
-4. `board-recorder` posts client feedback or decisions as an update on the program item. Monday. **A1.** Proposes any date or status change. **A2.**
+4. `board-recorder` posts client feedback as an update on the program item. Monday. **A1.** A date or status change that follows from dated evidence is proposed. **A2.** A change that rests on a decision waits until that decision is confirmed, per C16 step 3.
 5. `loop-tracker` adds every promise made and promise received to `OPEN_LOOPS.md`. **A1.**
-6. `loop-tracker` drafts the recap email to the outside party. Outlook draft. **A2**, human sends.
+6. `loop-tracker` drafts the recap email to the outside party. Outlook draft. **A3**, human sends.
 7. `calendar-keeper` checks the agreed next meeting is on the calendar. If not, proposes it. **A2.**
 8. `decision-capture` receives anything that reads as a decision of record, as an `RD-PROPOSED` candidate. **A2** through the existing channel.
 
