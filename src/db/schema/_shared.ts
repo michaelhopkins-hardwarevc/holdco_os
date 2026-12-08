@@ -104,6 +104,7 @@ export const sourceSystem = pgEnum("source_system", [
   "google",
   "monday",
   "hubspot",
+  "miro",
 ]);
 
 // How a crosswalk_party row matches an external counterparty to a client.

@@ -117,6 +117,7 @@ export function composeEvidence(
   let emails = 0;
   let monday = 0;
   let hubspot = 0;
+  let miro = 0;
   let other = 0;
   const domains = new Set<string>();
   let subject: string | null = null;
@@ -126,6 +127,7 @@ export function composeEvidence(
     else if (t === "email_sent") emails++;
     else if (t.startsWith("monday")) monday++;
     else if (t.startsWith("hubspot")) hubspot++;
+    else if (t.startsWith("miro")) miro++;
     else other++;
     if (t === "email_sent" && e.counterparty) domains.add(e.counterparty);
     if (!subject && e.subject) subject = e.subject;
@@ -140,6 +142,8 @@ export function composeEvidence(
   }
   if (monday) parts.push(n(monday, "Monday update", "Monday updates"));
   if (hubspot) parts.push(n(hubspot, "HubSpot activity", "HubSpot activities"));
+  // One Miro event is one minute in which the person touched the board.
+  if (miro) parts.push(n(miro, "minute of Miro edits", "minutes of Miro edits"));
   if (other) parts.push(n(other, "activity", "activities"));
   if (subject) parts.push(`"${subject.slice(0, 60)}"`);
   return parts.join(" · ") || "activity";
@@ -147,15 +151,28 @@ export function composeEvidence(
 
 /** Distinct source refs behind a block, strongest kinds first, capped. */
 function learnHintsOf(events: DraftInputEvent[]): string[] {
-  const order = ["monday_board", "hubspot_deal", "sharepoint", "email_domain"];
+  const order = [
+    "monday_board",
+    "hubspot_deal",
+    "miro_board",
+    "sharepoint",
+    "email_domain",
+  ];
   const refs = [...new Set(events.map((e) => e.sourceRef).filter((r): r is string => !!r))];
   refs.sort((a, b) => order.indexOf(a.split(":")[0]) - order.indexOf(b.split(":")[0]));
   return refs.slice(0, 5);
 }
 
-/** Human label of the refs on a block, for the "pick a charge" evidence. */
+/**
+ * Human label of the refs on a block, for the "pick a charge" evidence. A
+ * Miro board is left out: its id means nothing to a person, and its name is
+ * already the quoted subject of the evidence line.
+ */
 export function describeHints(hints: string[]): string {
-  return hints.map(describeSourceRef).join(", ");
+  return hints
+    .filter((h) => !h.startsWith("miro_board:"))
+    .map((h) => describeSourceRef(h))
+    .join(", ");
 }
 
 /**

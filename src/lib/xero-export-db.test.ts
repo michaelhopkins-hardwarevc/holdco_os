@@ -1,9 +1,8 @@
 // @vitest-environment node
-import { eq } from "drizzle-orm";
+import { and, eq } from "drizzle-orm";
 import { afterEach, beforeEach, describe, expect, it } from "vitest";
 import {
   auditLog,
-  client,
   crosswalkProject,
   entity,
   invoice,
@@ -32,14 +31,32 @@ afterEach(async () => {
   await pg.close();
 });
 
-async function setupInvoice(subtotal = 75000) {
+// The invoice is raised on one named seeded project. A bare "first crosswalk
+// row" is whichever row Postgres hands back first, and the three seeded
+// projects produce different References, so the project is always chosen by
+// its code.
+async function setupInvoice({
+  projectCode = "P-6055",
+  subtotal = 75000,
+}: { projectCode?: string; subtotal?: number } = {}) {
   await seed(db);
   const [ent] = await db.select().from(entity);
   const [u] = await db.select().from(user);
+  const [proj] = await db
+    .select()
+    .from(project)
+    .where(and(eq(project.entityId, ent.id), eq(project.code, projectCode)));
+  if (!proj) throw new Error(`Seed has no project ${projectCode}.`);
   const [xw] = await db
     .select()
     .from(crosswalkProject)
-    .where(eq(crosswalkProject.entityId, ent.id));
+    .where(
+      and(
+        eq(crosswalkProject.entityId, ent.id),
+        eq(crosswalkProject.projectId, proj.id),
+      ),
+    );
+  if (!xw) throw new Error(`Seed has no crosswalk for ${projectCode}.`);
   const scope = { organizationId: ent.organizationId, entityId: ent.id };
 
   const [inv] = await db
@@ -117,25 +134,20 @@ describe("exportInvoiceToXero", () => {
     // The pushed draft reconciles to the app invoice subtotal.
     expect(reconcileDraftCents(calls[0])).toBe(75000);
     // The Reference carries the project, because a Xero template cannot print
-    // the tracking tag. Built from the seeded project, not hard-coded.
-    const [proj] = await db
-      .select()
-      .from(project)
-      .where(eq(project.id, xw.projectId));
-    const [cli] = await db
-      .select()
-      .from(client)
-      .where(eq(client.id, xw.clientId));
-    // The code on the Reference is the Ajera/Xero number (the tracking option),
-    // so what the client reads matches what the books are tagged with. The
-    // seeded option is written "P-6055 Plow Platform", code plus name, so the
-    // name is not repeated after it.
+    // the tracking tag. The code on it is the Ajera/Xero number (the tracking
+    // option), so what the client reads matches what the books are tagged
+    // with. The seeded option is written "P-6055 Plow Platform", code plus
+    // name, so the name is not repeated after it. The string is spelled out
+    // because it is what a client reads on the invoice.
+    expect(xw.xeroTrackingOption).toBe("P-6055 Plow Platform");
     expect(calls[0].reference).toBe(
-      `${xw.xeroTrackingOption} ${cli.name} - Jul 27-31 2026`,
+      "P-6055 Plow Platform LeMans Corporation - Jul 27-31 2026",
     );
-    expect(proj.name).toBeTruthy();
     expect(calls[0].lines).toHaveLength(2);
-    expect(calls[0].lines[0].trackingOption).toBe(xw.xeroTrackingOption);
+    expect(calls[0].lines.map((l) => l.trackingOption)).toEqual([
+      "P-6055 Plow Platform",
+      "P-6055 Plow Platform",
+    ]);
 
     const [after] = await db
       .select()
@@ -149,6 +161,31 @@ describe("exportInvoiceToXero", () => {
       .from(auditLog)
       .where(eq(auditLog.recordId, inv.id));
     expect(audits.some((a) => a.action === "xero_export")).toBe(true);
+  });
+
+  it("adds the project name to the Reference when the tracking option does not carry it", async () => {
+    // P-6041 is seeded with the option "P-6041 GermPass" and the project name
+    // "GermPass Development". The option does not contain the whole name, so
+    // the builder keeps the name rather than lose "Development". This is the
+    // state an app project is in when its name and its Xero option have
+    // drifted apart; a project sync makes the two agree again.
+    const { ent, inv, xw, actor } = await setupInvoice({
+      projectCode: "P-6041",
+    });
+    const { provider, calls } = fakeProvider();
+
+    await exportInvoiceToXero(db, actor, provider, ent.id, inv.id);
+
+    expect(xw.xeroTrackingOption).toBe("P-6041 GermPass");
+    expect(calls).toHaveLength(1);
+    expect(calls[0].reference).toBe(
+      "P-6041 GermPass MicroLumix (Bioscience Technologies) - GermPass Development - Jul 27-31 2026",
+    );
+    // The books are still tagged with the option exactly as Xero spells it.
+    expect(calls[0].lines.map((l) => l.trackingOption)).toEqual([
+      "P-6041 GermPass",
+      "P-6041 GermPass",
+    ]);
   });
 
   it("is idempotent — a second push returns the existing id without re-sending", async () => {
@@ -168,7 +205,7 @@ describe("exportInvoiceToXero", () => {
 
   it("aborts (does not push) when the invoice does not reconcile", async () => {
     // Subtotal deliberately wrong vs the lines (which total 75000).
-    const { ent, inv, actor } = await setupInvoice(99999);
+    const { ent, inv, actor } = await setupInvoice({ subtotal: 99999 });
     const { provider, calls } = fakeProvider();
 
     await expect(

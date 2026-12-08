@@ -76,10 +76,14 @@ export async function applyTimesheet(
     });
     seen.add(key);
 
-    // Rates/billable auto-populate from the resource but a manager can override
-    // them per cell. Indirect time never bills.
-    const billRate = cell.billRate ?? res.billRate;
-    const costRate = cell.costRate ?? res.costRate;
+    const found = existingByKey.get(key);
+
+    // Rates auto-populate from the resource. An admin can override them per
+    // cell. A cell that carries no rate (the grid of someone who may not see
+    // money) keeps the rate already stored on the entry, so an override
+    // survives that person's next save. Indirect time never bills.
+    const billRate = cell.billRate ?? found?.billRate ?? res.billRate;
+    const costRate = cell.costRate ?? found?.costRate ?? res.costRate;
     const billable =
       cell.chargeType === "project" ? (cell.billable ?? true) : false;
     const { billableAmount, costAmount } = computeAmounts({
@@ -88,7 +92,6 @@ export async function applyTimesheet(
       billRate,
       costRate,
     });
-    const found = existingByKey.get(key);
 
     if (!Number.isFinite(hours) || hours <= 0) {
       if (found) {

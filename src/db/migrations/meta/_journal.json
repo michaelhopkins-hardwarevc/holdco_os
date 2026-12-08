@@ -148,6 +148,20 @@
       "when": 1796260474485,
       "tag": "0020_xero_tracking_option_id",
       "breakpoints": true
+    },
+    {
+      "idx": 21,
+      "version": "7",
+      "when": 1796322989566,
+      "tag": "0021_miro_source",
+      "breakpoints": true
+    },
+    {
+      "idx": 22,
+      "version": "7",
+      "when": 1796323630407,
+      "tag": "0022_money_privacy",
+      "breakpoints": true
     }
   ]
 }

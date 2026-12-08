@@ -103,7 +103,8 @@ export async function draftSignalsForResource(
       : b.indirectCodeId
         ? `${b.workDate}:i:${b.indirectCodeId}`
         : `${b.workDate}:u:${b.learnHints[0] ?? b.anchorEventId}`;
-    const hintLabel = b.learnHints.length ? ` · ${describeHints(b.learnHints)}` : "";
+    const hintText = describeHints(b.learnHints);
+    const hintLabel = hintText ? ` · ${hintText}` : "";
     const evidence = resolved
       ? b.evidence
       : `Pick a charge · ${b.evidence}${hintLabel}`;

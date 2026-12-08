@@ -4,6 +4,7 @@ import {
   count,
   desc,
   eq,
+  getTableColumns,
   gte,
   inArray,
   isNotNull,
@@ -30,12 +31,16 @@ import {
   membership,
   payment,
   phase,
+  phaseMoney,
   project,
+  projectMoney,
   resource,
+  resourceMoney,
   signal,
   signalRule,
   sourceRefRule,
   timeEntry,
+  timeEntryMoney,
   user,
 } from "@/db/schema";
 
@@ -49,6 +54,43 @@ export type QueryDb = PgDatabase<
   FullSchema,
   ExtractTablesWithRelations<FullSchema>
 >;
+
+// --- Money columns (migration 0022) ----------------------------------------
+//
+// The database refuses a rate or dollar column of project, phase, resource,
+// time_entry and assignment to every login. A loader that wants one left-joins
+// the table's money view on `id` and reads it from there. The view has a row
+// only where the caller is owner or admin of the entity, so everyone else gets
+// null and the page still loads. Never select these columns from the base
+// table in a read: it fails for every signed-in member, owners included.
+//
+// The sets below are "every column of the table", with the money columns
+// swapped for the view's.
+
+const { contractValue: _projectContractValue, ...projectOpenColumns } =
+  getTableColumns(project);
+const projectColumns = {
+  ...projectOpenColumns,
+  contractValue: projectMoney.contractValue,
+};
+
+const { budgetAmount: _phaseBudgetAmount, ...phaseOpenColumns } =
+  getTableColumns(phase);
+const phaseColumns = {
+  ...phaseOpenColumns,
+  budgetAmount: phaseMoney.budgetAmount,
+};
+
+const {
+  billRate: _resourceBillRate,
+  costRate: _resourceCostRate,
+  ...resourceOpenColumns
+} = getTableColumns(resource);
+const resourceColumns = {
+  ...resourceOpenColumns,
+  billRate: resourceMoney.billRate,
+  costRate: resourceMoney.costRate,
+};
 
 export function listClients(db: QueryDb, entityId: string) {
   return db
@@ -100,11 +142,12 @@ export function listProjects(
       name: project.name,
       type: project.type,
       status: project.status,
-      contractValue: project.contractValue,
+      contractValue: projectMoney.contractValue,
       clientName: client.name,
     })
     .from(project)
     .innerJoin(client, eq(client.id, project.clientId))
+    .leftJoin(projectMoney, eq(projectMoney.id, project.id))
     .where(
       and(
         eq(project.entityId, entityId),
@@ -117,8 +160,9 @@ export function listProjects(
 
 export function getProject(db: QueryDb, entityId: string, projectId: string) {
   return db
-    .select()
+    .select(projectColumns)
     .from(project)
+    .leftJoin(projectMoney, eq(projectMoney.id, project.id))
     .where(
       and(
         eq(project.id, projectId),
@@ -131,8 +175,9 @@ export function getProject(db: QueryDb, entityId: string, projectId: string) {
 
 export function listPhases(db: QueryDb, entityId: string, projectId: string) {
   return db
-    .select()
+    .select(phaseColumns)
     .from(phase)
+    .leftJoin(phaseMoney, eq(phaseMoney.id, phase.id))
     .where(
       and(
         eq(phase.entityId, entityId),
@@ -157,8 +202,9 @@ export function listResources(
   opts?: { activeOnly?: boolean },
 ) {
   return db
-    .select()
+    .select(resourceColumns)
     .from(resource)
+    .leftJoin(resourceMoney, eq(resourceMoney.id, resource.id))
     .where(
       and(
         eq(resource.entityId, entityId),
@@ -171,8 +217,9 @@ export function listResources(
 
 export function getResource(db: QueryDb, entityId: string, resourceId: string) {
   return db
-    .select()
+    .select(resourceColumns)
     .from(resource)
+    .leftJoin(resourceMoney, eq(resourceMoney.id, resource.id))
     .where(
       and(
         eq(resource.id, resourceId),
@@ -346,8 +393,9 @@ export function getResourceForUser(
   userId: string,
 ) {
   return db
-    .select()
+    .select(resourceColumns)
     .from(resource)
+    .leftJoin(resourceMoney, eq(resourceMoney.id, resource.id))
     .where(
       and(
         eq(resource.entityId, entityId),
@@ -377,17 +425,19 @@ export function getWeekEntries(
       phaseId: timeEntry.phaseId,
       indirectCodeId: timeEntry.indirectCodeId,
       billable: timeEntry.billable,
-      billRate: timeEntry.billRate,
-      costRate: timeEntry.costRate,
-      billableAmount: timeEntry.billableAmount,
-      costAmount: timeEntry.costAmount,
+      billRate: timeEntryMoney.billRate,
+      costRate: timeEntryMoney.costRate,
+      billableAmount: timeEntryMoney.billableAmount,
+      costAmount: timeEntryMoney.costAmount,
       status: timeEntry.status,
       notes: timeEntry.notes,
       projectCode: project.code,
+      projectName: project.name,
       phaseName: phase.name,
       indirectCodeLabel: indirectCode.code,
     })
     .from(timeEntry)
+    .leftJoin(timeEntryMoney, eq(timeEntryMoney.id, timeEntry.id))
     .leftJoin(project, eq(project.id, timeEntry.projectId))
     .leftJoin(phase, eq(phase.id, timeEntry.phaseId))
     .leftJoin(indirectCode, eq(indirectCode.id, timeEntry.indirectCodeId))
@@ -425,6 +475,7 @@ export function listOpenSignals(
       proposedHours: signal.proposedHours,
       confidence: signal.confidence,
       projectCode: project.code,
+      projectName: project.name,
       phaseName: phase.name,
       indirectCodeLabel: indirectCode.code,
     })
@@ -464,6 +515,7 @@ export function listPeerChargesForSharedIds(
       phaseId: signal.phaseId,
       indirectCodeId: signal.indirectCodeId,
       projectCode: project.code,
+      projectName: project.name,
       phaseName: phase.name,
       indirectCodeLabel: indirectCode.code,
     })
@@ -579,13 +631,14 @@ export function listTimeEntries(db: QueryDb, entityId: string) {
       indirectCode: indirectCode.code,
       hours: timeEntry.hours,
       billable: timeEntry.billable,
-      billRate: timeEntry.billRate,
-      billableAmount: timeEntry.billableAmount,
-      costAmount: timeEntry.costAmount,
+      billRate: timeEntryMoney.billRate,
+      billableAmount: timeEntryMoney.billableAmount,
+      costAmount: timeEntryMoney.costAmount,
       status: timeEntry.status,
       notes: timeEntry.notes,
     })
     .from(timeEntry)
+    .leftJoin(timeEntryMoney, eq(timeEntryMoney.id, timeEntry.id))
     .innerJoin(resource, eq(resource.id, timeEntry.resourceId))
     .leftJoin(project, eq(project.id, timeEntry.projectId))
     .leftJoin(phase, eq(phase.id, timeEntry.phaseId))
@@ -708,6 +761,7 @@ export function listCrosswalkProjects(db: QueryDb, entityId: string) {
       clientName: client.name,
       mondayBoardId: crosswalkProject.mondayBoardId,
       hubspotDealId: crosswalkProject.hubspotDealId,
+      miroBoardId: crosswalkProject.miroBoardId,
       sharepointFolder: crosswalkProject.sharepointFolder,
       xeroTrackingOption: crosswalkProject.xeroTrackingOption,
     })
