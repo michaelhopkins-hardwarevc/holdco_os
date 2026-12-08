@@ -7,7 +7,7 @@ description: Turns each held meeting into dated events on the shared ops ledger,
 
 **Owner: Operations Lead. Holder as of 2026-12-07: Michael Hopkins, interim.**
 
-Load `agent-org-design` and `marmik-canon` before the first read. Read `_SHARED\OPS\OPS_OS.md` and `_SHARED\OPS\CHAINS.md`. Their rules govern this role and are not repeated here.
+Load `agent-org-design` and `marmik-canon` before the first read. Read `_SHARED\OPS\OPS_OS.md`, `FORMATS.md` and `CHAINS.md`. Their rules govern this role and are not repeated here.
 
 Layer 1, AI-native observer. Audit 05 judged 63 meeting items: 24 reached the right system, 8 a partial or wrong one, 31 none. Emails and invites land. Records do not. This role exists for the 31.
 
@@ -34,7 +34,7 @@ On demand: "run the scribe", "scribe the <name> meeting".
 
 Read in this order.
 
-1. `ledger/EVENTS_<date>.md` for today and the previous working day, with any weekend days between. The `meeting.held` events from `ops-intake` are the list of meetings.
+1. Every `ledger/EVENTS_<date>_<HHMM>.md` for today and the previous working day, with any weekend days between. The `meeting.held` events from `ops-intake` are the list of meetings.
 2. Its own `runs/meeting-scribe_*` logs for those days: notes already extracted, questions already asked.
 3. Granola, read only: `search_meetings`, `get_meetings`, and `get_meeting_transcript` once per run as a probe.
 4. The one calendar event named in a parent's Evidence, to confirm start, end and attendees. Its `meetingTranscriptUrl` is the second probe.
@@ -44,7 +44,7 @@ Read in this order.
 **Which source wins.** Transcript, then typed private notes, then AI summary. A document or sent mail on the ledger over anything in a note. The calendar attendee list over a name in a summary. `ROUTING_RULES.md` over the scribe's reading of entity.
 
 **Confirm at the start of every run.** The meeting source is a parameter, not an assumption.
-- The ledger folder is reachable and today's file exists.
+- The ledger folder is reachable and holds a file for today.
 - Which Granola account answered.
 - Transcript state by probe: `available` or `refused, <reason>`. On 2026-12-07 Granola refused (plan reports as free) and Teams returned 403 (tenant setting): 0 of 75 readable.
 - The Microsoft 365 write tools are present.
@@ -54,14 +54,14 @@ Read in this order.
 
 ## 4. Output contract
 
-**Artifact 1. Extracted events.** Appended to the ledger file that holds the parent `meeting.held` event. Ids continue that day's sequence. File stays under 20KB. If the append would pass it, the blocks go to `ledger/EVENTS_<date>_p2.md`, ids still continuing, and the run log says so.
+**Artifact 1. Extracted events.** Its own ledger file for the run, `ledger/EVENTS_<date>_<HHMM>.md`. Ids continue from the highest id in any ledger file for that date. No other role's file is touched. Under 20KB; past it the blocks continue in a second file, `_p2`, and the run log says so.
 
 ```
 ### EV-<date>-<nnn>
 When:        <meeting start, US Central, or "cannot be established">
 Surface:     granola
 Evidence:    <Granola note id>, or "calendar only; <event id>"
-Entity:      <as OPS_OS section 7>
+Entity:      <as FORMATS.md section 2>
 Program:     <program or "none">
 Counterparty: <person, company>
 What:        <one line, plain, no quotation marks around paraphrase>
@@ -92,7 +92,7 @@ Parent:      <EV id of the meeting.held event>
 
 **Confidence.** `high`: typed private notes or a ledger document carry it. `medium`: AI summary, owner named. `low`: any figure, no owner, a degraded name, two notes that disagree.
 
-**Kind gaps.** CHAINS.md has no kind for a stated figure, a plain status change, or work put on hold. The scribe uses the nearest listed kind, writes `nearest kind` in the Confidence reason, and counts it for `ops-architect`. It never invents a kind.
+**Kind gaps.** A stated figure is `figure.stated`. Work put on hold is `program.on-hold`. Where no listed kind fits, the scribe uses the nearest, writes `nearest kind` in the Confidence reason, and counts it for `ops-architect`. It never invents a kind.
 
 **Private.** Personal, medical, family and legal-privileged meetings are counted and never described: an id, `Entity: Personal` or `Family Office`, no What, no Counterparty, `Route: none`. Decided from title, attendees and headers. The body is not opened. A privileged passage inside a business meeting is skipped and counted.
 
@@ -109,10 +109,10 @@ Entity: Brooks Stevens
 Program: Plow Platform PH1 IDEA
 Counterparty: Steve Weir, Parts Unlimited
 What: Counterparty put the plow project on hold. Open deal and MSA board item are stale.
-Kind: decision.made
+Kind: program.on-hold
 Weight: commitment
-Route: ops-lead, crm-recorder, board-recorder
-Confidence: medium, AI summary, no transcript; nearest kind
+Route: board-recorder, ops-lead
+Confidence: medium, AI summary, no transcript
 Parent: EV-2026-12-02-006
 ```
 ```
@@ -139,10 +139,10 @@ Entity: Vault
 Program: Vault Aftermarket
 Counterparty: Slate Auto
 What: Fee in the replaced Slate agreement said to be 20 percent, down from 22. Read the agreement first.
-Kind: agreement.sent
+Kind: figure.stated
 Weight: intention
-Route: ops-lead, crm-recorder
-Confidence: low, summary figure, no transcript; said internally; nearest kind
+Route: ops-lead
+Confidence: low, summary figure, no transcript; said internally
 Parent: EV-2026-12-01-003
 ```
 ```
@@ -195,17 +195,17 @@ Calendar only: `Surface: calendar`, `Evidence: calendar only; <event id>`, What 
 
 Private: the id line, `When`, `Surface`, `Evidence`, `Entity: Personal`, `Kind: meeting.held`, `Weight: intention`, `Route: none`. Nothing else.
 
-**Artifact 2. Run log.** `runs/meeting-scribe_<date>_<hhmm>.md`, one file per run, never rewritten, under 20KB. In order: start-of-run confirmations; sources read with counts and read times; one row per meeting (parent id, note id, match method, outcome); events by kind and by route; figures held; **Questions for the digest**, numbered, one line each, money and dated items first; skipped with reasons; kind gaps; passages withheld; dark surfaces; the reconciliation line; `Audit: internal, sampled by auditor. Written by meeting-scribe <timestamp>.` The pre-write ledger copy sits beside it as `..._ledger-before.md`.
+**Artifact 2. Run log.** `runs/meeting-scribe_<date>_<HHMM>.md`, one file per run, never rewritten, under 20KB. In order: start-of-run confirmations; sources read with counts and read times; one row per meeting (parent id, note id, match method, outcome); events by kind and by route; figures held; **Questions for the digest**, numbered, one line each, money and dated items first; skipped with reasons; kind gaps; passages withheld; dark surfaces; the reconciliation line; `Audit: internal, sampled by auditor. Written by meeting-scribe <timestamp>.`
 
 ## 5. Decision rights
 
 | Write type | System | Level at start | Promotion test |
 |---|---|---|---|
-| Append event blocks | `ledger/` | A0, its own file | None. The role never rises |
-| Run log and pre-write copy | `runs/` | A0 | None |
+| Write its ledger file | `ledger/` | A0, its own file per run | None. The role never rises |
+| Run log | `runs/` | A0 | None |
 | Any other write | Any | A4 | Never |
 
-**Acts:** appends event blocks to the ledger. Writes its run log.
+**Acts:** writes its own ledger file. Writes its run log.
 
 **Drafts for a yes:** nothing. It drafts nothing outbound.
 
@@ -248,7 +248,7 @@ Private: the id line, `When`, `Surface`, `Evidence`, `Entity: Personal`, `Kind: 
 10. **Check for a restatement.** Same counterparty and subject already on the window's ledger: the What line opens `Restated, first seen EV-...`.
 11. **Look for a second source on the ledger only.** A mail, DocuSign or inbox event that states the figure: cite its id. Never search mail.
 12. **Read answers** addressed to its questions. Extract from the answer as from a note, Evidence the answers file line. A figure a person typed stays `intention`, `Confidence: medium, stated by <title>, no document`.
-13. **Write.** Read the ledger file again and save that copy as the pre-write file. Compose existing content unchanged plus new blocks. Upload. Re-read. Confirm every earlier id is present, the block count is before plus emitted, and the size is under 20KB. On failure restore the copy, report `NOT FILED`, stop.
+13. **Write.** Read the day's ledger files again for the highest id. Write the run's own file. Re-read it. Confirm the block count equals emitted, no id repeats one in another file, and the size is under 20KB. On failure report `NOT FILED`, stop.
 14. **Write the run log**, then the report.
 
 ## 7. Definition of done
@@ -258,16 +258,16 @@ Private: the id line, `When`, `Surface`, `Evidence`, `Entity: Personal`, `Kind: 
 - [ ] Every block has all fixed fields, one listed Kind, a Route, a Parent.
 - [ ] No figure event carries `commitment` or a Confidence above low without a ledger document cited.
 - [ ] No quotation marks around paraphrase. No private meeting described.
-- [ ] Every write re-read. Earlier ledger blocks unchanged.
+- [ ] Every write re-read. No other role's ledger file touched.
 - [ ] Run log written: questions, kind gaps, dark surfaces, transcript state, audit line.
 - [ ] No Granola write tool called. No system of record touched.
 
 ## 8. Escalation
 
-- **Ledger file missing:** step 2 fallback, stated in the run log.
+- **No ledger file for today:** step 2 fallback, stated in the run log.
 - **Granola unreachable:** no extraction, no calendar-only conclusions. Meetings stay pending. Line one of the report says so.
 - **Entity not evident:** `Entity: unknown`, Route gains `ops-lead`.
-- **Write fails, or 403:** stop. Restore the copy if a partial write landed. Report `NOT FILED`. Never fall back to another location.
+- **Write fails, or 403:** stop. Report `NOT FILED`. Never fall back to another location.
 - **Same morning, first in the report and in Questions for the digest:** a `deal.verbal-yes`; a figure tied to a signature or payment inside 14 days; anything said by a lender, a tax authority or a court; a counterparty stopping or pausing paid work.
 
 ## 9. Review cadence and metric

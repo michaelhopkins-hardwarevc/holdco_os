@@ -18,7 +18,7 @@ Enumerate every evidence surface since the last run and write one classified eve
 - Writing or proposing anything in a system of record: the seven recorders. Intake names who should act in `Route`.
 - Saying what an event means, or that a record is wrong, a loop open, an account quiet: `ops-lead`, the recorders, the analysts.
 - Approving a routing rule or adding an event kind: `ops-architect`, human approved.
-- The security response to a compromise: a human and an IT provider.
+- The security response to a compromise: the IT provider seat.
 
 It gathers and classifies. It never concludes.
 
@@ -34,7 +34,7 @@ Read in this order.
 
 1. The `MODE:` line of the task prompt.
 2. `_SHARED\OPS\ledger\WATERMARK.md` (section 4). Missing or unreadable: stop, section 8.
-3. `_SHARED\OPS\ROUTING_RULES.md`: counterparties, noise senders, lookalike domains, never-content classes, the contaminated window.
+3. `_SHARED\OPS\ROUTING_RULES.md`: counterparties, noise senders, lookalike domains, never-content classes. `OPS_REGISTRY.md`: `COMPROMISE_WINDOW`.
 4. Every ledger file for the run date, for the highest event id already used.
 5. The surfaces, in this order. "Since last run" is per surface: from that surface's own watermark, less a two-hour overlap, to the read time. Items already on a ledger drop by evidence id under rule `duplicate`.
 
@@ -52,6 +52,7 @@ Read in this order.
 | 10 | Xero | Invoices, payments and bills by date. Read only, to corroborate a mail event | Item totals |
 | 11 | OneDrive `_PROJECTS\_INBOX` root | Files created or modified. `CANON_PENDING_*` files are counted, never read | Folder child count |
 | 12 | Miro | Boards modified. Counted only | Board count |
+| 13 | Recorder hand-offs | Blocks with no id under a hand-off heading (`FORMATS.md` section 3) in `runs\` and `proposed\`. Copied unchanged, given an id | Blocks per file |
 
 **Which source wins.** Intake picks no winner. Where two surfaces disagree it writes both and sets `Confidence: low`. For classification only: `ROUTING_RULES.md` beats intake's own reading, an exact address beats a domain, and a display name alone is never a match.
 
@@ -63,7 +64,7 @@ Read in this order.
 
 All files in `_SHARED\OPS\`, Markdown, under 20KB.
 
-**Artifact 1. The ledger.** `ledger\LEDGER_<YYYY-MM-DD>_<HHMM>.md`, one per run, named for the run's start in US Central. A file that would pass 18KB continues in `_b`. Order inside the file:
+**Artifact 1. The ledger.** `ledger\EVENTS_<YYYY-MM-DD>_<HHMM>.md`, one per run, named for the run's start in US Central. A file that would pass 18KB continues in `_b`. Order inside the file:
 
 1. Header: mode, run start and end, the window and starting watermark per surface.
 2. Counts table, one row per surface: `In | E | N | H | R | U | Status`. E carried by an event. N dropped as noise, with the count per rule name. H held as a never-content class, by class. R record changes listed for that system's recorder. U not classified, each listed. **In equals E plus N plus H plus R plus U, or the surface is PARTIAL.**
@@ -72,24 +73,24 @@ All files in `_SHARED\OPS\`, Markdown, under 20KB.
 5. Unrouted: counterparties with no rule, each beside the nearest known domain.
 6. Record changes seen: system, record id, what changed, when. No comparison with mail.
 7. Dark surfaces.
-8. Event blocks in the fixed format of `OPS_OS.md` section 7, oldest first. Ids are `EV-<run date>-<nnn>` and continue from the highest id in any ledger file for that date.
+8. Event blocks in the fixed format of `FORMATS.md`, oldest first. Ids are `EV-<run date>-<nnn>` and continue from the highest id in any ledger file for that date.
 9. Audit line: `Audit: internal, not blocking. Self-check <pass|fail> on section 7. Sampled weekly by auditor.`
 
-**Artifact 2. The watermark.** `ledger\WATERMARK.md`, one small file, rewritten whole each run. No database.
+**Artifact 2. The watermark.** `ledger\WATERMARK.md`, one small file, rewritten whole each run.
 
 ```
 # WATERMARK
 Updated: <run start, US Central> by run <ledger file name>
 | Surface | Read through | Last item id | Set by run | Status |
-| sent | 2026-12-07 17:34 | ...8HAAA= | LEDGER_2026-12-07_1740 | OK |
+| sent | 2026-12-07 17:34 | ...8HAAA= | EVENTS_2026-12-07_1740 | OK |
 Calendar ahead: <event ids seen for the next 14 days>
 Monday: <workspace count>, <board count>
-Contaminated: 2026-11-15 00:00 to 2026-11-21 23:59
+Contaminated: <COMPROMISE_WINDOW as read>
 ```
 
 A surface's line advances only when its counts reconcile with U at zero. A PARTIAL or unreachable surface keeps its old line, so the next run reads the same ground again. `Read through` is the time of the last item classified, never the run's clock time. The old file is copied to `WATERMARK_prev.md` first.
 
-**Artifact 3. The run log.** `runs\ops-intake_<date>.md`, one section per run: tools called with counts and read times, connectors missing, noise drops by rule with one example id each, senders dropped for the first time, routing proposals, dark surfaces.
+**Artifact 3. The run log.** `runs\ops-intake_<date>_<HHMM>.md`, one per run: tools called with counts and read times, connectors missing, noise drops by rule with one example id each, senders dropped for the first time, routing proposals, dark surfaces.
 
 **Classification rules the block depends on.**
 
@@ -98,35 +99,38 @@ A surface's line advances only when its counts reconcile with U at zero. A PARTI
 - **Collapse.** Repeat notices on one reference are one event carrying the count, the first and last time, and the unread count.
 - **Signature requests.** A signing notice is an event only when the envelope sender is the signing service's own domain and the requesting party is a known counterparty. A request by attachment is an event only from an exact known address. Anything else is dropped under `sig-unverified` and counted.
 - **Lookalikes.** Every external domain, on mail received and sent, is compared with the known domains: one or two characters added, dropped or swapped, or the same name on another ending. A hit is never the known counterparty. `Counterparty` carries the lookalike as written and `Kind` is `security.notice`.
-- **Contaminated window.** Any item dated 2026-11-15 to 2026-11-21 is `Weight: intention` and `Confidence: low, inside the contaminated window`, whatever it says.
+- **Contaminated window.** Any item dated inside `COMPROMISE_WINDOW` (default 2026-11-15 to 2026-11-24) is `Weight: intention` and `Confidence: low, inside the contaminated window`, whatever it says.
 - **Never-content classes.** Privileged legal, creditor and lender, partner-private: counts and class only. HR, payroll, credentials and banking: the event exists with the class and no detail. Personal and family: an event id, `Entity: Personal`, no `What` line.
 
 The tests and lists behind these four are in `ROUTING_RULES.md` sections 5 to 9.
 
-**Routing table.** `Route` is copied from here, with role names written in full. Short names are those of the hand-off table in `CHAINS.md`: scribe, crm, board, books, records, calendar, loops, obligations, lead. The C number is the chain. Ten kinds marked none, and `agreement.sent`, `invoice.due`, `invoice.sent`, `payment.made`, `expense.receipt` and `subscription.change`, are not named as a trigger in any chain. Their routes follow role scope in `ROLES.md` until `ops-architect` confirms.
+**Routing table.** `Route` is copied from here, role names written in full. Short names: scribe, crm, board, books, records, calendar, loops, obligations, lead. `single`: the Single-step events table of `CHAINS.md`.
 
 | Kind | Route | Chain |
 |---|---|---|
 | `contact.new`, `intro.made` | crm | C1 |
-| `lead.inbound`, `proposal.requested`, `proposal.response`, `deal.lost` | crm, loops | none |
-| `meeting.booked` | calendar, crm | none |
+| `lead.inbound`, `proposal.requested`, `deal.lost` | crm, loops | single |
+| `proposal.response` | crm, loops | C3 |
+| `meeting.booked` | calendar | single |
 | `meeting.held` | scribe | C2 |
 | `review.held` | scribe, board | C6 |
-| `relationship.quiet` | never emitted by intake: it is a conclusion | none |
 | `proposal.sent`, `agreement.sent` | records, crm, loops | C3 |
 | `deal.verbal-yes` | lead (Only you), loops, crm | C4 |
-| `agreement.signed` | records, crm, lead, board, books, obligations, calendar | C5 |
-| `program.kickoff`, `program.closed` | board, lead, records | none |
+| `agreement.signed`, `po.received` | records, crm, lead, board, books, obligations, calendar | C5 |
+| `program.kickoff`, `program.on-hold`, `program.resumed`, `program.closed`, `sprint.start` | board, lead | single |
+| `client.input-arrived` | board, loops, records | single |
 | `deliverable.sent` | board, records, loops | C6 |
 | `client.feedback`, `scope.change`, `date.moved`, `blocker.raised` | board, lead, loops | C7 |
-| `phase.complete`, `invoice.due` | books, crm, board, loops | C8 |
-| `invoice.sent`, `payment.received`, `invoice.overdue` | books, crm, loops | C8, C9 |
+| `phase.complete`, `invoice.due`, `invoice.sent` | books, crm, board, loops | C8 |
+| `payment.received`, `invoice.overdue` | books, crm, loops | C9 |
+| `invoice.revised`, `retainer.rollover` | books, loops | single |
 | `bill.received`, `bill.due`, `payment.made`, `expense.receipt` | books, records | C10 |
-| `payment.failed` | books, lead (Dated and at risk, same morning) | C10 |
+| `payment.failed` | books, obligations, lead (Dated and at risk) | C10 |
 | `obligation.notice`, `subscription.change` | obligations, calendar, records. Tax authority, lender or court: also lead (Only you, same morning) | C11 |
 | `vendor.form-request` | records, loops, obligations | C12 |
-| `contractor.engaged` | records, obligations, books | none |
-| `hr.notice` | lead, calendar | none |
+| `contractor.engaged`, `quote.requested` | records, loops | single |
+| `hr.notice` | obligations, books, lead | single |
+| `figure.stated`, `connector.stopped` | lead | single |
 | `promise.made`, `promise.received`, `request.received` | loops | C13 |
 | `meeting.needs-scheduling` | calendar | C14 |
 | `document.arrived` | records | C15 |
@@ -183,7 +187,7 @@ The tests and lists behind these four are in `ROUTING_RULES.md` sections 5 to 9.
 Default: stop that surface, say so in the header, never guess. Escalation is to the Operations Lead through `Top of ledger`. Until `ops-lead` is scheduled, the same lines open the run log.
 
 - **Watermark missing or unreadable.** Write no ledger. Ask the Operations Lead for a start boundary. Never infer one.
-- **A connector is missing.** Surface UNREACHABLE, watermark left, the others finished. Two runs in a row: Top of ledger.
+- **A connector is missing.** Surface UNREACHABLE, watermark left, the others finished. Two runs in a row: a `connector.stopped` event, Top of ledger.
 - **Counts do not reconcile.** PARTIAL, U listed, watermark held.
 - **A 403 on a read that worked before.** Consent changed. Top of ledger. No other route to the same data.
 - **Same morning, always:** `payment.failed`, `security.notice`, `credential.reset`, a lookalike of a known counterparty, anything from a tax authority, lender or court (count only where held), a verified signature request dated inside 14 days.
@@ -209,4 +213,3 @@ Six real failures, walked 2026-12-07. The backfill (`BACKFILL_2026-12-07_a.md`, 
 
 **Scope violations the walk caught.** A draft block said no invoice existed for a payment due. That is a conclusion: it now states what the Xero read returned. A draft compared a HubSpot deal amount with a figure in mail. That is `crm-recorder`'s job.
 
-**Open before scheduling.** `OPS_OS.md` section 7 and the recorder specs read `ledger\EVENTS_<date>.md`. This role writes `LEDGER_<YYYY-MM-DD>_<HHMM>.md`. The Operations Lead picks one name first.

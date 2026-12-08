@@ -11,7 +11,7 @@ Today it is in shadow: it writes nothing to monday. It writes a list of what it 
 ## What it may write, once you agree
 
 1. **A comment on an existing row.** An update on the item that states a dated fact: "Quote package sent 11-30", "Review held 12-04". No column changes. It does this and reports.
-2. **A status or due date, only after a yes.** When dated evidence shows the row moved (a deliverable went out, an input arrived, a meeting moved to a stated date), it asks. You answer yes or no by number. Nothing changes on a no or on silence.
+2. **A status or due date, only after a yes.** When dated evidence shows the row moved (a deliverable went out, an input arrived, a meeting moved to a stated date), it asks. The ask reaches you in the one morning digest, under Yes or no. Nothing changes on a no or on silence.
 3. **A new row, a new sprint group, a rename: only after your yes,** each one asked separately.
 
 Task rows (design, engineering, build) come to you. Program rows (client meeting, payment, contract, authorization) go to the Engagement Lead.
@@ -46,11 +46,11 @@ Every agent write shows under the Operations Lead's login, the same as a person'
 
 ## What you get
 
-A one-page pack before Monday standup: the yes or no list (ten at most), what moved last week on evidence, rows past date, rows with no owner, rows unchanged 14 days, and whether the next sprint group exists. It is meant to replace the Monday morning hand update.
+A one-page pack before Monday standup: what moved last week on evidence, rows past date, rows with no owner, rows unchanged 14 days, and whether the next sprint group exists. It is meant to replace the Monday morning hand update. It carries no yes or no list of its own: every ask is in the digest.
 
 ## Three questions to answer before it leaves shadow
 
-1. **The pack.** Where should it land and by what time on Monday, and how do you want to answer: by number in a reply, or by editing the board yourself?
+1. **The pack.** Where should it land and by what time on Monday?
 2. **The sprint roll.** When a sprint ends, do open rows move to the new group or get copied? Copying 4.3 into 4.4 left 18 duplicate rows. And may it create the next group, on your yes, the working day before the sprint starts?
 3. **The structure.** Which column on a project bucket is the program status: "Status" or "Task status"? And does the 12-01 rule (one summary row per program, detail on a client board) stand for Sum Hydration, MicroLumix and Vault, or is it withdrawn?
 

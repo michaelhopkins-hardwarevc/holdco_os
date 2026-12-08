@@ -1,16 +1,20 @@
 # ROLES
 
-**The operations team roster. Twelve roles, four layers, one human seat.**
+**The operations team roster. Twelve roles, four layers, three named human seats.**
 
-Written 2026-12-07. Read `OPS_OS.md` first. Each role has a full buildable spec in `roles/<name>/SKILL.md` and a scheduled-task prompt in `roles/<name>/TASK.md`. This file is the one-page view.
+Written 2026-12-07. Read `OPS_OS.md` first. Companion files: `CHAINS.md` (the index of chains; bodies in `CHAINS_A.md` and `CHAINS_B.md`), `FORMATS.md` (file names and the event block), `OPS_REGISTRY.md` (live status and who holds each seat). Each role has a full buildable spec in `roles/<name>/SKILL.md` and a scheduled-task prompt in `roles/<name>/TASK.md`. This file is the one-page view.
 
 ---
 
-## The human seat
+## The human seats
 
 **Operations Lead.** One augmented seat owns the whole team. It answers the daily digest and is who every role escalates to. Asks that belong to another Lead go to that Lead, not through this seat.
 
 Holder: Michael Hopkins, interim, from 2026-12-07. This is the seat an executive assistant or operations hire takes over. It is designed so that hand-off is a one-line edit: every role escalates to "Operations Lead" and never to a name (design rule 12). Where the Operations Lead and the Commercial Lead or Engagement Lead are the same person, their items arrive in one digest, not three.
+
+**Bookkeeper (vacant).** Keys the posting packet into Xero, reconciles, closes the month. Until the seat is filled the packet accumulates, and `ops-lead` reports its line count and its oldest line weekly under **Only you**.
+
+**IT provider (vacant).** Security response, credential resets, DNS, sign-in rollout. `ops-intake` routes to it through `ops-lead`. No agent does this work and the Operations Lead should not.
 
 Three things stay with a Lead by title and do not move to the Operations Lead: price and anything sent to a prospect (Commercial Lead), client commitments and sign-off on status sent to a client (Engagement Lead), design and technical sign-off (Technical Lead).
 
@@ -24,16 +28,18 @@ Three things stay with a Lead by title and do not move to the Operations Lead: p
 | 2 | `meeting-scribe` | L1 | AI-native observer | Turn each held meeting into dated events: decisions, commitments, figures, scope changes, new parties, next steps | Weekdays 13:10 and 18:10, after intake | `ledger/` |
 | 3 | `crm-recorder` | L2 | Augmented doer | Keep HubSpot contacts, companies, deals and activities matching what actually happened | Weekdays 05:40 and 18:40 | HubSpot |
 | 4 | `board-recorder` | L2 | Augmented doer | Keep Monday items, statuses, dates and updates matching what actually happened on each program | Weekdays 05:50 and 18:50 | Monday |
-| 5 | `books-recorder` | L2 | Augmented doer | Make sure every bill, invoice trigger and payment that occurred is in front of the books, drafted and matched | Weekdays 06:00. Month end plus two | Xero, by draft and proposal |
+| 5 | `books-recorder` | L2 | Augmented doer | Make sure every bill, invoice trigger and payment that occurred is in front of the books, drafted and matched | Weekdays 06:00. Month end plus five business days | Posting packet for the Bookkeeper seat. Xero is read-only |
 | 6 | `records-clerk` | L2 | AI-native doer | File every document that matters where it belongs, index it, and keep the contract register | Weekdays 06:10. Friday sweep stays | OneDrive |
 | 7 | `calendar-keeper` | L2 | Augmented doer | Get meetings scheduled, keep agreed next meetings on the calendar, and place holds ahead of deadlines | Weekdays 06:20 and 13:20 | Outlook calendar, drafts |
-| 8 | `loop-tracker` | L2 | AI-native doer, outbound exposure | Keep the register of every promise made and owed, and draft the message that closes each one | Weekdays 06:30 | `OPEN_LOOPS.md`, Outlook drafts |
+| 8 | `loop-tracker` | L2 | AI-native doer, outbound exposure | Keep the register of every promise made and owed, and draft the message that closes each one | Weekdays 06:30 | `OPEN_LOOPS.md`. Drafts as text in `proposed/` |
 | 9 | `obligations-keeper` | L2 | AI-native doer | Keep the register of recurring obligations for every entity and surface what falls due | Weekdays 06:35. First of month full review | `OBLIGATIONS.md` |
 | 10 | `ops-lead` | L3 | Manager, L1 in the doctrine's numbering | Check closure, start chains, assemble the one daily approval queue, carry the answers back | Weekdays 06:50. Friday 15:50 weekly closure report | `OPS_DIGEST`, `answers/` |
 | 11 | `ops-architect` | L3 | AI-native observer | Find work a human did by hand three times and events nobody could route, and propose the next job or rule | Friday 16:20 | `ROUTING_RULES.md` proposals, `OPS_REGISTRY.md` proposals |
-| 12 | `auditor` | L3 | Existing role | Sample the recorders' writes and grade any figure they carried | Monday 09:10, existing | its own audit file |
+| 12 | `auditor` | L3 | Existing skill, not running | Sample the recorders' writes and grade any figure they carried | Monday 09:10 once rescheduled. Dead since 2026-09-14: two runs ever, none since (audit 07) | its own audit file |
 
 Times are US Central and are set so each role's input exists before it runs. The morning block finishes before 07:00 so the digest is waiting when the day starts. The evening block exists so that a meeting held at 14:00 is on the record before the next morning.
+
+**`auditor` must be rescheduled before any recorder writes live.** Until it is, `ops-lead` samples five recorder writes a week from the team's files and says so in the Friday report. Where a role spec says a write is sampled by `auditor`, that is what happens today.
 
 ---
 
@@ -46,10 +52,10 @@ What each role may do without asking, what it proposes, and what it never touche
 | `ops-intake` | Writes the ledger | A routing rule for an unknown counterparty | Any system of record. Any conclusion |
 | `meeting-scribe` | Writes extracted events | Nothing | Quoting a figure from a degraded transcript. Paraphrase in quotation marks |
 | `crm-recorder` | Log an activity or note. Create a contact from a real exchange where the email domain is already a company on record | Associate an orphan deal to its evident company. A contact or company on a new domain. New deal. Stage, amount, close date, next step. Owner, and closed won or lost, always on a yes from the Commercial Lead | Merge. Delete. Any pipeline figure. Any message |
-| `board-recorder` | Post an update on an item | New item. Status, date, owner, timeline. New board or workspace | Delete or archive. Reassign a person without the Technical Lead. Notify a client |
-| `books-recorder` | Nothing in Xero until write access exists and is earned | Draft invoice. Draft bill. Payment match. Contact or tracking option to add | Approve, send, pay, void, reconcile, journal. Anything in payroll |
+| `board-recorder` | Post an update on an item | New item. Status, date, owner, timeline. Its asks go to `proposed/` and the one digest, never a list of its own | Delete or archive. Create a board or workspace. Reassign a person without the Technical Lead. Notify a client |
+| `books-recorder` | Aging facts for `loop-tracker`. Its own packet file | Every posting packet line, released for keying on a yes: bill, invoice draft, payment match, contact or tracking option to add | Any write in Xero. Approve, send, pay, void, reconcile, journal. Anything in payroll |
 | `records-clerk` | Copy a document into its program folder. Manifest addendum. Register row | Move or rename an original. File anything whose program is not evident | Delete. Overwrite. Edit a `MANIFEST.md` in place. Send a document out |
-| `calendar-keeper` | A tentative hold on the seat holder's own calendar with no attendees | Any event with attendees. Any reply with times. Any reschedule | Accept or decline for the seat holder. Touch another person's event. Touch a Ride block |
+| `calendar-keeper` | A tentative hold on the seat holder's own calendar with no attendees | Any event with attendees. Any reply with times. Any reschedule. Accepting an internal recurring meeting with no conflict (A2 `ASK`) | Accept or decline an external invite. Touch another person's event. Touch a Ride block |
 | `loop-tracker` | Add, update and close loops on evidence | Every drafted message | Sending. Closing a loop on age. Stating a price not on the record |
 | `obligations-keeper` | Add and update register rows | A calendar hold through `calendar-keeper`. A change of owner | Paying, renewing, filing, cancelling |
 | `ops-lead` | Start a chain. Write the digest. Transcribe answers | Rank and hold items past the cap | Recording. Computing a figure. Making the call |
@@ -80,20 +86,22 @@ What each role may do without asking, what it proposes, and what it never touche
 | Existing | Relationship |
 |---|---|
 | `delivery-scribe` | Keeps running. Becomes a ledger consumer after intake has ten clean days. Its `STATE.md` write is unchanged |
-| Morning brief, inbox triage | Keep running. The digest is built to absorb them. Retired only on Michael's word |
+| Morning brief, inbox triage | Keep running. The digest is built to absorb them. Retired only on the Operations Lead's word |
 | Daily canon sync, Friday roll-up, Friday sweep, Friday drain | Unchanged. `records-clerk` works the days between sweeps and never touches the inbox furniture the sweep protects |
-| `commercial-hygiene`, `account-growth`, `commercial-lead`, `time-and-margin` | Analysts. They read records and do not record. They improve as records do |
+| `commercial-hygiene`, `account-growth`, `commercial-lead`, `time-and-margin` | Analysts. The skills exist. Their schedules have been dead since September. They read records and do not record: `crm-recorder` fixes a record, `commercial-hygiene` only reports. Restarting them is a separate decision for the Commercial Lead |
 | `follow-up-drafter` (Compound, designed) | Built as the drafting half of `loop-tracker`. Not built twice |
-| `cash-view` (Compound, designed) | Not part of this team. It reads Xero and `OBLIGATIONS.md`. It is the first consumer of `books-recorder` and `obligations-keeper` output |
+| `cash-view` (Compound, designed) | Not part of this team and not built: a named gap. It reads Xero and `OBLIGATIONS.md` and owns the partner cash brief. Until it is built, the `books-recorder` Monday packet is the source for the brief a person types. `ops-lead` writes no brief |
 | `founder-scorecard` (Compound, designed) | Not part of this team. Reads artifacts only, including the weekly closure report |
-| `engagement-kickoff` | A link in chain C5, started by `ops-lead` |
-| `client-status`, `engagement-rollup`, `engagement-closeout` | Engagement Lead's substrate. They read the board `board-recorder` keeps current |
+| `engagement-kickoff` | A link in chain C5, started by `ops-lead`. Built, never run |
+| `client-status`, `engagement-closeout` | Not built. A chain that names one says: when built; until then the step is a line in **Only you** |
+| `engagement-rollup` | Engagement Lead's substrate. It reads the board `board-recorder` keeps current |
+| Vault obligation tracker (designed) | Folded into `OBLIGATIONS.md`, the one register for every entity. Not built separately |
+| BD program (funnel meter, message audit, its sequences) | Unchanged. Keeps its own gate and send log for contacts in its sequences. `loop-tracker` drafts for everyone else and never for a contact inside a BD sequence |
 | Studio Coordinator (deferred) | `board-recorder` is its recording half, built now. Its unblocking half stays deferred |
 | `sprint-planning` | Keeps writing the sprint board in the Technical Lead's planning session: new sprints, copied rows, removed duplicates. `board-recorder` records what happened between sessions and never plans. Both sign their writes, because both appear under one login |
 | `decision-capture` | Unchanged. Receives candidates from `meeting-scribe` through `ops-lead` |
-| `auditor` | Gains the recorders' run logs as a sampled input |
+| `auditor` | Dead since 2026-09-14. When rescheduled it gains the recorders' run logs as a sampled input |
 | HoldCo OS capture and `/today` | The structured form of intake and of the digest. Both pairs are held open until one proves better |
-| BD funnel meter, BD message audit | Unchanged. Separate program with its own rules file |
 
 ---
 
@@ -105,12 +113,13 @@ One role, prove it, next role, then the manager. Tonight builds all the specs an
 2. `meeting-scribe`. The largest source of unrecorded commitments.
 3. `obligations-keeper`. Moved up after the audit. Dated exposure is already open: a retirement plan amendment due 2026-12-31, a domain cancelling 2026-12-17, a Microsoft 365 invoice past due, payroll funded late three times. It writes one file and touches no outside system, so it is safe to start early.
 4. `loop-tracker`. First visible relief: nothing promised gets forgotten.
-5. `books-recorder`, in observe mode. Moved up after the audit. No bill has been entered since 2026-08-03 and nobody keeps the books. It cannot write to Xero. Until the Xero write question is answered it produces the weekly list a bookkeeper works from: bills seen, invoices owed, payments to match.
+5. `books-recorder`, in observe mode. Moved up after the audit. No bill has been entered since 2026-08-03 and the Bookkeeper seat is vacant. It cannot write to Xero. It produces the posting packet the Bookkeeper seat keys from: bills seen, invoices owed, payments to match.
 6. `crm-recorder`. The system with the most known rot.
 7. `calendar-keeper`. The largest clerical drain on the seat holder. Reactivating Calendly comes first and is a human step.
 8. `records-clerk`. Signed paper stops sitting in a staging folder.
 9. `board-recorder`. Needs the Technical Lead's agreement on write authority first.
 10. `ops-lead`. The manager comes after the roles it manages have run, per doctrine.
 11. `ops-architect`.
+12. `auditor`. Restart the schedule. Twelfth in this list, and still a gate: no recorder leaves shadow and writes live until it is running.
 
 Until `ops-lead` is scheduled, each role's own run log carries its proposals and the digest is assembled by hand on request.
