@@ -1,0 +1,23 @@
+<section id="chain-money" data-transition="fade">
+<div class="hd"><img class="hd-logo" src="project/ds/brooks-stevens/components/assets/logo_black.png" alt="Brooks Stevens"><div class="hd-rule"></div><p class="hd-ctx">THE WORKFLOWS · C9 AND C10</p></div>
+<h2 class="t-title">Money is listed, drafted and chased. It is never paid.</h2>
+<p class="t-eyebrow" style="margin-top:26px">MONEY IN · A PAYMENT ARRIVES, OR AN INVOICE GOES OVERDUE</p>
+<div class="row" style="margin-top:10px; gap:14px; align-items:stretch">
+<div class="step in" style="--i:0"><p class="step-role">books-recorder</p><p class="step-do">Matches a payment to its invoice and lists the match. Never applies it.</p><div class="grow"></div><p class="tag-w">WRITES</p></div>
+<div class="step in" style="--i:1"><p class="step-role">loop-tracker</p><p class="step-do">Closes the payment loop.</p><div class="grow"></div><p class="tag-w">WRITES</p></div>
+<div class="step in" style="--i:2"><p class="step-role">crm-recorder</p><p class="step-do">Logs the payment on the deal.</p><div class="grow"></div><p class="tag-w">WRITES</p></div>
+<div class="step step-ask in" style="--i:3"><p class="step-role">loop-tracker</p><p class="step-do">Overdue: drafts a reminder at 7, 21 and 45 days, each firmer.</p><div class="grow"></div><p class="tag-a">ASKS</p></div>
+<div class="step-person in" style="--i:4"><p class="step-no">A PERSON</p><p class="step-role">You send. The Bookkeeper reconciles.</p><p class="step-do">No draft carries bank or payment details.</p></div>
+</div>
+<p class="t-eyebrow" style="margin-top:24px">MONEY OUT · A BILL ARRIVES</p>
+<div class="row" style="margin-top:10px; gap:14px; align-items:stretch">
+<div class="step in" style="--i:5"><p class="step-role">books-recorder</p><p class="step-do">Reads vendor, amount and due date off the bill. Lists it with last time’s account code.</p><div class="grow"></div><p class="tag-w">WRITES</p></div>
+<div class="step in" style="--i:6"><p class="step-role">records-clerk</p><p class="step-do">Files the bill PDF.</p><div class="grow"></div><p class="tag-w">WRITES</p></div>
+<div class="step in" style="--i:7"><p class="step-role">books-recorder</p><p class="step-do">Lists bills due in the next seven days, once a week, with the total.</p><div class="grow"></div><p class="tag-w">WRITES</p></div>
+<div class="step in" style="--i:8"><p class="step-role">ops-lead</p><p class="step-do">A failed payment goes to the top of the digest, once, with what it cuts off.</p><div class="grow"></div><p class="tag-w">WRITES</p></div>
+<div class="step-person in" style="--i:9"><p class="step-no">A PERSON</p><p class="step-role">A person approves and pays.</p><p class="step-do">No agent pays. No bill is shown paid on a mail alone.</p></div>
+</div>
+<p class="src">Source: CHAINS_B.md, chains C9 and C10. Nine unread notices for one unpaid invoice is the failure the failed-payment step exists to end.</p>
+<div class="ft"><p class="ft-l">Brooks Stevens · Operations team design · Internal</p><p class="ft-r">19 / 25</p></div>
+<aside>Chains C9 and C10. The books are where the catch-up is largest: no bill entered since 3 August, 178 bills showing overdue. books-recorder does the data entry and lines everything up as a packet a bookkeeper can key without opening an email. Once Xero is connected through Zapier it enters drafts only. Approving, paying and reconciling stay with a person. You hold the Bookkeeper seat for the August to December catch-up.</aside>
+</section>
