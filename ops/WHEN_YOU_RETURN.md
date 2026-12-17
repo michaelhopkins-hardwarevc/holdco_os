@@ -6,23 +6,14 @@ Where things are. Scheduled tasks: `claude.ai/code/routines`, or the Code tab of
 
 ---
 
-## 1 to 3. The thirteen scheduled tasks. Done 2026-12-08, five fixes left
+## 1 to 3. The thirteen scheduled tasks. Done 2026-12-17
 
 - [x] All 13 tasks exist and are on. Read 2026-12-08 11:00 Central.
 - [x] Nine ran on the morning of 2026-12-08 and every run ended as succeeded: `ops-intake` 05:10, `crm-recorder` 05:40, `board-recorder` 05:50, `books-recorder` 06:02, `records-clerk` 06:10, `calendar-keeper` 06:20, `loop-tracker` 06:32, `obligations-keeper` 06:35, the digest 06:50. The digest counted 8 runs due and 8 found, and was filed as `OPS_DIGEST_2026-12-08.md`.
 - [x] You answered the digest the same morning. Five answers are recorded. Five are copied and not carried: see section 8.
 - Not yet fired: `meeting-scribe` (13:10 the same day), `auditor` (Monday), the Friday closure and `ops-architect` (Friday).
 
-Four schedules differ from the design. The design session cannot change a task you created in the app, so each is yours: open the task, **Edit**, set the frequency to **Custom**, paste the line, save.
-
-| Done | Task | Is | Paste this |
-|---|---|---|---|
-| [ ] | `ops-lead Friday closure (shadow)` | Friday 17:50 | `CRON_TZ=America/Chicago 50 15 * * 5` |
-| [ ] | `records-clerk (shadow)` | Every day 06:10 | `CRON_TZ=America/Chicago 10 6 * * 1-5` |
-| [ ] | `books-recorder (shadow)` | Every day 06:00 | `CRON_TZ=America/Chicago 0 6 * * 1-5` |
-| [ ] | `ops-lead daily digest (shadow)` | Every day 06:50 | `CRON_TZ=America/Chicago 50 6 * * 1-5` |
-
-The closure matters most: `ops-architect` reads it at 16:20 on Friday. A weekend run of the other three writes a short log and stops.
+- [x] The four schedules that differed from the design are fixed. Set by you with the presets on 2026-12-17, read back the same day: the Friday closure at 15:50, and `records-clerk` 06:10, `books-recorder` 06:00 and the daily digest 06:50 on weekdays only. The closure first runs at its new time on 2026-12-18, ahead of `ops-architect` at 16:20.
 
 - [x] `ops-intake (shadow)` now holds Xero. Added by you on 2026-12-08, read back the same day: eight connectors.
 
