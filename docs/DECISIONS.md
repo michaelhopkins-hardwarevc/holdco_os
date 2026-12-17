@@ -730,3 +730,5 @@ A documents-only addition. No app code, schema or dependency changed.
 - The Zapier Xero line states the two draft-only actions exist and that no role may use them. A dated line in the registry is still what connects them. That decision stays with the operator.
 - Friday 2026-12-11: the digest, `obligations-keeper` and the 12:10 intake sweep did not run, and two other runs filed six to seven hours late. The cause cannot be established from the team's files.
 - The auditor's run of 2026-12-14 graded 4,329 claims in the team's files: 136 contradicted, 276 unresolvable. That one run cost about $92 at list price.
+- The operator confirmed on 2026-12-17 that the HubSpot, monday and Xero changes the auditor could not attribute were his own. `ops/answers/ATTRIBUTION_2026-12-17.md` records what was asked and what was not.
+- As of the digest of 2026-12-17 the team is paused by its own rule: no digest has been answered since 2026-12-08. It still reads and files. It asks nothing new.
