@@ -732,3 +732,4 @@ A documents-only addition. No app code, schema or dependency changed.
 - The auditor's run of 2026-12-14 graded 4,329 claims in the team's files: 136 contradicted, 276 unresolvable. That one run cost about $92 at list price.
 - The operator confirmed on 2026-12-17 that the HubSpot, monday and Xero changes the auditor could not attribute were his own. `ops/answers/ATTRIBUTION_2026-12-17.md` records what was asked and what was not.
 - As of the digest of 2026-12-17 the team is paused by its own rule: no digest has been answered since 2026-12-08. It still reads and files. It asks nothing new.
+- Decided by the operator on 2026-12-17: every scheduled task keeps running through his break of 2026-12-19 to 2027-01-01. The narrower team recommended by the design session was declined. `HOLIDAYS` stays unset and the registry says why. The team stays paused, by its own rule, until digests are answered.

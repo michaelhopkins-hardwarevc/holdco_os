@@ -18,7 +18,7 @@ HOLIDAYS: not set
 - `DEFAULT_MODE: OFF`. Decided by the Operations Lead on 2026-12-07. Every A2 write type runs in `ASK`. `QUICK_ACCEPT.md` runs in its place.
 - `COMPROMISE_WINDOW`. Start 2026-11-15, end 2026-11-24. One value, held here. When the intrusion ended cannot be established. The end date is a default and the Operations Lead moves it on evidence.
 - `KEEP_CURRENT_START`. The date `books-recorder` starts keeping current. Set on the day that role is scheduled.
-- `HOLIDAYS`. The firm's closure days. Not set, so a scheduled role treats every weekday as a working day. The Operations Lead lists the days.
+- `HOLIDAYS`. Not set, by the Operations Lead's decision of 2026-12-17: every role keeps running on weekdays through his break of 2026-12-19 to 2027-01-01.
 - Stage (`OPS_OS.md` section 10): stage 0, backfill, was run once by hand on 2026-12-07, read-only. Stage 1, shadow on schedule, began 2026-12-08.
 
 **`always` list.** `QUICK_ACCEPT.md` section 6. Group A write types only. Format: `key | date | digest line`.
