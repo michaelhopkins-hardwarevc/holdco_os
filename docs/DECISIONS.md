@@ -723,3 +723,10 @@ A documents-only addition. No app code, schema or dependency changed.
 - The digest role's files told it to write the registry's `always` list and to apply an urgent yes. Its scheduled prompt forbids both, and the prompt is the later decision. `ops/roles/ops-lead/SKILL.md`, `ops/roles/ops-lead/TASK.md` and `ops/QUICK_ACCEPT.md` now say the same as the prompt: the digest role prints the registry line for a person to apply, and carries a yes to the role that owns the write.
 - Two Xero actions are on in Zapier, Create Bill and Create Sales Invoice, each with Status locked to Draft. No role uses them until a dated registry line says so. `ops/answers/APPLIED_2026-12-08.md` has the detail.
 - Found, not yet changed: four schedules differ from the design, `ops-intake` has no Xero connector, the first digest took 20 minutes against a ceiling of ten, and three Lead seats have no holder.
+
+## Ops team: registry brought up to date, and what the first two weeks showed (2026-12-17, docs only)
+
+- `ops/OPS_REGISTRY.md` had grown past its 20,000 byte limit on OneDrive and still described every task as paused or not scheduled. It now states what was read from the scheduled tasks: rows 1 to 12 on from 2026-12-08, the auditor's third run filed on 2026-12-14, the four schedules corrected on 2026-12-17. It is 19,922 bytes. The repo copy now carries the three `meeting-archive` lines another session added on 2026-12-16.
+- The Zapier Xero line states the two draft-only actions exist and that no role may use them. A dated line in the registry is still what connects them. That decision stays with the operator.
+- Friday 2026-12-11: the digest, `obligations-keeper` and the 12:10 intake sweep did not run, and two other runs filed six to seven hours late. The cause cannot be established from the team's files.
+- The auditor's run of 2026-12-14 graded 4,329 claims in the team's files: 136 contradicted, 276 unresolvable. That one run cost about $92 at list price.

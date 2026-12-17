@@ -2,7 +2,7 @@
 
 **Live status of the operations team: mode, seats, roles, the level of every write type, connections. `OPS_OS.md` holds the rules. This file holds what is true today. Where a role spec and this file disagree on a level or a mode, this file wins.**
 
-As of 2026-12-08, US Central. The working copy for scheduled runs is `_PROJECTS\_SHARED\OPS\` on OneDrive. The repository copy is the design history. Changed by the person who changes a role, on the Operations Lead's word, the same day. No role writes this file, with one exception: `ops-lead` adds and removes lines of the `always` list. `ops-architect` drafts any other line and the Operations Lead writes it.
+As of 2026-12-17, US Central. The working copy for scheduled runs is `_PROJECTS\_SHARED\OPS\` on OneDrive. The repository copy is the design history. Changed by the person who changes a role, on the Operations Lead's word, the same day. No role writes this file. `ops-lead` prints an `always` line in the digest and a person applies it. `ops-architect` drafts any other line and the Operations Lead writes it.
 
 ## 1. Values every run reads
 
@@ -14,12 +14,12 @@ KEEP_CURRENT_START: not set
 HOLIDAYS: not set
 ```
 
-- `MODE: SHADOW`. Three roles have a scheduled task, paused until connectors are attached (section 3). No role writes to a system of record on its own. Every write type below is A0 (proposed only) until a dated line in section 8 says otherwise.
+- `MODE: SHADOW`. Every role in section 3 runs on its schedule. No role writes to a system of record on its own. Every write type below is A0 (proposed only) until a dated line in section 8 says otherwise.
 - `DEFAULT_MODE: OFF`. Decided by the Operations Lead on 2026-12-07. Every A2 write type runs in `ASK`. `QUICK_ACCEPT.md` runs in its place.
 - `COMPROMISE_WINDOW`. Start 2026-11-15, end 2026-11-24. One value, held here. When the intrusion ended cannot be established. The end date is a default and the Operations Lead moves it on evidence.
 - `KEEP_CURRENT_START`. The date `books-recorder` starts keeping current. Set on the day that role is scheduled.
 - `HOLIDAYS`. The firm's closure days. Not set, so a scheduled role treats every weekday as a working day. The Operations Lead lists the days.
-- Stage (`OPS_OS.md` section 10): stage 0, backfill, was run once by hand on 2026-12-07, read-only. Stage 1, shadow on schedule, starts for the three roles marked in section 3 when their tasks are switched on.
+- Stage (`OPS_OS.md` section 10): stage 0, backfill, was run once by hand on 2026-12-07, read-only. Stage 1, shadow on schedule, began 2026-12-08.
 
 **`always` list.** `QUICK_ACCEPT.md` section 6. Group A write types only. Format: `key | date | digest line`.
 
@@ -42,24 +42,25 @@ Decided 2026-12-08 by the Operations Lead: he holds all three Lead seats until h
 
 ## 3. Roles
 
-Rows 1 to 11 are specified and had a first run by hand on 2026-12-07. Rows 1, 2, 9 and 12 are scheduled by the decision of 2026-12-07. `trigger: see answers/APPLIED_2026-12-07.md`. Times are US Central.
+Rows 1 to 11 had a first run by hand on 2026-12-07. Rows 1 to 12 each have a scheduled task, switched on by the Operations Lead on 2026-12-08. A run is due at each time in the Schedule column. Times are US Central.
 
-| # | Role | Status | Schedule | Last run |
+| # | Role | Status | Schedule | Note |
 |---|---|---|---|---|
-| 1 | `ops-intake` | Task created, paused | Weekdays 05:10, 12:10, 17:10 | 2026-12-07, by hand |
-| 2 | `meeting-scribe` | Task created, paused | Weekdays 13:10, 18:10 | Same |
-| 3 | `crm-recorder` | Not scheduled | Weekdays 05:40, 18:40 | Same |
-| 4 | `board-recorder` | Same. Live writes also wait on the Technical Lead's yes to `TECHNICAL_LEAD_AGREEMENT.md` | Weekdays 05:50, 18:50. Monday 05:50 adds the pre-standup pack | Same |
-| 5 | `books-recorder` | Same | Weekdays 06:00. Month end plus five business days | Same |
-| 6 | `records-clerk` | Same | Weekdays 06:10. Friday sweep | Same |
-| 7 | `calendar-keeper` | Same | Weekdays 06:20, 13:20 | Same |
-| 8 | `loop-tracker` | Same | Weekdays 06:30 | Same, and `OPEN_LOOPS.md` |
-| 9 | `obligations-keeper` | Task created, paused | Weekdays 06:35. First of the month, full review | Same |
-| 10 | `ops-lead` | Not scheduled | Weekdays 06:50. Friday 15:50 closure report | Same, the first digest |
-| 11 | `ops-architect` | Same | Friday 16:20 | Same, the first findings |
-| 12 | `auditor` | Task created, paused. Dead since 2026-09-14. No recorder writes live before it has run | Monday 09:10 | Two runs ever, none since 2026-09-14 |
+| 1 | `ops-intake` | On | Weekdays 05:10, 12:10, 17:10 | |
+| 2 | `meeting-scribe` | On | Weekdays 13:10, 18:10 | |
+| 3 | `crm-recorder` | On | Weekdays 05:40, 18:40 | |
+| 4 | `board-recorder` | On | Weekdays 05:50, 18:50. Monday 05:50 adds the pre-standup pack | Live writes also wait on the Technical Lead's yes to `TECHNICAL_LEAD_AGREEMENT.md` |
+| 5 | `books-recorder` | On | Weekdays 06:00. Month end plus five business days | |
+| 6 | `records-clerk` | On | Weekdays 06:10. Friday sweep | |
+| 7 | `calendar-keeper` | On | Weekdays 06:20, 13:20 | |
+| 8 | `loop-tracker` | On | Weekdays 06:30 | Writes `OPEN_LOOPS.md` |
+| 9 | `obligations-keeper` | On | Weekdays 06:35. First of the month, full review | |
+| 10 | `ops-lead` | On, two tasks | Weekdays 06:50. Friday 15:50 closure report | Closure ran at 17:50 until 2026-12-17 |
+| 11 | `ops-architect` | On | Friday 16:20 | |
+| 12 | `auditor` | On. Run 3 filed 2026-12-14 | Monday 09:10 | Report in `_SHARED\_audit\` |
+| 13 | `meeting-archive` | Live, task created 2026-12-16, not paused | Monday 05:47. One-off backfill 2026-12-16 22:20 | 2026-12-16, by hand, week of 12/14 PARTIAL |
 
-Each spec is `roles/<role>/`, holding `SKILL.md` and `TASK.md`. `auditor` is an existing skill outside `ops/`. Until `auditor` runs, `ops-lead` samples five recorder writes a week and reports them on line 10 of the Friday closure report.
+Each spec is `roles/<role>/`, holding `SKILL.md` and `TASK.md`. `auditor` is an existing skill outside `ops/`. `ops-lead` also samples five recorder writes a week on line 10 of the Friday closure report.
 
 ## 4. Write types
 
@@ -194,17 +195,18 @@ A3 rows go to the Lead by meeting type: Commercial Lead for a prospect, Engageme
 |---|---|---|
 | `ops-intake` | Ledger file, watermark, run log. A routing rule is a proposal in its run log | A0 in shadow, then A1. Any system of record A4 |
 | `meeting-scribe` | Own ledger file per run, run log | A0. Anything else A4 |
+| `meeting-archive` | Weekly files and index under `_SHARED\MEETINGS\`, run log | A1 own files. Any system of record A4 |
 | `ops-lead` | Digest, chains file, run log, closure report. Copies a reply into `## Carried` | A1. Rank, bundle and hold past the cap: A2 `ASK`. Any system of record, any message A4 |
 | `ops-architect` | Findings, three asks a week, run log. A rule line is A2 `ASK`, a new kind A3 | A1. A registry line, a spec, a scheduled task A4 |
 
 ## 5. Connections
 
-State as each 2026-12-07 hand run recorded it. Not checked again when this file was written.
+State as each 2026-12-07 hand run recorded it, except where a later date is given.
 
 | Connection | State | What it means |
 |---|---|---|
 | Xero connector | Read-only | `books-recorder` reads Xero through it. It cannot write |
-| Zapier Xero | Write path, not connected. Zapier's Xero app lists write actions in its catalog. Not enabled, and Xero is not connected in Zapier, as of 2026-12-07 | Connecting it is a step for the seat holder. Until then `books-recorder` keeps producing the posting packet |
+| Zapier Xero | Not connected for any role. Since 2026-12-08 two actions exist in Zapier, Create Bill and Create Sales Invoice, each with Status locked to Draft | A dated line in section 8 is what connects it. Until then `books-recorder` keeps producing the posting packet |
 | Calendly | Account deactivated since 2026-11-23 | The deactivation notice sat unread 14 days. Reconnecting is a human step |
 | DocuSign | The connected account is Vault's. The Brooks Stevens login is not connected | The firm's own envelopes are read from notice mail only |
 | Zapier OneDrive | Needs re-authorising | A human step |
@@ -215,9 +217,9 @@ State as each 2026-12-07 hand run recorded it. Not checked again when this file 
 **Owed by the seat holder.** Accepted 2026-12-07 as the Operations Lead's own.
 
 1. Reactivate Calendly. State: deactivated.
-2. A working card on the Microsoft account. State: card declined, invoice past due.
+2. A working card on the Microsoft account. State: invoice reported paid 2026-12-08.
 3. Connect the firm's DocuSign login. State: not connected.
-4. Connect Xero in Zapier. State: not connected.
+4. Connect Xero in Zapier. State: done 2026-12-08. See the table.
 
 Outlook mail and calendar, OneDrive, HubSpot, monday and Miro were read by the hand runs. A connection that stops is a `connector.stopped` event and a line in part 1 of the digest.
 
@@ -241,13 +243,11 @@ Outlook mail and calendar, OneDrive, HubSpot, monday and Miro were read by the h
 
 ## 7. Still open
 
-1. `auditor` has its first run. No recorder writes live before it.
-2. Name the Commercial, Engagement and Technical Lead holders in section 2.
-3. Fill or assign the IT provider seat. The four steps owed by the seat holder in section 5.
-4. Technical Lead answers `roles/board-recorder/TECHNICAL_LEAD_AGREEMENT.md`.
-5. Set `HOLIDAYS` and `KEEP_CURRENT_START`.
-6. Confirm or move the end of `COMPROMISE_WINDOW`.
-7. Name the private meetings in `ROUTING_RULES.md` section 12. Approve or strike the Luma line.
+1. Fill or assign the IT provider seat. The steps still owed by the seat holder in section 5.
+2. Technical Lead answers `roles/board-recorder/TECHNICAL_LEAD_AGREEMENT.md`.
+3. Set `HOLIDAYS` and `KEEP_CURRENT_START`.
+4. Confirm or move the end of `COMPROMISE_WINDOW`.
+5. Name the private meetings in `ROUTING_RULES.md` section 12. Approve or strike the Luma line.
 
 ## 8. Dated lines
 
@@ -255,7 +255,9 @@ A stage, a level, a mode or a schedule changes only by a line here: date, what c
 
 - 2026-12-07. Stage 0, backfill, run by hand, read-only. Operations Lead.
 - 2026-12-08. File created. `MODE: SHADOW`, `DEFAULT_MODE: OFF`. No promotion, no demotion, nothing scheduled.
-- 2026-12-08. On the Operations Lead's answers of 2026-12-07 (section 9): scheduled tasks created for `ops-intake`, `meeting-scribe`, `obligations-keeper` (shadow) and `auditor` (Monday 09:10). All four paused: no connectors attached. `trigger: see answers/APPLIED_2026-12-07.md`.
+- 2026-12-08. The Operations Lead created and switched on the scheduled tasks for rows 1 to 12. Stage 1, shadow on schedule. He holds the Commercial, Engagement and Technical Lead seats, interim.
+- 2026-12-17. Four schedules set to the design by the Operations Lead: Friday closure 15:50. `records-clerk`, `books-recorder` and the digest on weekdays only.
+- 2026-12-16. `meeting-archive` built on the Operations Lead's request: weekly meeting record from Granola to `_SHARED\MEETINGS\`. Monday task and a one-off backfill, both live. Operations Lead.
 
 ## 9. Decisions of 2026-12-07
 
