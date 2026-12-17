@@ -24,9 +24,11 @@ import { getOutlookConnection } from "@/lib/integrations/outlook-store";
 import { getXeroConnection } from "@/lib/integrations/xero-store";
 import {
   getResourceForUser,
+  listCrosswalkPersons,
   listSignalRules,
   sourceStats,
 } from "@/lib/queries";
+import { sourceStatus } from "@/lib/source-status";
 
 // "Sync now" runs from this page. With Miro connected it reads whole boards,
 // which takes up to two minutes.
@@ -49,11 +51,12 @@ export default async function ConnectionsPage({
   const xeroConn = isAdmin ? await getXeroConnection(active.entityId) : null;
 
   const canSync = MANAGER_ROLES.includes(active.role);
-  const { rules, stats } = await runWithUser(ctx.authUser.id, async (tx) => {
+  const { rules, stats, people } = await runWithUser(ctx.authUser.id, async (tx) => {
     const [res] = await getResourceForUser(tx, active.entityId, ctx.appUser.id);
     return {
       rules: res ? await listSignalRules(tx, active.entityId, res.id) : [],
       stats: canSync ? await sourceStats(tx, active.entityId) : [],
+      people: canSync ? await listCrosswalkPersons(tx, active.entityId) : [],
     };
   });
   const statFor = (s: string) => stats.find((x) => x.sourceSystem === s);
@@ -203,7 +206,8 @@ export default async function ConnectionsPage({
             <CardDescription>
               Where work signal comes from, and whether each source is healthy.
               Monday, HubSpot and Miro are firm-wide keys set by an admin in
-              the hosting environment; Microsoft 365 is per person.
+              the hosting environment; Microsoft 365 is per person. Monday and
+              Miro are skipped until someone is matched to them in Crosswalks.
             </CardDescription>
           </CardHeader>
           <CardContent>
@@ -221,18 +225,17 @@ export default async function ConnectionsPage({
               <TableBody>
                 {sources.map((s) => {
                   const st = statFor(s.key);
+                  const status = sourceStatus(s, people);
                   return (
                     <TableRow key={s.key}>
                       <TableCell>{s.name}</TableCell>
                       <TableCell className="text-alum-2">{s.what}</TableCell>
                       <TableCell className="font-mono text-[11px] uppercase">
-                        {s.configured ? (
-                          <span className="text-cyan">connected</span>
-                        ) : (
-                          <span className="text-blaze">
-                            {s.envVar ? `set ${s.envVar}` : "not connected"}
-                          </span>
-                        )}
+                        <span
+                          className={status.healthy ? "text-cyan" : "text-blaze"}
+                        >
+                          {status.label}
+                        </span>
                       </TableCell>
                       <TableCell className="text-right font-mono">{st?.n ?? 0}</TableCell>
                       <TableCell className="text-right font-mono">
