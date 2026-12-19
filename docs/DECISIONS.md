@@ -734,3 +734,10 @@ A documents-only addition. No app code, schema or dependency changed.
 - As of the digest of 2026-12-17 the team is paused by its own rule: no digest has been answered since 2026-12-08. It still reads and files. It asks nothing new.
 - Decided by the operator on 2026-12-17: every scheduled task keeps running through his break of 2026-12-19 to 2027-01-01. The narrower team recommended by the design session was declined. `HOLIDAYS` stays unset and the registry says why. The team stays paused, by its own rule, until digests are answered.
 - The operator accepted the clearance list of 2026-12-17 as written (`ops/digest/CLEARANCE_2026-12-17.md`). Recorded for the team in `ops/answers/ANSWERS_2026-12-17.md`: the word that lifts the pause and an answer to each of the nine held questions. On OneDrive the urgent list was split: thirteen overtaken lines moved to a closed file, with a copy of the list as it stood kept in `runs/`. In shadow every yes is recorded and not applied.
+
+## Ops team: the firm's holidays (2026-12-19, docs only)
+
+- The operator pointed to the Employee Handbook (v4.0, 2021, page 20) as the holiday list: New Year's Eve and Day, Good Friday, Memorial Day, Independence Day, Labor Day, Thanksgiving and the Friday after, Christmas Eve and Day. Weekend holidays move to the nearest weekday. He added bridge days for New Year's and the Fourth of July.
+- He first described the list as the government holidays. The handbook differs: it has Good Friday and none of MLK Day, Presidents' Day, Juneteenth, Columbus Day or Veterans Day. The handbook is used because it is the written policy he pointed to.
+- The roles read only the dates in `ops/OPS_REGISTRY.md`. `ops/HOLIDAYS.md` holds the rule, so next year's dates can be added the same way. This partly supersedes the note of 2026-12-17: the roles now skip 24, 25 and 31 December and 1 January, and run the other weekdays of the break.
+- To keep the registry under its size limit, its section 9 now points to `ops/answers/APPLIED_2026-12-07.md` instead of repeating the seven answers.

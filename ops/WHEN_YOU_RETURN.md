@@ -68,7 +68,7 @@ Search HubSpot for LOOKALIKE to find all three. An archived record sits in the r
 The roles write "cannot be established" until these exist. Give them in the design session and they are written to `OPS_REGISTRY.md`.
 
 - [x] The Commercial Lead, Engagement Lead and Technical Lead seats. Decided 2026-12-08: you hold all three until you name another person. Written to `OPS_REGISTRY.md` the same day. Your yes to items 1, 7, 8, 9 and 10 of the 2026-12-08 digest is carried by the next digest run.
-- [ ] The firm's holidays for the next twelve months.
+- [x] The firm's holidays. Set 2026-12-19 from the Employee Handbook, with bridge days for New Year's and the Fourth of July. Rule in `HOLIDAYS.md`, dates in `OPS_REGISTRY.md`. Two dates are open: 2027-12-23 and 2027-12-30.
 - [ ] The keep-current start date for the books. Before it is the catch-up, after it is daily entry.
 - [ ] Whether the Technical Lead agrees to `roles\board-recorder\TECHNICAL_LEAD_AGREEMENT.md`.
 

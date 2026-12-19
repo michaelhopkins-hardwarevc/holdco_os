@@ -11,14 +11,14 @@ MODE: SHADOW
 DEFAULT_MODE: OFF (decided 2026-12-07)
 COMPROMISE_WINDOW: 2026-11-15 00:00 to 2026-11-24 23:59 US Central
 KEEP_CURRENT_START: not set
-HOLIDAYS: not set
+HOLIDAYS: 2026-12-24, 2026-12-25, 2026-12-31, 2027-01-01, 2027-03-26, 2027-05-31, 2027-07-05, 2027-09-06, 2027-11-25, 2027-11-26, 2027-12-24, 2027-12-31
 ```
 
 - `MODE: SHADOW`. Every role in section 3 runs on its schedule. No role writes to a system of record on its own. Every write type below is A0 (proposed only) until a dated line in section 8 says otherwise.
 - `DEFAULT_MODE: OFF`. Decided by the Operations Lead on 2026-12-07. Every A2 write type runs in `ASK`. `QUICK_ACCEPT.md` runs in its place.
 - `COMPROMISE_WINDOW`. Start 2026-11-15, end 2026-11-24. One value, held here. When the intrusion ended cannot be established. The end date is a default and the Operations Lead moves it on evidence.
 - `KEEP_CURRENT_START`. The date `books-recorder` starts keeping current. Set on the day that role is scheduled.
-- `HOLIDAYS`. Not set, by the Operations Lead's decision of 2026-12-17: every role keeps running on weekdays through his break of 2026-12-19 to 2027-01-01.
+- `HOLIDAYS`. The firm's paid holidays, set 2026-12-19 from the Employee Handbook. The rule and the source are in `HOLIDAYS.md`. A listed day is not a working day. Every other weekday of the break is.
 - Stage (`OPS_OS.md` section 10): stage 0, backfill, was run once by hand on 2026-12-07, read-only. Stage 1, shadow on schedule, began 2026-12-08.
 
 **`always` list.** `QUICK_ACCEPT.md` section 6. Group A write types only. Format: `key | date | digest line`.
@@ -233,6 +233,7 @@ Outlook mail and calendar, OneDrive, HubSpot, monday and Miro were read by the h
 | `FORMATS.md` | File names, the event block, how a role raises an event |
 | `QUICK_ACCEPT.md`, `urgent/URGENT_OPEN.md`, `answers/` | The interim approval process, the open urgent items, the answers |
 | `ROUTING_RULES.md` | Counterparties, noise, lookalikes, private meetings |
+| `HOLIDAYS.md` | The holiday rule behind the `HOLIDAYS` dates |
 | `OPEN_LOOPS.md` | Every open promise, first load 2026-12-07 |
 | `digest/OPS_DIGEST_2026-12-07.md` and `_held.md` | The first digest and its held list, assembled by hand |
 | `roles/ops-architect/FINDINGS_2026-12-07.md` | The first architect findings. Written before the reconciliation |
@@ -245,7 +246,7 @@ Outlook mail and calendar, OneDrive, HubSpot, monday and Miro were read by the h
 
 1. Fill or assign the IT provider seat. The steps still owed by the seat holder in section 5.
 2. Technical Lead answers `roles/board-recorder/TECHNICAL_LEAD_AGREEMENT.md`.
-3. Set `HOLIDAYS` and `KEEP_CURRENT_START`.
+3. Set `KEEP_CURRENT_START`.
 4. Confirm or move the end of `COMPROMISE_WINDOW`.
 5. Name the private meetings in `ROUTING_RULES.md` section 12. Approve or strike the Luma line.
 
@@ -257,16 +258,9 @@ A stage, a level, a mode or a schedule changes only by a line here: date, what c
 - 2026-12-08. File created. `MODE: SHADOW`, `DEFAULT_MODE: OFF`. No promotion, no demotion, nothing scheduled.
 - 2026-12-08. The Operations Lead created and switched on the scheduled tasks for rows 1 to 12. Stage 1, shadow on schedule. He holds the Commercial, Engagement and Technical Lead seats, interim.
 - 2026-12-17. Four schedules set to the design by the Operations Lead: Friday closure 15:50. `records-clerk`, `books-recorder` and the digest on weekdays only.
+- 2026-12-19. `HOLIDAYS` set from the Employee Handbook, with bridge days for New Year's and the Fourth of July. Operations Lead.
 - 2026-12-16. `meeting-archive` built on the Operations Lead's request: weekly meeting record from Granola to `_SHARED\MEETINGS\`. Monday task and a one-off backfill, both live. Operations Lead.
 
 ## 9. Decisions of 2026-12-07
 
-The Operations Lead's seven answers.
-
-1. Apply a change when nobody says no: not yet. Interim quick-accept process in place of it.
-2. The books: the Operations Lead is the Bookkeeper for the catch-up. The role does data entry now and going forward.
-3. Start the scheduled runs: yes. Three roles in shadow, `auditor` back on Monday 09:10.
-4. Flag the lookalike HubSpot records: yes. Flagged and renamed 2026-12-07. Archiving them is a person's click. The connector cannot archive.
-5. Copy the design to the firm's canon: yes. `_PROJECTS\_SHARED\OPS\`.
-6. Turn off HubSpot's automatic contact creation from logged mail: no. It stays on. `crm-recorder` tests what it creates, every run.
-7. The three fixes: accepted, the seat holder's own. Connect Xero in Zapier is the fourth.
+The Operations Lead's seven answers are in `answers/APPLIED_2026-12-07.md`.
