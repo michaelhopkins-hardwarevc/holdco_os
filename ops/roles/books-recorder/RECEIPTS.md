@@ -14,11 +14,11 @@ Both run every day, weekends and holidays included, so Friday and Saturday depos
 Act and report, with no ask, on the Operations Lead's word of 2026-12-19. Each one is reported in the next digest, part 2.
 
 **The only proof a deposit arrived** is a Chase deposit alert in the Operations Lead's mailbox:
-- the sender's full address is on the domain `chase.com`, compared character by character, never the display name;
+- the sender's full address ends in `@chase.com` or in `.chase.com` (Chase sends from `no.reply.alerts@chase.com` and `no-reply@alertsp.chase.com`), compared character by character, never the display name. `chase-alerts.com` or `chase.com.example.net` fail;
 - it names the account ending 0370 or 3615;
 - it states an amount and a posting date.
 
-**Reading the alerts.** Each run makes one Outlook search, its only mail search: messages from `chase.com` since the last run that name the account ending 0370 or 3615. The intake role does not run at weekends, so this search is what catches Friday and Saturday deposits.
+**Reading the alerts.** Each run makes one Outlook search, its only mail search: messages from `chase.com` in any folder of the Operations Lead's own mailbox (not the accounting mailbox) since the last run that name the account ending 0370 or 3615. The intake role does not run at weekends, so this search is what catches Friday and Saturday deposits.
 
 A client's payment email or remittance advice is supporting evidence only. It never applies a payment on its own.
 

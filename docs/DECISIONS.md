@@ -860,3 +860,4 @@ A documents-only addition. No app code, schema or dependency changed.
 - He kept Zapier's HubSpot and OneDrive actions on. The scheduled prompt limits the role to Create Bill, Create Payment and Find Payment.
 - The role runs daily, weekends included, and makes one Outlook search a run for Chase alerts, because `ops-intake` does not run at weekends.
 - Changed: `ops/roles/books-recorder/RECEIPTS.md` (new), `SKILL.md`, `TASK.md`, `ops/scheduled/books-recorder.md`, `ops/OPS_REGISTRY.md`, `ops/ROLES.md`, `ops/CHAINS_B.md`, `ops/WHEN_YOU_RETURN.md`.
+- Same day: the operator chose to keep Chase alerts in his own mailbox, not `accounting@` (which already receives Chase mail and is readable by the connector). The role searches every folder of his mailbox, so a rule moving alerts to a folder does not hide them. The sender check now accepts `chase.com` and its subdomains, since Chase sends from `alertsp.chase.com` too.
