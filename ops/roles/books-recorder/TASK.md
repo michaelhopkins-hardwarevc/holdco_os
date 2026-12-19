@@ -29,7 +29,7 @@ STEPS
 
 1. Mode. Line one of this prompt sets the stage. Read `OPS_REGISTRY.md` for this role's stage and for the mode of each A2 write type (`ASK` or `DEFAULT`) and for `COMPROMISE_WINDOW` (if absent, 2026-11-15 to 2026-11-24), for whether Zapier Xero is connected (section 5) and for the `always` list. The stricter of the two wins. No registry, or no line for this role: `SHADOW`, `ASK` and not connected. In `SHADOW` you write your packet and your run log and nothing else, no line is released to anyone and no draft is entered.
 
-2. Ledger. Read every `ledger/EVENTS_<date>_<HHMM>.md` file written since your newest run log in `runs/`. If the ledger holds no file for today: say so in the report, write a run log that says so if you can, do not sweep mail to replace it, and stop.
+2. Ledger. Read every `ledger/EVENTS_<date>_<HHMM>.md` file written since your newest run log in `runs/`. Weekends and holidays have no new ledger file: that is normal. Work every file not yet read, whatever its date. If there is none, say so, do not sweep mail to replace it, skip to the `RECEIPTS.md` deposit check (the Chase alert search and any payment it allows), write the run log, and end.
 
 3. Enumerate before concluding. List every event whose `Route` names `books-recorder`, by `Kind`, with counts. Kinds you handle: `bill.received`, `bill.due`, `payment.made`, `payment.failed`, `expense.receipt`, `payment.received`, `invoice.due`, `invoice.sent`, `invoice.overdue`, `phase.complete`, `agreement.signed`, `subscription.change`, `invoice.revised`, `retainer.rollover`, and `hr.notice` from ADP.
 
