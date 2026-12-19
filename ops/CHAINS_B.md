@@ -11,7 +11,7 @@ Moved here from `CHAINS.md` on 2026-12-08, text preserved, with the reconciliati
 **Trigger:** `payment.received` from a remittance mail. No agent can read the bank feed: remittance mail is the fallback, and a payment seen only there is low confidence until Xero shows it. `invoice.overdue` from Xero aging. Clock: one working day.
 
 Received:
-1. `books-recorder` matches the payment to the invoice and lists the match in its posting packet for the Bookkeeper seat, which reconciles. The match is listed, never applied. The role never reconciles.
+1. `books-recorder` matches the payment to the invoice. Where a Chase deposit alert matches one open invoice exactly, it applies the payment in Xero (live from 2026-12-19, `roles/books-recorder/RECEIPTS.md`). Any other match is listed in its posting packet for the Bookkeeper seat, which reconciles. The role never reconciles.
 2. `loop-tracker` closes the payment loop. **A1.**
 3. `crm-recorder` logs it on the deal. HubSpot. **A1.**
 

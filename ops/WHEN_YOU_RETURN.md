@@ -31,9 +31,19 @@ Two things the first morning showed. The first digest took you 20 minutes agains
 - [x] Two actions are switched on, and no others: **Create Bill** and **Create Sales Invoice**. Switched on by the design session on 2026-12-08. See `answers/APPLIED_2026-12-08.md`.
 - [x] Create Sales Invoice is locked to draft. Set by you on 2026-12-08. Read back the same day: its Status field carries the locked value Draft.
 - [x] Create Bill is locked to draft. Set by you on 2026-12-08 after the action was reset. Read back the same day: its Status field carries the locked value Draft.
-- [ ] Leave every other Xero action off. Payment, Bank Transfer, Email Invoice, Update Sales Invoice and Raw Request are the ones that pay, send or approve.
+- [x] Create Payment and Find Payment switched on 2026-12-19 for the books role. Every other Xero action is off: Bank Transfer, Email Invoice, Update Sales Invoice and Raw Request stay off.
 
-Nothing uses the two actions yet. `books-recorder` runs in shadow and writes a packet for you to key. It enters drafts only after a dated line in `OPS_REGISTRY.md` says Zapier Xero is connected, and it never approves, pays or reconciles. Do not attach the Zapier connector to its scheduled task in the shadow week: that connector also carries every HubSpot and OneDrive action switched on in Zapier.
+## 4a. Books role live: deposits and bills. Decided 2026-12-19
+
+`books-recorder` now applies a deposit to an invoice when a Chase alert matches it exactly, and enters a draft bill for each vendor invoice or charge. Rules: `roles/books-recorder/RECEIPTS.md`. Five steps are yours:
+
+- [x] In Chase, turn on alerts for incoming deposits (ACH credits and incoming wires) on Checking 0370 and Savings 3615. Chase already mails your own address (wires sent, check deposits, Zelle), but no incoming ACH or wire alert was found on 2026-12-19. Your rule `Bank Alerts` files Chase mail into that folder; the role reads every folder. Reported on by you 2026-12-19; Chase sent no confirmation mail, so the first deposit alert is the proof. The rule is proven: 202 Chase mails sit in Bank Alerts.
+- [x] In Zapier, on Create Payment, lock Document Type to Invoice. Done 2026-12-19 after a reset of the action; read back as locked to Invoice.
+- [x] In the `books-recorder` scheduled task, replace the prompt with the text of `scheduled/books-recorder.md`.
+- [x] In the same task, attach the Zapier connector. The prompt limits it to three Xero tools.
+- [x] Set the same task to Daily at 06:00, so Friday and Saturday deposits are in by your weekend review. Prompt, Zapier and schedule read back 2026-12-19.
+
+Success: the next morning's run log ends with `payments applied <n>`, and an invoice paid by a matched deposit shows Paid in Xero, not due or late.
 
 ---
 

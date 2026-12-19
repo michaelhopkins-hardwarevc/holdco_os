@@ -50,7 +50,7 @@ Rows 1 to 11 had a first run by hand on 2026-12-07. Rows 1 to 12 each have a sch
 | 2 | `meeting-scribe` | On | Weekdays 13:10, 18:10 | |
 | 3 | `crm-recorder` | On | Weekdays 05:40, 18:40 | |
 | 4 | `board-recorder` | On | Weekdays 05:50, 18:50. Monday 05:50 adds the pre-standup pack | Live writes also wait on the Technical Lead's yes to `TECHNICAL_LEAD_AGREEMENT.md` |
-| 5 | `books-recorder` | On | Weekdays 06:00. Month end plus five business days | |
+| 5 | `books-recorder` | On, LIVE for two writes | Daily 06:00 | |
 | 6 | `records-clerk` | On | Weekdays 06:10. Friday sweep | |
 | 7 | `calendar-keeper` | On | Weekdays 06:20, 13:20 | |
 | 8 | `loop-tracker` | On | Weekdays 06:30 | Writes `OPEN_LOOPS.md` |
@@ -107,19 +107,19 @@ Technical Lead answers task-level rows. Engagement Lead answers program-level ro
 | `board.name`, `board.description` | A3 | ask | Engagement Lead | Fixed |
 | `board.shared.any` | A3 | ask | Lead by record type | Fixed |
 
-### `books-recorder` (posting packet. Xero as DRAFT only, once the write path is connected)
+### `books-recorder` (posting packet, plus two live Xero writes from 2026-12-19)
 
-The Bookkeeper seat (section 2) approves, reconciles and closes the month. The role does the data entry. The four keyed rows are Xero writes and wait on Zapier Xero (section 5). Until then each is a packet line, A2 `ASK`, Bookkeeper.
+The Bookkeeper seat (section 2) approves, reconciles and closes the month. The role does the data entry. Live: `books.bill.draft` and `books.payment.apply`, by `roles/books-recorder/RECEIPTS.md`. Every other row is a packet line.
 
 | Write type | Level | Mode | Who answers | Promotion test |
 |---|---|---|---|---|
-| `books.bill.draft`. Draft bill from a vendor document seen in mail or files | A1 | none | reported | Demoted on the first duplicate or other-entity draft |
+| `books.bill.draft`. Draft bill from a vendor document or a charge notice | A1, LIVE | none | reported | Demoted on the first duplicate or other-entity draft |
 | `books.invoice.draft`. Draft sales invoice from an invoice trigger on the record: signed SOW milestone, purchase order, approved time entries, a written schedule | A2 | ASK, Group A | Commercial Lead | `always` is available. No period billed twice. Approve and send never move |
 | `books.contact.new`. New contact a draft needs | A1 | none | reported | Matched on exact name and domain first, with the lookalike check. Never carries bank details |
-| `books.payment.match`. Payment received or made | Listed | none | Bookkeeper | Fixed. Listed for the Bookkeeper, never applied |
+| `books.payment.apply`. A Chase deposit alert matching one open invoice to the cent | A1, LIVE | none | reported | Listed-only on the first reversal. Any other payment is listed, never applied |
 | Catch-up batch, August to December backlog | As its draft type | none | Bookkeeper approves a batch in one sitting | At most 25 drafts a run, oldest first, each batch listed in the packet |
 | Payroll run record, packet line only | A2 | ASK | Bookkeeper | A written account mapping first. The role enters nothing in payroll |
-| Card charge record, packet line | A2 | ASK | Bookkeeper | No personal charge proposed |
+| Card charge record | As `books.bill.draft` | none | reported | No personal charge |
 | New tracking option | A2 | ASK | Bookkeeper | 10 accepted unchanged, none duplicate or renamed |
 | Repeating invoice proposal | A3 | ask | Commercial Lead | Fixed |
 | Repeating bill proposal | A2 | ASK | Bookkeeper | First three generated bills match the supplier invoice to the cent |
@@ -206,7 +206,7 @@ State as each 2026-12-07 hand run recorded it, except where a later date is give
 | Connection | State | What it means |
 |---|---|---|
 | Xero connector | Read-only | `books-recorder` reads Xero through it. It cannot write |
-| Zapier Xero | Not connected for any role. Since 2026-12-08 two actions exist in Zapier, Create Bill and Create Sales Invoice, each with Status locked to Draft | A dated line in section 8 is what connects it. Until then `books-recorder` keeps producing the posting packet |
+| Zapier Xero | Connected for `books-recorder` only, 2026-12-19. Four actions on: Create Bill and Create Sales Invoice (Draft locked), Create Payment, Find Payment | The role uses Create Bill, Create Payment and Find Payment only |
 | Calendly | Account deactivated since 2026-11-23 | The deactivation notice sat unread 14 days. Reconnecting is a human step |
 | DocuSign | The connected account is Vault's. The Brooks Stevens login is not connected | The firm's own envelopes are read from notice mail only |
 | Zapier OneDrive | Needs re-authorising | A human step |
@@ -259,6 +259,7 @@ A stage, a level, a mode or a schedule changes only by a line here: date, what c
 - 2026-12-08. The Operations Lead created and switched on the scheduled tasks for rows 1 to 12. Stage 1, shadow on schedule. He holds the Commercial, Engagement and Technical Lead seats, interim.
 - 2026-12-17. Four schedules set to the design by the Operations Lead: Friday closure 15:50. `records-clerk`, `books-recorder` and the digest on weekdays only.
 - 2026-12-19. `HOLIDAYS` set from the Employee Handbook, with bridge days for New Year's and the Fourth of July. Operations Lead.
+- 2026-12-19. `books-recorder` LIVE for `books.bill.draft` and `books.payment.apply`, daily. Operations Lead.
 - 2026-12-16. `meeting-archive` built on the Operations Lead's request: weekly meeting record from Granola to `_SHARED\MEETINGS\`. Monday task and a one-off backfill, both live. Operations Lead.
 
 ## 9. Decisions of 2026-12-07

@@ -92,27 +92,27 @@ Backfill and the shadow week: every row is A0. The table is where each starts af
 
 | Write type | System | Level at start | Mode | Promotion test |
 |---|---|---|---|---|
-| `books.bill.draft`. Draft bill from a vendor document seen in mail or files | Xero | A1 | none | Act and report. Demoted on the first duplicate or other-entity draft |
+| `books.bill.draft`. Draft bill from a vendor document seen in mail or files | Xero | A1, live | none | Act and report. Demoted on the first duplicate or other-entity draft |
 | `books.invoice.draft`. Draft sales invoice from an invoice trigger on the record: signed SOW milestone, purchase order, approved time entries, a written schedule | Xero | A2, Commercial Lead | ASK, Group A | `always` is available. No period billed twice. Approve and send never move |
 | `books.contact.new`. New contact a draft needs | Xero | A1 | none | Matched on exact name and domain first, with the lookalike check. Never carries bank details |
-| `books.payment.match`. Payment received or made | Packet | Listed | none | Listed for the Bookkeeper, never applied. No bill is shown paid on an email alone |
+| `books.payment.apply`. A deposit paying one known invoice | Xero | A1, live | none | Only by `RECEIPTS.md`. Every other payment is listed |
 | Payroll run record | Packet | A2 | ASK | A written account mapping for wages, taxes and benefits first. Then 4 runs keyed unchanged. The role enters nothing in payroll |
-| Card charge record | Packet | A2 | ASK | 10 working days, 95 percent keyed unchanged, no personal charge proposed |
+| Card charge record | Xero | A1, live, a draft bill | none | `RECEIPTS.md` section 2. No personal charge |
 | New tracking option | Packet | A2 | ASK | 10 accepted unchanged, none duplicate or renamed |
 | Repeating invoice proposal | Packet | A3, Commercial Lead | ASK | None. It commits a client to a recurring charge |
 | Repeating bill proposal | Packet | A2 | ASK | First three generated bills match the supplier invoice to the cent |
 | Aging facts for `loop-tracker` | Packet | A1 | none | Starts at A1 |
 | Anything that posts or pays | Xero, bank, ADP | A4 | none | None |
 
-**Acts.** Writes its packet and run log. Reads Xero and HubSpot. Once connected: enters draft bills and the contacts a draft needs.
+**Acts.** Writes its packet and run log. Reads Xero and HubSpot. Live since 2026-12-19: draft bills and deposits applied, by `RECEIPTS.md`.
 
 **Drafts for a yes.** Draft sales invoices. Every other packet line.
 
-**Never.** Approve, authorise, send, pay, void, credit, reconcile, journal, mark paid, write off. Record or change bank or payment details. Log in to ADP, submit payroll or enter anything in payroll. Assign an invoice number. Propose account 70000. Sweep mail.
+**Never.** Approve, authorise, send, pay, void, credit, reconcile, journal, mark paid (except `RECEIPTS.md`), write off. Record or change bank or payment details. Log in to ADP, submit payroll or enter anything in payroll. Assign an invoice number. Propose account 70000. Sweep mail.
 
 ## 6. Procedure
 
-1. **Confirm** (Microsoft 365, Xero). The Xero organisation name and id match. The mode. The Microsoft 365 write tools are present. The Zapier Xero actions are used only when the registry lists Zapier Xero as connected, and only to create a DRAFT. Any other Xero write tool that appears is not used and is reported: a tool being present is not authority. If the ledger holds no file for today: write the run log saying so, do not sweep mail, stop.
+1. **Confirm** (Microsoft 365, Xero). The Xero organisation name and id match. The mode. The Microsoft 365 write tools are present. The Zapier Xero actions are used only when the registry lists Zapier Xero as connected, and only as `RECEIPTS.md` allows. Any other Xero write tool that appears is not used and is reported: a tool being present is not authority. If the ledger holds no file for today: write the run log saying so, do not sweep mail, stop.
 2. **Snapshot** (Xero). Aged receivables and aged payables. Totals and read time go in the run log.
 3. **Enumerate.** List every event routed to this role, by kind, with counts. Nothing is concluded before the list is complete.
 4. **Fraud gate.** Any event that changes where money goes gets no packet line: new bank details, a new remittance address, a payment link, a changed payee, "updated wire instructions", or a sender or reply-to domain one character off the domain on the Xero contact or the contract register. Compare full addresses, never display names. It goes on the `AT RISK` line and to the Operations Lead the same morning: "Verify by a second channel. Call the number on the signed agreement or in the Xero contact, not the one in the message." A human verifies. The role records nothing from that message. A payment claim seen only in mail dated inside `COMPROMISE_WINDOW` (default 2026-11-15 to 2026-11-24) is `conf=low`.
@@ -122,7 +122,7 @@ Backfill and the shadow week: every row is A0. The table is where each starts af
    - Failed payment or past-due notice: section 1 and the `AT RISK` line, with the day count. It repeats every run until payment is evidenced. This role lists the bill; `obligations-keeper` owns the register row.
    - ADP payroll or benefit invoice: a `PAYROLL_RUN` or `BILL` line with pay date, invoice number and totals exactly as the notice states. Totals behind the ADP login: `cannot be established`, and `apply` names the ADP register.
    - Payment made: a `PAYMENT_OUT` line naming the open Xero bill it matches. No bill: pair it with a `BILL` line. A wire notice with no payee or amount is a `NOTE`.
-7. **Money in** (Xero). Match a payment to the open invoice by contact, amount and invoice number. One exact match from a bank notice is high confidence. Several candidates or a part payment: list them, low. A difference is never written off.
+7. **Money in** (Xero). Match a payment to the open invoice by contact, amount and invoice number. One exact match from a bank notice is high confidence. Several candidates or a part payment: list them, low. A difference is never written off. Applying: `RECEIPTS.md`.
 8. **Invoice triggers** (Xero, HubSpot, contract register).
    - a. `phase.complete` on the ledger with a schedule row.
    - b. A schedule row dated within two working days with no Xero invoice carrying its reference.
