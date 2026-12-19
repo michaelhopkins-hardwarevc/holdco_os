@@ -851,3 +851,12 @@ A documents-only addition. No app code, schema or dependency changed.
 - An unchanged dated item is no longer repeated in full. The same-morning classes (failed payments, lender, tax and court notices, security notices, lookalikes) are shown in full when new or changed, and named on one "Still open, unchanged" line every day until they close.
 - The overflow goes to the held file because the digest role's scheduled prompt allows it to write only the digest and the held file.
 - Changed: `ops/roles/ops-lead/TASK.md`, `SKILL.md`, `DIGEST_TEMPLATE.md` and `ops/QUICK_ACCEPT.md`.
+
+## Ops team: books role live for deposits and bills (2026-12-19, docs only)
+
+- The operator narrowed the bank reconciliation ask to two things: a deposit marks its invoice received, and a bill is drafted when we are invoiced or charged. No connector reads Xero's bank-feed lines, and the Zapier raw API test failed on authentication, so Chase deposit alerts by email are the proof of a deposit.
+- He chose automatic application from day one. The guard is narrow instead: exact amount to the cent, one open invoice only, payer evidence, Chase sender checked, only the two Chase bank accounts (the look-alike 111xx accounts are never used), Find Payment first, never a part payment, an overpayment or a bill. A reversal drops the write to listed-only.
+- Applying a payment records it in Xero. It moves no money. Bills stay drafts and are never marked paid.
+- He kept Zapier's HubSpot and OneDrive actions on. The scheduled prompt limits the role to Create Bill, Create Payment and Find Payment.
+- The role runs daily, weekends included, and makes one Outlook search a run for Chase alerts, because `ops-intake` does not run at weekends.
+- Changed: `ops/roles/books-recorder/RECEIPTS.md` (new), `SKILL.md`, `TASK.md`, `ops/scheduled/books-recorder.md`, `ops/OPS_REGISTRY.md`, `ops/ROLES.md`, `ops/CHAINS_B.md`, `ops/WHEN_YOU_RETURN.md`.
