@@ -37,11 +37,11 @@ Two things the first morning showed. The first digest took you 20 minutes agains
 
 `books-recorder` now applies a deposit to an invoice when a Chase alert matches it exactly, and enters a draft bill for each vendor invoice or charge. Rules: `roles/books-recorder/RECEIPTS.md`. Five steps are yours:
 
-- [ ] In Chase, turn on alerts for incoming deposits (ACH credits and incoming wires) on Checking 0370 and Savings 3615. Chase already mails your own address (wires sent, check deposits, Zelle), but no incoming ACH or wire alert was found on 2026-12-19. Your rule `Bank Alerts` files Chase mail into that folder; the role reads every folder.
+- [x] In Chase, turn on alerts for incoming deposits (ACH credits and incoming wires) on Checking 0370 and Savings 3615. Chase already mails your own address (wires sent, check deposits, Zelle), but no incoming ACH or wire alert was found on 2026-12-19. Your rule `Bank Alerts` files Chase mail into that folder; the role reads every folder. Reported on by you 2026-12-19; Chase sent no confirmation mail, so the first deposit alert is the proof. The rule is proven: 202 Chase mails sit in Bank Alerts.
 - [x] In Zapier, on Create Payment, lock Document Type to Invoice. Done 2026-12-19 after a reset of the action; read back as locked to Invoice.
-- [ ] In the `books-recorder` scheduled task, replace the prompt with the text of `scheduled/books-recorder.md`.
-- [ ] In the same task, attach the Zapier connector. The prompt limits it to three Xero tools.
-- [ ] Set the same task to Daily at 06:00, so Friday and Saturday deposits are in by your weekend review.
+- [x] In the `books-recorder` scheduled task, replace the prompt with the text of `scheduled/books-recorder.md`.
+- [x] In the same task, attach the Zapier connector. The prompt limits it to three Xero tools.
+- [x] Set the same task to Daily at 06:00, so Friday and Saturday deposits are in by your weekend review. Prompt, Zapier and schedule read back 2026-12-19.
 
 Success: the next morning's run log ends with `payments applied <n>`, and an invoice paid by a matched deposit shows Paid in Xero, not due or late.
 
