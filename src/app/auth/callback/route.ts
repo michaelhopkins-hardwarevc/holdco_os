@@ -3,7 +3,7 @@ import { NextResponse, type NextRequest } from "next/server";
 import { createClient } from "@/lib/supabase/server";
 
 // Handles every email/OAuth return link and establishes a session:
-//  - OAuth (Google) and PKCE links arrive with `?code=` -> exchangeCodeForSession
+//  - OAuth (Microsoft) and PKCE links arrive with `?code=` -> exchangeCodeForSession
 //  - recovery / invite / confirmation links may instead arrive with
 //    `?token_hash=&type=` -> verifyOtp
 // then forwards the user on (e.g. to /account to set a password).

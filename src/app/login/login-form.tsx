@@ -77,11 +77,15 @@ export function LoginForm({
     }
   }
 
-  async function onGoogle() {
+  // Single sign-on is the company Microsoft account, and only that. Supabase
+  // calls the Microsoft Entra provider "azure". It must be asked for the
+  // email scope, because sign-in fails without an email address.
+  async function onMicrosoft() {
     setError(null);
     const { error } = await supabase.auth.signInWithOAuth({
-      provider: "google",
+      provider: "azure",
       options: {
+        scopes: "email",
         redirectTo: `${window.location.origin}/auth/callback?redirectedFrom=${encodeURIComponent(
           redirectedFrom,
         )}`,
@@ -159,10 +163,10 @@ export function LoginForm({
               type="button"
               variant="outline"
               className="w-full"
-              onClick={onGoogle}
+              onClick={onMicrosoft}
               disabled={loading}
             >
-              Continue with Google
+              Continue with Microsoft
             </Button>
           )}
           {mode === "signin" && (
