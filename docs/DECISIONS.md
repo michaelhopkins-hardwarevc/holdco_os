@@ -742,3 +742,11 @@ A documents-only addition. No app code, schema or dependency changed.
 - The roles read only the dates in `ops/OPS_REGISTRY.md`. `ops/HOLIDAYS.md` holds the rule, so next year's dates can be added the same way. This partly supersedes the note of 2026-12-17: the roles now skip 24, 25 and 31 December and 1 January, and run the other weekdays of the break.
 - To keep the registry under its size limit, its section 9 now points to `ops/answers/APPLIED_2026-12-07.md` instead of repeating the seven answers.
 - The same day he decided that when Christmas Day or New Year's Day falls on a Saturday, the Thursday before is off too, since the Friday is already Christmas Eve or New Year's Eve. 2027-12-23 and 2027-12-30 are added.
+
+## Ops team: the digest capped to fit ten minutes (2026-12-19, docs only)
+
+- The operator asked for the digest's lists to be capped so it fits ten minutes. The digest of 2026-12-18 ran to about 17,000 bytes, with 59 dated lines, most of them repeated unchanged from day to day.
+- New caps: 1,000 words header to reply line; three urgent lines; ten dated lines; ten yes-or-no items of at most 40 words; three only-you items of at most 50 words; part 2 as one count per system. Everything past a cap goes to the day's held file, counted. Nothing is dropped.
+- An unchanged dated item is no longer repeated in full. The same-morning classes (failed payments, lender, tax and court notices, security notices, lookalikes) are shown in full when new or changed, and named on one "Still open, unchanged" line every day until they close.
+- The overflow goes to the held file because the digest role's scheduled prompt allows it to write only the digest and the held file.
+- Changed: `ops/roles/ops-lead/TASK.md`, `SKILL.md`, `DIGEST_TEMPLATE.md` and `ops/QUICK_ACCEPT.md`.

@@ -2,7 +2,7 @@
 
 **The one daily digest. Written by `ops-lead` as `OPS_DIGEST_<YYYY-MM-DD>.md`. Rules are in `ops-lead/SKILL.md` sections 4.1 and 6.5, and in `QUICK_ACCEPT.md` sections 5 to 7. This file holds the blank.**
 
-Four parts, always in this order, always all four, even when a part is empty. A reader clears it on a phone: target five minutes, ceiling ten.
+Four parts, always in this order, always all four, even when a part is empty. A reader clears it on a phone: target five minutes, ceiling ten. Budget: 1,000 words, header to reply line. Caps: three urgent lines, ten dated lines, ten yes or no, three only you. The rest goes to the held file, counted.
 
 ---
 
@@ -32,14 +32,17 @@ For: <seat titles this reader holds>.  Mode: <SHADOW | LIVE>
 <PAUSED. <n> answers are older than five working days. Nothing new is being asked. Clear the oldest, say "always" to a write type, or choose a narrower team.>
 <Did not run: <role, time>. <n> events are waiting on it.>
 Since yesterday: <n> things happened. <n> recorded. <n> waiting on you. <n> open with us.
-Nobody on this team can see: phone calls, texts, talks in person<, others named today>.
+<Newly dark today: <surface>. The standing list is in the held file.>
 
 ## 1. Dated and at risk (<n>)
 D1. <What it is>. <The date>. <What happens if it is missed>. <Who can act>. <evidence>
+<at most ten D lines>
+Still open, unchanged: <short names> (<n>).
+<n> more dated items through <date>, in the held file.
 
 ## 2. Recorded for you (<n>). Nothing to do.
 <System>
-R1. <What was written, on which record>. Undo: <log reference>
+<n> writes. <file>
 <Always, by your word: <write type>. <n> done.>
 
 ## 3. Yes or no (<shown> of <total>. <held> held.)
@@ -102,18 +105,15 @@ EXAMPLE ONLY. This is not a digest that was sent. Every fact in the four parts i
 # Ops digest, Tuesday December 8, 2026
 For: Operations Lead, Commercial Lead, Engagement Lead.  Mode: SHADOW
 Since yesterday: <n> things happened. 0 recorded. <n> waiting on you. <n> open with us.
-Nobody on this team can see: phone calls, texts, talks in person, Teams transcripts, the bank feed.
 
 ## 1. Dated and at risk (2)
 D1. Microsoft 365 bill of $155.10 is unpaid. The card was declined on Nov 21, Nov 30 and Dec 3. The notice of Dec 6, 18:09, says access is suspended in one day. Mail, Teams and files run on it. Only you can pay. (Microsoft invoice G200597491)
 D2. Retirement plan amendment from PPG Retirement is unsigned. Sent Nov 23, three reminders since. Stated deadline Dec 31, 2026. Only you can sign. (DocuSign request, Nov 23, 16:50)
 
 ## 2. Recorded for you (2). Nothing to do.
-Shadow week. Nothing was written. These are the writes we would have made. Reply "wrong R2" for any that is wrong.
-HubSpot
-R1. Note on the Masen deal ($5,000, won Dec 3): purchase order MAS-PO1952 received Dec 3, invoice 84142 for $2,500 sent Dec 7. Undo: remove the signed note. CRM-2026-12-08-04
-Monday
-R2. Update on the Harley-Davidson budgetary SOW task: budgetary guide sent to the client Nov 30, 12:35, with the link. Undo: post a signed correction. BP-2026-12-08-02
+Shadow week. Nothing was written. These are the writes we would have made. The lines are in the held file. Reply "wrong R2" for any that is wrong.
+HubSpot: 1 write. proposed/crm-recorder_2026-12-08.md
+Monday: 1 write. proposed/board-recorder_2026-12-08.md
 
 ## 3. Yes or no (2 of 2. 0 held.)
 Reply: yes A, yes 1 3, no 2, later 4, why 5, always 1

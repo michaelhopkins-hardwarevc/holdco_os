@@ -199,11 +199,11 @@ A single-step kind is closed on its route and counted. A chain closes when every
 
 ### 6.5 Assembling and ranking
 
-- **Part 1.** Every dated item inside 14 days, every penalty, lapse and failed payment, every dated chain past its clock. By date. Never capped or bundled. Monday adds a count of obligations due in days 15 to 30.
-- **Part 2.** Every A1 write since the last digest, one line each, by system, with its undo reference. Past 20 lines: a count per system and the file name.
+- **Part 1.** Ten lines at most, by `TASK.md` step 8. Overflow and unchanged lines go to the held file, counted. Monday adds a count of obligations due in days 15 to 30.
+- **Part 2.** A count per system and the file. The lines, with undo references, go in the held file.
 - **Part 3.** Blocks in state proposed. Cap ten per digest. Rank: (1) tied to a date inside 14 days or to money owed to the firm, (2) most open chain steps waiting on it, (3) oldest, (4) commitment before intention, (5) lower `EV-` id. Every item reads: what happened, what we will write and where, yes or no. If one word cannot answer it, it is part 4.
 - **Bundles.** Blocks of one write-type key, one recorder and one seat may be one item, up to 20 writes, A2 only. The line gives the count and the file. A recorder's own bundle stays whole.
-- **Part 4.** Held blocks, two sources that disagree, a commitment with no paper or owner, a counterparty named two ways, meetings with no note. Cap five. Money and dates first, then oldest. Mondays: the posting packet's line count and oldest line.
+- **Part 4.** Held blocks, two sources that disagree, a commitment with no paper or owner, a counterparty named two ways, meetings with no note. Cap three. Money and dates first, then oldest. Mondays: the posting packet's line count and oldest line.
 - **An item appears once.** Next day it is the same item, older. Unanswered after two digests it moves to the held file, `OPS_DIGEST_<date>_held.md`, with its age. It closes on an answer, on evidence it is done, or when its recorder withdraws it with a reason. Never on age.
 - **Urgent, unanswered.** An item in `urgent\URGENT_OPEN.md` with no answer appears once, at the top of the next digest. Then it stays in that file with its age.
 - **Held** items keep their rank and are counted. `more` shows the next ten. `pull H3` moves one up.
@@ -224,7 +224,7 @@ Age is working days since the first digest that showed the item.
 - [ ] Events after the cursor equal the sum of the seven closure states. Each skip has a reason.
 - [ ] Every chain step is done, waived by a seat, started, or waiting on something named. Every run due is found or named missing.
 - [ ] Every reply copied word for word. Every carried answer has a block id, a recorder and a seat.
-- [ ] Part 3 holds ten or fewer, part 4 five or fewer. Held counts shown. Nothing dropped.
+- [ ] Part 1 ten lines or fewer, part 3 ten or fewer, part 4 three or fewer. 1,000 words or fewer. Held counts shown. Nothing dropped.
 - [ ] Every part 3 item states what happened and the exact write, and ends in yes or no.
 - [ ] No figure lacks its source or was computed here. No staff member is named.
 - [ ] Every file re-read. Run log, audit line, dark surfaces present.
@@ -239,7 +239,7 @@ Default: stop the item, ask through the digest, never guess.
 - **File write tools absent, or a 403.** Give the digest in the session marked `NOT FILED`, carry no answers, stop. No other location.
 - **A recorder logs a reversal.** Line two names the write-type key. The recorder holds that key one level down from its next run. `ops-architect` gets a start line.
 
-**Same morning, part 1, never held:** a failed payment. A tax, lender or court notice. A lookalike domain or payment instruction in any event. A `deal.verbal-yes`. A security notice or credential reset. A service about to be cut off. A role that missed two runs. A `connector.stopped` event, daily until reconnected.
+**Same morning, part 1, never held:** a failed payment. A tax, lender or court notice. A lookalike domain or payment instruction in any event. A `deal.verbal-yes`. A security notice or credential reset. A service about to be cut off. A role that missed two runs. A `connector.stopped` event, daily until reconnected. Unchanged ones are named on one line.
 
 ## 9. Review cadence and metric
 

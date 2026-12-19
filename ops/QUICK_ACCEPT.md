@@ -71,7 +71,7 @@ Never offered, urgent or not: send, sign, pay, delete, merge, void, a price, ban
 
 ## 5. The daily reply
 
-The digest is the one place every other ask lands. Caps stay: ten yes or no, five only you.
+The digest is the one place every other ask lands. Caps, set 2026-12-19 to fit ten minutes: ten dated lines, ten yes or no, three only you, 1,000 words in all. The rest is held and counted.
 
 **Two groups, so that one word is safe.**
 - **Group A, safe to accept together.** Changes that only add, or that one step undoes: a note, an activity, a link, a copy of a file, a calendar hold, a register row, a draft.
