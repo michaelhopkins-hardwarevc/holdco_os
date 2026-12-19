@@ -741,3 +741,4 @@ A documents-only addition. No app code, schema or dependency changed.
 - He first described the list as the government holidays. The handbook differs: it has Good Friday and none of MLK Day, Presidents' Day, Juneteenth, Columbus Day or Veterans Day. The handbook is used because it is the written policy he pointed to.
 - The roles read only the dates in `ops/OPS_REGISTRY.md`. `ops/HOLIDAYS.md` holds the rule, so next year's dates can be added the same way. This partly supersedes the note of 2026-12-17: the roles now skip 24, 25 and 31 December and 1 January, and run the other weekdays of the break.
 - To keep the registry under its size limit, its section 9 now points to `ops/answers/APPLIED_2026-12-07.md` instead of repeating the seven answers.
+- The same day he decided that when Christmas Day or New Year's Day falls on a Saturday, the Thursday before is off too, since the Friday is already Christmas Eve or New Year's Eve. 2027-12-23 and 2027-12-30 are added.

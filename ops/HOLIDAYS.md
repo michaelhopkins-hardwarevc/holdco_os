@@ -13,6 +13,7 @@ New Year's Day. Good Friday. Memorial Day. Independence Day. Labor Day. Thanksgi
 1. The ten holidays above.
 2. A holiday on a Saturday is observed the Friday before. On a Sunday, the Monday after. The handbook says "usually" for both.
 3. Bridge days, on the Operations Lead's word of 2026-12-19: when New Year's or the Fourth of July leaves one working day between the holiday and a weekend, that day is off too. A Tuesday holiday takes the Monday. A Thursday holiday takes the Friday. New Year's Eve and New Year's Day count as one holiday for this.
+4. When Christmas Day or New Year's Day falls on a Saturday, the Friday before is Christmas Eve or New Year's Eve and the Thursday before is off too. Decided by the Operations Lead on 2026-12-19.
 
 ## Dates
 
@@ -28,14 +29,15 @@ New Year's Day. Good Friday. Memorial Day. Independence Day. Labor Day. Thanksgi
 | 2027-09-06 | Mon | Labor Day |
 | 2027-11-25 | Thu | Thanksgiving Day |
 | 2027-11-26 | Fri | Friday after Thanksgiving |
+| 2027-12-23 | Thu | Christmas Day, observed (rule 4) |
 | 2027-12-24 | Fri | Christmas Eve |
+| 2027-12-30 | Thu | New Year's Day 2028, observed (rule 4) |
 | 2027-12-31 | Fri | New Year's Eve |
 
 No bridge day falls in these dates.
 
 ## Cannot be established
 
-- 2027-12-23 and 2027-12-30. Christmas Day 2027 and New Year's Day 2028 fall on a Saturday. The Friday before is already Christmas Eve and New Year's Eve. Whether the Thursday is then off is not in the handbook. Until the Operations Lead says, neither is listed.
 - The handbook is dated 2021. The Operations Lead first described the holidays as the government holidays. The handbook has Good Friday and no Martin Luther King Jr. Day, Presidents' Day, Juneteenth, Columbus Day or Veterans Day. The handbook is the list in use until he says otherwise.
 
 ## Keeping it current

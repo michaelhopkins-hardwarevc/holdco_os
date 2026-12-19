@@ -11,7 +11,7 @@ MODE: SHADOW
 DEFAULT_MODE: OFF (decided 2026-12-07)
 COMPROMISE_WINDOW: 2026-11-15 00:00 to 2026-11-24 23:59 US Central
 KEEP_CURRENT_START: not set
-HOLIDAYS: 2026-12-24, 2026-12-25, 2026-12-31, 2027-01-01, 2027-03-26, 2027-05-31, 2027-07-05, 2027-09-06, 2027-11-25, 2027-11-26, 2027-12-24, 2027-12-31
+HOLIDAYS: 2026-12-24, 2026-12-25, 2026-12-31, 2027-01-01, 2027-03-26, 2027-05-31, 2027-07-05, 2027-09-06, 2027-11-25, 2027-11-26, 2027-12-23, 2027-12-24, 2027-12-30, 2027-12-31
 ```
 
 - `MODE: SHADOW`. Every role in section 3 runs on its schedule. No role writes to a system of record on its own. Every write type below is A0 (proposed only) until a dated line in section 8 says otherwise.
