@@ -1,0 +1,21 @@
+{
+  "v": 5,
+  "createdOnFiles": {"v": 1, "at": "2026-12-08T04:06:08Z"},
+  "lists": "css",
+  "format": {"v": 1, "shared": ["project/deck.css"]},
+  "title": "Ops Team: the case for the model",
+  "cover": "cover",
+  "order": ["cover", "bigidea", "audit", "meetings", "exposure", "jobs", "time", "flags", "model", "layers", "roster", "authority", "never", "day", "yourfive", "chains", "chain-signed", "chain-meeting", "chain-money", "firstruns", "clocks", "rollout", "guards", "state", "ask"],
+  "sections": {
+    "why": {"description": "Why it was built: records exist only when the operator makes them, and the audit shows the cost.", "start": "cover"},
+    "what": {"description": "What it does: event, record, chain, with twelve roles and one writer per system.", "start": "model"},
+    "when": {"description": "When it does it: sixteen runs a weekday and one reply a day from the operator.", "start": "day"},
+    "workflows": {"description": "The workflows: seventeen chains, with three walked through step by step.", "start": "chains"},
+    "proof": {"description": "What the first read-only pass found, and what has a clock on it.", "start": "firstruns"},
+    "decision": {"description": "Rollout, guards, the honest state today and the ask.", "start": "rollout"}
+  },
+  "faces": {},
+  "designSystems": [
+    {"title": "Brooks Stevens Design System", "namespace": "brooks-stevens", "artifact": "https://claude.ai/artifact/8KrLrCikz13TCavt3Z3qDL", "version": "1794543961-cba2", "copiedAt": "2026-12-08T04:07:38Z"}
+  ]
+}

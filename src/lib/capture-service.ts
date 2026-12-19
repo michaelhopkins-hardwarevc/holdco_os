@@ -39,6 +39,12 @@ const INTERNAL_DOMAINS = ["brooksstevens.com"];
 // the person confirmed or dismissed, so a wide window costs nothing and means a
 // missed cron run, a late-synced mailbox, or a re-mapped crosswalk still lands.
 const WINDOW_DAYS = 7;
+// Miro has no "changed since" filter: every board edited inside the window is
+// read whole (about 90 seconds for a 6,600-item board). Two days covers the
+// daily run plus one missed run without re-reading a week of boards each
+// night. Miro also keeps only the last change to each item, so looking further
+// back would recover little.
+const MIRO_WINDOW_DAYS = 2;
 
 export async function syncEntity(opts: {
   entityId: string;
@@ -51,21 +57,24 @@ export async function syncEntity(opts: {
     .limit(1);
   if (!ent) throw new Error("No entity to sync.");
 
-  // Monday: our people's user ids, so we capture their activity across ALL
-  // boards (unmapped boards land as unresolved drafts to link).
-  const mondayPeople = await db
-    .select({ id: crosswalkPerson.sourceUserId })
-    .from(crosswalkPerson)
-    .where(
-      and(
-        eq(crosswalkPerson.entityId, ent.id),
-        eq(crosswalkPerson.sourceSystem, "monday"),
-        isNull(crosswalkPerson.deletedAt),
-      ),
-    );
-  const mondayMemberUserIds = [
-    ...new Set(mondayPeople.map((r) => r.id).filter((x): x is string => !!x)),
-  ];
+  // Monday and Miro: our people's user ids in each, so we capture their
+  // activity across ALL boards (unmapped boards land as unresolved drafts to
+  // link) and nobody else's.
+  const memberIds = async (system: "monday" | "miro") => {
+    const rows = await db
+      .select({ id: crosswalkPerson.sourceUserId })
+      .from(crosswalkPerson)
+      .where(
+        and(
+          eq(crosswalkPerson.entityId, ent.id),
+          eq(crosswalkPerson.sourceSystem, system),
+          isNull(crosswalkPerson.deletedAt),
+        ),
+      );
+    return [...new Set(rows.map((r) => r.id).filter((x): x is string => !!x))];
+  };
+  const mondayMemberUserIds = await memberIds("monday");
+  const miroMemberUserIds = await memberIds("miro");
 
   // Outlook: one binding per connected mailbox.
   const conns = await db
@@ -86,7 +95,9 @@ export async function syncEntity(opts: {
       getToken: () => freshOutlookAccessToken(c),
     }));
 
-  const window = pickWindow(Date.now(), WINDOW_DAYS);
+  const nowMs = Date.now();
+  const window = pickWindow(nowMs, WINDOW_DAYS);
+  const warnings: string[] = [];
   const actor = { orgId: ent.organizationId, actorId: opts.actorId ?? null };
 
   const fetchers = assembleFetchers({
@@ -94,6 +105,10 @@ export async function syncEntity(opts: {
     mondayToken: process.env.MONDAY_API_TOKEN,
     mondayMemberUserIds,
     hubspotToken: process.env.HUBSPOT_SERVICE_KEY,
+    miroToken: process.env.MIRO_API_TOKEN,
+    miroMemberUserIds,
+    miroWindow: pickWindow(nowMs, MIRO_WINDOW_DAYS),
+    onWarning: (m) => warnings.push(m),
     outlook,
     internalDomains: INTERNAL_DOMAINS,
   });
@@ -106,7 +121,9 @@ export async function syncEntity(opts: {
     end: window.endISO,
   });
 
-  return { ...capture, drafted };
+  // A source that returned less than everything is reported beside the
+  // errors, so "Sync now" and the nightly run both show it.
+  return { ...capture, errors: [...capture.errors, ...warnings], drafted };
 }
 
 export type SyncAllResult = {

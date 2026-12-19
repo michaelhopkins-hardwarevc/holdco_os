@@ -27,7 +27,7 @@ import {
   updateInvoiceLine,
   voidInvoiceAction,
 } from "@/lib/actions/invoices";
-import { MANAGER_ROLES, requireActiveEntity } from "@/lib/auth";
+import { MANAGER_ROLES, requireMoneyAccess } from "@/lib/auth";
 import { formatCents, centsToDollars } from "@/lib/money";
 import { getInvoice, listInvoiceLines } from "@/lib/queries";
 
@@ -40,7 +40,7 @@ export default async function InvoiceDetailPage({
   params: Promise<{ id: string }>;
 }) {
   const { id } = await params;
-  const { ctx, active } = await requireActiveEntity();
+  const { ctx, active } = await requireMoneyAccess();
   const canManage = MANAGER_ROLES.includes(active.role);
 
   const { invoice, lines } = await runWithUser(ctx.authUser.id, async (tx) => ({

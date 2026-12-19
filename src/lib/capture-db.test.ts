@@ -5,10 +5,13 @@ import {
   activityEvent,
   client,
   crosswalkParty,
+  crosswalkPerson,
+  crosswalkProject,
   entity,
   indirectCode,
   project,
   resource,
+  signal,
   sourceConnection,
   sourceRefRule,
   user,
@@ -16,9 +19,11 @@ import {
 import { seed } from "@/db/seed";
 import { createTestDb, type TestDb } from "@/db/test-helpers";
 import { captureActivities } from "@/lib/capture-db";
+import { draftSignalsForResource } from "@/lib/draft-db";
 import type { RawActivity } from "@/lib/integrations/capture";
 import { graphMailToActivities } from "@/lib/integrations/graph-mail";
 import { hubspotV3ToActivities } from "@/lib/integrations/hubspot";
+import { miroEditsToActivities } from "@/lib/integrations/miro";
 import { mondayToActivities } from "@/lib/integrations/monday";
 
 // M1 acceptance: a day of one person's real-shaped events across sources is
@@ -378,5 +383,140 @@ describe("captureActivities", () => {
       .from(activityEvent)
       .where(and(eq(activityEvent.entityId, ent.id)));
     expect(rows).toHaveLength(0);
+  });
+});
+
+describe("captureActivities, Miro", () => {
+  // Ryan Hahn is matched to a Miro user in Crosswalks; the seed maps the
+  // GermPass project (P-6041) to the board "miro-board-6041".
+  async function withMiroRyan() {
+    const { ent, actor } = await seedAndActor();
+    const [ryan] = await db
+      .select()
+      .from(resource)
+      .where(and(eq(resource.entityId, ent.id), eq(resource.name, "Ryan Hahn")));
+    await db.insert(crosswalkPerson).values({
+      organizationId: ent.organizationId,
+      entityId: ent.id,
+      sourceSystem: "miro",
+      sourceUserId: "miro-ryan",
+      resourceId: ryan.id,
+    });
+    return { ent, actor, ryan };
+  }
+  const edits = (boardId: string, boardName: string) =>
+    miroEditsToActivities([
+      {
+        boardId,
+        boardName,
+        userId: "miro-ryan",
+        at: "2026-07-27T13:05:00Z",
+        created: true,
+      },
+      {
+        boardId,
+        boardName,
+        userId: "miro-ryan",
+        at: "2026-07-27T13:40:00Z",
+        created: false,
+      },
+    ]);
+
+  it("files edits on a mapped board to that board's project and person", async () => {
+    const { ent, actor, ryan } = await withMiroRyan();
+    const summary = await captureActivities(
+      db,
+      actor,
+      ent.id,
+      edits("miro-board-6041", "MicroLumix"),
+    );
+    expect(summary.captured).toBe(2);
+    expect(summary.resolvedToProject).toBe(2);
+
+    const [xw] = await db
+      .select()
+      .from(crosswalkProject)
+      .where(eq(crosswalkProject.miroBoardId, "miro-board-6041"));
+    const rows = await db
+      .select()
+      .from(activityEvent)
+      .where(eq(activityEvent.sourceSystem, "miro"));
+    expect(rows).toHaveLength(2);
+    for (const r of rows) {
+      expect(r.personId).toBe(ryan.id);
+      expect(r.resolvedProjectId).toBe(xw.projectId);
+      expect(r.matchedBy).toBe("miro_board");
+      expect(r.resolutionConfidence).toBe("high");
+      expect(r.sourceRef).toBe("miro_board:miro-board-6041");
+      expect(r.subject).toBe("MicroLumix");
+    }
+  });
+
+  it("leaves edits on an unmapped board for the person to place", async () => {
+    const { ent, actor, ryan } = await withMiroRyan();
+    const summary = await captureActivities(
+      db,
+      actor,
+      ent.id,
+      edits("board-nobody-mapped", "sprint planning"),
+    );
+    expect(summary.unresolved).toBe(2);
+    const rows = await db
+      .select()
+      .from(activityEvent)
+      .where(eq(activityEvent.sourceSystem, "miro"));
+    for (const r of rows) {
+      expect(r.personId).toBe(ryan.id);
+      expect(r.resolvedProjectId).toBeNull();
+      expect(r.sourceRef).toBe("miro_board:board-nobody-mapped");
+    }
+  });
+
+  // The milestone's first acceptance criterion, end to end: a board edit by a
+  // matched person becomes an open proposal on that person's timesheet.
+  it("drafts the edits into an open signal for the person, never a time entry", async () => {
+    const { ent, actor, ryan } = await withMiroRyan();
+    const range = { start: "2026-07-27T00:00:00Z", end: "2026-07-28T00:00:00Z" };
+    await captureActivities(db, actor, ent.id, [
+      ...edits("miro-board-6041", "MicroLumix"),
+      ...miroEditsToActivities([
+        {
+          boardId: "board-nobody-mapped",
+          boardName: "sprint planning",
+          userId: "miro-ryan",
+          at: "2026-07-27T16:00:00Z",
+          created: false,
+        },
+      ]),
+    ]);
+    await draftSignalsForResource(db, actor, ent.id, ryan.id, range);
+
+    const sigs = await db
+      .select()
+      .from(signal)
+      .where(and(eq(signal.resourceId, ryan.id), eq(signal.provider, "activity")));
+    expect(sigs).toHaveLength(2);
+    const mapped = sigs.find((s) => s.projectId !== null)!;
+    const open = sigs.find((s) => s.projectId === null)!;
+    expect(mapped.state).toBe("open");
+    expect(mapped.evidence).toBe('2 minutes of Miro edits · "MicroLumix"');
+    expect(Number(mapped.proposedHours)).toBeGreaterThan(0);
+    // The unmapped board asks the person, by the board's name, not its id.
+    expect(open.evidence).toBe(
+      'Pick a charge · 1 minute of Miro edits · "sprint planning"',
+    );
+    expect(open.learnHints).toEqual(["miro_board:board-nobody-mapped"]);
+  });
+
+  it("does not capture the same minute twice on a re-sync", async () => {
+    const { ent, actor } = await withMiroRyan();
+    const batch = edits("miro-board-6041", "MicroLumix");
+    await captureActivities(db, actor, ent.id, batch);
+    await captureActivities(db, actor, ent.id, batch);
+    const rows = await db
+      .select()
+      .from(activityEvent)
+      .where(eq(activityEvent.sourceSystem, "miro"));
+    expect(rows).toHaveLength(2);
   });
 });

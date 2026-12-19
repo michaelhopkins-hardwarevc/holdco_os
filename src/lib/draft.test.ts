@@ -1,5 +1,10 @@
 import { describe, expect, it } from "vitest";
-import { draftBlocks, type DraftInputEvent } from "@/lib/draft";
+import {
+  composeEvidence,
+  describeHints,
+  draftBlocks,
+  type DraftInputEvent,
+} from "@/lib/draft";
 
 const ev = (
   over: Partial<DraftInputEvent> & { id: string; occurredAt: string },
@@ -175,6 +180,38 @@ describe("draftBlocks — guardrails and evidence", () => {
       "monday_board:123",
       "email_domain:acme.com",
     ]);
+  });
+
+  it("describes Miro work by its minutes of edits and the board name", () => {
+    const blocks = draftBlocks([
+      ev({
+        id: "mi1",
+        occurredAt: "2026-07-27T09:00:00Z",
+        eventType: "miro_edit",
+        hardness: "soft",
+        sourceRef: "miro_board:b1",
+        subject: "MicroLumix",
+      }),
+      ev({
+        id: "mi2",
+        occurredAt: "2026-07-27T09:30:00Z",
+        eventType: "miro_edit",
+        hardness: "soft",
+        sourceRef: "miro_board:b1",
+        subject: "MicroLumix",
+      }),
+    ]);
+    expect(blocks).toHaveLength(1);
+    expect(blocks[0].evidence).toBe('2 minutes of Miro edits · "MicroLumix"');
+    expect(blocks[0].learnHints).toEqual(["miro_board:b1"]);
+    expect(composeEvidence([{ eventType: "miro_edit" }])).toBe(
+      "1 minute of Miro edits",
+    );
+    // The raw board id never reaches the timesheet line.
+    expect(describeHints(["miro_board:b1"])).toBe("");
+    expect(describeHints(["monday_board:123", "miro_board:b1"])).toBe(
+      "Monday board 123",
+    );
   });
 });
 

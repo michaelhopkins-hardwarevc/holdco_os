@@ -11,6 +11,7 @@ import {
 import { PageHeader } from "@/components/brand";
 import { ExportCsvButton } from "@/components/export-csv-button";
 import { runWithUser } from "@/db/rls";
+import { canSeeMoney } from "@/lib/access";
 import { MANAGER_ROLES, requireActiveEntity } from "@/lib/auth";
 import { formatCents } from "@/lib/money";
 import { projectProfitability } from "@/lib/reports-db";
@@ -27,6 +28,7 @@ const TYPE_LABEL: Record<string, string> = {
 export default async function ProjectsPage() {
   const { ctx, active } = await requireActiveEntity();
   const canManage = MANAGER_ROLES.includes(active.role);
+  const showMoney = canSeeMoney(active.role);
 
   const { projects, profit } = await runWithUser(
     ctx.authUser.id,
@@ -62,7 +64,9 @@ export default async function ProjectsPage() {
                 Sync from Xero
               </Link>
             )}
-            <ExportCsvButton type="projects" entityId={active.entityId} />
+            {showMoney && (
+              <ExportCsvButton type="projects" entityId={active.entityId} />
+            )}
           </>
         }
       />
@@ -76,13 +80,15 @@ export default async function ProjectsPage() {
             <TableHead>Type</TableHead>
             <TableHead className="text-right">Burn</TableHead>
             <TableHead>Status</TableHead>
-            <TableHead className="text-right">Contract</TableHead>
+            {showMoney && (
+              <TableHead className="text-right">Contract</TableHead>
+            )}
           </TableRow>
         </TableHeader>
         <TableBody>
           {projects.length === 0 ? (
             <TableRow>
-              <TableCell colSpan={7} className="text-alum-2">
+              <TableCell colSpan={showMoney ? 7 : 6} className="text-alum-2">
                 No projects yet. Use Sync from Xero to bring them in.
               </TableCell>
             </TableRow>
@@ -115,11 +121,13 @@ export default async function ProjectsPage() {
                   <TableCell className="font-mono text-[11px] tracking-[0.08em] text-alum-2 uppercase">
                     {p.status}
                   </TableCell>
-                  <TableCell className="text-right font-mono">
-                    {p.type === "time_materials"
-                      ? "OPEN"
-                      : formatCents(p.contractValue)}
-                  </TableCell>
+                  {showMoney && (
+                    <TableCell className="text-right font-mono">
+                      {p.type === "time_materials"
+                        ? "OPEN"
+                        : formatCents(p.contractValue)}
+                    </TableCell>
+                  )}
                 </TableRow>
               );
             })

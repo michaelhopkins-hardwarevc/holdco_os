@@ -24,9 +24,15 @@ import { getOutlookConnection } from "@/lib/integrations/outlook-store";
 import { getXeroConnection } from "@/lib/integrations/xero-store";
 import {
   getResourceForUser,
+  listCrosswalkPersons,
   listSignalRules,
   sourceStats,
 } from "@/lib/queries";
+import { sourceStatus } from "@/lib/source-status";
+
+// "Sync now" runs from this page. With Miro connected it reads whole boards,
+// which takes up to two minutes.
+export const maxDuration = 300;
 
 function when(d: Date | null | undefined): string {
   return d ? d.toISOString().slice(0, 16).replace("T", " ") + " UTC" : "never";
@@ -45,11 +51,12 @@ export default async function ConnectionsPage({
   const xeroConn = isAdmin ? await getXeroConnection(active.entityId) : null;
 
   const canSync = MANAGER_ROLES.includes(active.role);
-  const { rules, stats } = await runWithUser(ctx.authUser.id, async (tx) => {
+  const { rules, stats, people } = await runWithUser(ctx.authUser.id, async (tx) => {
     const [res] = await getResourceForUser(tx, active.entityId, ctx.appUser.id);
     return {
       rules: res ? await listSignalRules(tx, active.entityId, res.id) : [],
       stats: canSync ? await sourceStats(tx, active.entityId) : [],
+      people: canSync ? await listCrosswalkPersons(tx, active.entityId) : [],
     };
   });
   const statFor = (s: string) => stats.find((x) => x.sourceSystem === s);
@@ -69,6 +76,13 @@ export default async function ConnectionsPage({
       envVar: "HUBSPOT_SERVICE_KEY",
     },
     {
+      key: "miro",
+      name: "Miro",
+      what: "which boards our people edited and when (never board content)",
+      configured: Boolean(process.env.MIRO_API_TOKEN),
+      envVar: "MIRO_API_TOKEN",
+    },
+    {
       key: "microsoft",
       name: "Microsoft 365",
       what: "sent mail and calendar from every connected mailbox",
@@ -83,8 +97,8 @@ export default async function ConnectionsPage({
         <h1 className="text-2xl font-semibold">Connections</h1>
         <p className="text-muted-foreground max-w-prose">
           Where work signal comes from. Connect your Microsoft 365 mailbox so
-          your sent mail and meetings draft your time; Monday and HubSpot feed
-          the whole firm. Everything is read-only. Only you see your own drafts,
+          your sent mail and meetings draft your time; Monday, HubSpot and Miro
+          feed the whole firm. Everything is read-only. Only you see your own drafts,
           and nothing posts to a timesheet until you confirm it. Read{" "}
           <a href="/not-tracked" className="text-alum hover:text-acid underline">
             what is not tracked
@@ -170,14 +184,15 @@ export default async function ConnectionsPage({
           <CardHeader>
             <CardTitle>Activity capture</CardTitle>
             <CardDescription>
-              Pull work signal from Monday, HubSpot, and connected Outlook
+              Pull work signal from Monday, HubSpot, Miro, and connected Outlook
               mailboxes into the activity feed. Runs automatically each day; use
               this to pull on demand.
             </CardDescription>
           </CardHeader>
           <CardContent className="flex items-start justify-between gap-4">
             <span className="text-muted-foreground text-sm">
-              Reads only. Nothing posts to a timesheet automatically.
+              Reads only. Nothing posts to a timesheet automatically. With
+              Miro connected, a sync can take up to two minutes.
             </span>
             <SyncNow entityId={active.entityId} />
           </CardContent>
@@ -190,8 +205,9 @@ export default async function ConnectionsPage({
             <CardTitle>Sources</CardTitle>
             <CardDescription>
               Where work signal comes from, and whether each source is healthy.
-              Monday and HubSpot are firm-wide keys set by an admin in the
-              hosting environment; Microsoft 365 is per person.
+              Monday, HubSpot and Miro are firm-wide keys set by an admin in
+              the hosting environment; Microsoft 365 is per person. Monday and
+              Miro are skipped until someone is matched to them in Crosswalks.
             </CardDescription>
           </CardHeader>
           <CardContent>
@@ -209,18 +225,17 @@ export default async function ConnectionsPage({
               <TableBody>
                 {sources.map((s) => {
                   const st = statFor(s.key);
+                  const status = sourceStatus(s, people);
                   return (
                     <TableRow key={s.key}>
                       <TableCell>{s.name}</TableCell>
                       <TableCell className="text-alum-2">{s.what}</TableCell>
                       <TableCell className="font-mono text-[11px] uppercase">
-                        {s.configured ? (
-                          <span className="text-cyan">connected</span>
-                        ) : (
-                          <span className="text-blaze">
-                            {s.envVar ? `set ${s.envVar}` : "not connected"}
-                          </span>
-                        )}
+                        <span
+                          className={status.healthy ? "text-cyan" : "text-blaze"}
+                        >
+                          {status.label}
+                        </span>
                       </TableCell>
                       <TableCell className="text-right font-mono">{st?.n ?? 0}</TableCell>
                       <TableCell className="text-right font-mono">

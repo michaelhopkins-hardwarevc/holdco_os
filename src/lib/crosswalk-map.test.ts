@@ -76,6 +76,51 @@ describe("resolveEvent — project matching (strongest first)", () => {
     });
   });
 
+  it("matches a Miro board id with high confidence and fixes the client", () => {
+    const r = resolveEvent(
+      {
+        sourceSystem: "miro",
+        sourceUserId: "miro-ryan",
+        miroBoardId: "uXjVPL2jGxE=",
+      },
+      {
+        ...xwalks,
+        persons: [
+          ...xwalks.persons,
+          { sourceSystem: "miro", sourceUserId: "miro-ryan", resourceId: "r-ryan" },
+        ],
+        projects: [
+          { ...xwalks.projects[0], miroBoardId: "uXjVPL2jGxE=" },
+          xwalks.projects[1],
+        ],
+      },
+    );
+    expect(r).toMatchObject({
+      projectId: "p-germpass",
+      clientId: "c-microlumix",
+      resourceId: "r-ryan",
+      confidence: "high",
+      matchedBy: "miro_board",
+    });
+  });
+
+  it("leaves an unmapped Miro board unresolved, with the person still known", () => {
+    const r = resolveEvent(
+      { sourceSystem: "miro", sourceUserId: "miro-ryan", miroBoardId: "other" },
+      {
+        ...xwalks,
+        persons: [
+          { sourceSystem: "miro", sourceUserId: "miro-ryan", resourceId: "r-ryan" },
+        ],
+      },
+    );
+    expect(r).toMatchObject({
+      projectId: null,
+      resourceId: "r-ryan",
+      matchedBy: "none",
+    });
+  });
+
   it("matches a HubSpot deal id with high confidence", () => {
     const r = resolveEvent(
       {

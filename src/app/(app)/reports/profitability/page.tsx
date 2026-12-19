@@ -10,7 +10,7 @@ import {
   TableRow,
 } from "@/components/ui/table";
 import { runWithUser } from "@/db/rls";
-import { requireActiveEntity } from "@/lib/auth";
+import { requireMoneyAccess } from "@/lib/auth";
 import { formatCents } from "@/lib/money";
 import { projectProfitability } from "@/lib/reports-db";
 
@@ -22,7 +22,7 @@ function hrs(n: number | null): string {
 }
 
 export default async function ProfitabilityPage() {
-  const { ctx, active } = await requireActiveEntity();
+  const { ctx, active } = await requireMoneyAccess();
   const projects = await runWithUser(ctx.authUser.id, (tx) =>
     projectProfitability(tx, active.entityId),
   );

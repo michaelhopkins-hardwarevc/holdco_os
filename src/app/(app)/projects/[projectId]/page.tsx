@@ -27,6 +27,7 @@ import {
 import { runWithUser } from "@/db/rls";
 import { projectStatus, projectType } from "@/db/schema";
 import { createPhase, updateProject } from "@/lib/actions/projects";
+import { canSeeMoney } from "@/lib/access";
 import { MANAGER_ROLES, requireActiveEntity } from "@/lib/auth";
 import { centsToDollars, formatCents } from "@/lib/money";
 import {
@@ -44,6 +45,8 @@ export default async function ProjectDetailPage({
   const { projectId } = await params;
   const { ctx, active } = await requireActiveEntity();
   const canManage = MANAGER_ROLES.includes(active.role);
+  // Contract value and budget amounts are for owners and admins only.
+  const showMoney = canSeeMoney(active.role);
 
   const { row, phases, clients } = await runWithUser(
     ctx.authUser.id,
@@ -83,6 +86,8 @@ export default async function ProjectDetailPage({
             <CardTitle className="text-2xl">{summary.totalHours}</CardTitle>
           </CardHeader>
         </Card>
+        {showMoney && (
+          <>
         <Card>
           <CardHeader>
             <CardDescription>Budgeted amount</CardDescription>
@@ -107,6 +112,8 @@ export default async function ProjectDetailPage({
             </CardTitle>
           </CardHeader>
         </Card>
+          </>
+        )}
       </div>
 
       <div>
@@ -117,13 +124,16 @@ export default async function ProjectDetailPage({
               <TableHead>Name</TableHead>
               <TableHead>Code</TableHead>
               <TableHead>Budget hours</TableHead>
-              <TableHead>Budget amount</TableHead>
+              {showMoney && <TableHead>Budget amount</TableHead>}
             </TableRow>
           </TableHeader>
           <TableBody>
             {phases.length === 0 ? (
               <TableRow>
-                <TableCell colSpan={4} className="text-muted-foreground">
+                <TableCell
+                  colSpan={showMoney ? 4 : 3}
+                  className="text-muted-foreground"
+                >
                   No phases yet.
                 </TableCell>
               </TableRow>
@@ -135,7 +145,9 @@ export default async function ProjectDetailPage({
                     {ph.code ?? "—"}
                   </TableCell>
                   <TableCell>{ph.budgetHours ?? "—"}</TableCell>
-                  <TableCell>{formatCents(ph.budgetAmount)}</TableCell>
+                  {showMoney && (
+                    <TableCell>{formatCents(ph.budgetAmount)}</TableCell>
+                  )}
                 </TableRow>
               ))
             )}
@@ -205,15 +217,17 @@ export default async function ProjectDetailPage({
                     </Select>
                   </div>
                 </div>
-                <div className="flex flex-col gap-2">
-                  <Label htmlFor="contractValue">Contract value ($)</Label>
-                  <Input
-                    id="contractValue"
-                    name="contractValue"
-                    inputMode="decimal"
-                    defaultValue={centsToDollars(row.contractValue)}
-                  />
-                </div>
+                {showMoney && (
+                  <div className="flex flex-col gap-2">
+                    <Label htmlFor="contractValue">Contract value ($)</Label>
+                    <Input
+                      id="contractValue"
+                      name="contractValue"
+                      inputMode="decimal"
+                      defaultValue={centsToDollars(row.contractValue)}
+                    />
+                  </div>
+                )}
                 <Button type="submit" className="w-fit">
                   Save
                 </Button>
@@ -249,15 +263,17 @@ export default async function ProjectDetailPage({
                       placeholder="120"
                     />
                   </div>
-                  <div className="flex flex-col gap-2">
-                    <Label htmlFor="budgetAmount">Budget amount ($)</Label>
-                    <Input
-                      id="budgetAmount"
-                      name="budgetAmount"
-                      inputMode="decimal"
-                      placeholder="25000"
-                    />
-                  </div>
+                  {showMoney && (
+                    <div className="flex flex-col gap-2">
+                      <Label htmlFor="budgetAmount">Budget amount ($)</Label>
+                      <Input
+                        id="budgetAmount"
+                        name="budgetAmount"
+                        inputMode="decimal"
+                        placeholder="25000"
+                      />
+                    </div>
+                  )}
                 </div>
                 <Button type="submit" className="w-fit">
                   Add phase

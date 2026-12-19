@@ -1,11 +1,12 @@
 import "server-only";
 import type { User as AuthUser } from "@supabase/supabase-js";
 import { and, eq, isNull } from "drizzle-orm";
-import { redirect } from "next/navigation";
+import { notFound, redirect } from "next/navigation";
 import { cache } from "react";
 import { db } from "@/db";
 import { runWithUser } from "@/db/rls";
 import { entity, membership, organization, user } from "@/db/schema";
+import { canSeeMoney, MANAGER_ROLE_NAMES } from "@/lib/access";
 import { resolveActiveEntity } from "@/lib/active-entity";
 import { createClient } from "@/lib/supabase/server";
 
@@ -25,7 +26,7 @@ export type AppContext = {
 // Roles allowed to configure entities/members and maintain resources/codes.
 export const ADMIN_ROLES: Role[] = ["owner", "admin"];
 // Roles allowed to manage clients/projects (spec §7.2).
-export const MANAGER_ROLES: Role[] = ["owner", "admin", "manager"];
+export const MANAGER_ROLES: Role[] = [...MANAGER_ROLE_NAMES];
 
 /** The Supabase Auth user for the current request, or null. */
 export async function getAuthUser(): Promise<AuthUser | null> {
@@ -127,6 +128,19 @@ export async function requireActiveEntity(): Promise<{
   const active = await resolveActiveEntity(ctx.memberships);
   if (!active) redirect("/entities");
   return { ctx, active };
+}
+
+/**
+ * For pages that are money from top to bottom (invoices, expenses,
+ * profitability). Anyone who may not see rates or dollars gets a 404.
+ */
+export async function requireMoneyAccess(): Promise<{
+  ctx: AppContext;
+  active: MembershipInfo;
+}> {
+  const result = await requireActiveEntity();
+  if (!canSeeMoney(result.active.role)) notFound();
+  return result;
 }
 
 /**

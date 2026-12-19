@@ -33,7 +33,10 @@ export default async function AppLayout({
           {children}
         </main>
       </div>
-      <CommandPalette memberships={ctx.memberships} />
+      <CommandPalette
+        memberships={ctx.memberships}
+        role={active?.role ?? "member"}
+      />
     </div>
   );
 }

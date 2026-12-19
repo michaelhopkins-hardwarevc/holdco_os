@@ -41,6 +41,22 @@ describe("assembleFetchers", () => {
     expect(f.map((x) => x.label)).toEqual(["monday"]);
   });
 
+  it("includes Miro only with a token AND at least one member user id", () => {
+    expect(
+      assembleFetchers({ ...base, miroToken: "t", miroMemberUserIds: [] }),
+    ).toHaveLength(0);
+    expect(
+      assembleFetchers({ ...base, miroToken: null, miroMemberUserIds: ["u1"] }),
+    ).toHaveLength(0);
+    expect(
+      assembleFetchers({
+        ...base,
+        miroToken: "t",
+        miroMemberUserIds: ["u1"],
+      }).map((x) => x.label),
+    ).toEqual(["miro"]);
+  });
+
   it("includes HubSpot only with a token", () => {
     expect(assembleFetchers({ ...base, hubspotToken: null })).toHaveLength(0);
     expect(

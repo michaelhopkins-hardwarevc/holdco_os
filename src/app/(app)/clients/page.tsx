@@ -20,6 +20,7 @@ import { PageHeader } from "@/components/brand";
 import { ExportCsvButton } from "@/components/export-csv-button";
 import { runWithUser } from "@/db/rls";
 import { createClient } from "@/lib/actions/clients";
+import { canSeeMoney } from "@/lib/access";
 import { MANAGER_ROLES, requireActiveEntity } from "@/lib/auth";
 import { formatCents } from "@/lib/money";
 import { openWipByClient } from "@/lib/reports-db";
@@ -28,6 +29,7 @@ import { listClients } from "@/lib/queries";
 export default async function ClientsPage() {
   const { ctx, active } = await requireActiveEntity();
   const canManage = MANAGER_ROLES.includes(active.role);
+  const showMoney = canSeeMoney(active.role);
   const { clients, wip } = await runWithUser(ctx.authUser.id, async (tx) => ({
     clients: await listClients(tx, active.entityId),
     wip: await openWipByClient(tx, active.entityId),
@@ -38,7 +40,7 @@ export default async function ClientsPage() {
       <PageHeader
         eyebrow="clients"
         title="Clients"
-        blurb={`${active.entityName} · who you bill, and the unbilled work sitting against each.`}
+        blurb={`${active.entityName} · who you bill${showMoney ? ", and the unbilled work sitting against each" : ""}.`}
         actions={<ExportCsvButton type="clients" entityId={active.entityId} />}
       />
 
@@ -48,13 +50,15 @@ export default async function ClientsPage() {
             <TableHead>Name</TableHead>
             <TableHead>Status</TableHead>
             <TableHead>Billing terms</TableHead>
-            <TableHead className="text-right">Open WIP</TableHead>
+            {showMoney && (
+              <TableHead className="text-right">Open WIP</TableHead>
+            )}
           </TableRow>
         </TableHeader>
         <TableBody>
           {clients.length === 0 ? (
             <TableRow>
-              <TableCell colSpan={4} className="text-alum-2">
+              <TableCell colSpan={showMoney ? 4 : 3} className="text-alum-2">
                 No clients yet.
               </TableCell>
             </TableRow>
@@ -75,9 +79,11 @@ export default async function ClientsPage() {
                 <TableCell className="text-alum-2">
                   {c.billingTerms ?? "—"}
                 </TableCell>
-                <TableCell className="text-right font-mono">
-                  {wip[c.id] ? formatCents(wip[c.id]) : "—"}
-                </TableCell>
+                {showMoney && (
+                  <TableCell className="text-right font-mono">
+                    {wip[c.id] ? formatCents(wip[c.id]) : "—"}
+                  </TableCell>
+                )}
               </TableRow>
             ))
           )}

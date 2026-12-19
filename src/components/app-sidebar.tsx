@@ -3,6 +3,7 @@
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import type { ReactNode } from "react";
+import { canOpenNav } from "@/lib/access";
 
 // Nav model. Icons from the Marmik set are not in the handoff bundle, so items
 // use a small reticle tick marker + label (the handoff's sanctioned fallback).
@@ -79,7 +80,7 @@ export function AppSidebar({
 
       {/* Nav */}
       <nav className="flex flex-1 flex-col gap-0.5 overflow-y-auto px-2.5 py-3">
-        {NAV.map((item) => {
+        {NAV.filter((item) => canOpenNav(item.href, role)).map((item) => {
           const active =
             pathname === item.href || pathname.startsWith(item.href + "/");
           const count = counts?.[item.href];

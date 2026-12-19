@@ -17,6 +17,7 @@ export default async function NotTrackedPage() {
     "Calendar: meetings you accepted, their titles and real length.",
     "Monday: your status changes and updates on boards.",
     "HubSpot: notes, calls and meetings logged on deals.",
+    "Miro: which boards you added to or changed, and at what times. The board’s name is kept as evidence. What is written or drawn on a board never is.",
   ];
   return (
     <div className="flex flex-col gap-7">

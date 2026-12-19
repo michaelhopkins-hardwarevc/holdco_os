@@ -18,6 +18,20 @@ export type TimesheetCell = {
   billable?: boolean;
 };
 
+/**
+ * Drop any rates a grid sent. Used when the person saving may not see or set
+ * money: their cells keep the rates already on the entry, or take the
+ * resource's rates for a new one.
+ */
+export function withoutRates(cells: TimesheetCell[]): TimesheetCell[] {
+  return cells.map((cell) => {
+    const rest = { ...cell };
+    delete rest.billRate;
+    delete rest.costRate;
+    return rest;
+  });
+}
+
 export type SaveTimesheetInput = {
   entityId: string;
   resourceId: string;

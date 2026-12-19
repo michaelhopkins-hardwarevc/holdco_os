@@ -11,17 +11,13 @@ import {
   projectProfitability,
   utilizationByResource,
 } from "@/lib/reports-db";
-import { formatCents } from "@/lib/money";
+import { dashboardView, projectBurn } from "@/lib/dashboard-view";
 import {
   getResourceForUser,
   listOpenSignals,
   listSubmittedEntries,
 } from "@/lib/queries";
 import { addWeeks, getWeek } from "@/lib/timesheet";
-
-function pct(n: number | null): string {
-  return n === null ? "—" : `${Math.round(n)}%`;
-}
 
 export default async function DashboardPage() {
   const ctx = await requireContext();
@@ -46,8 +42,6 @@ export default async function DashboardPage() {
   const week = getWeek(today);
   const range4 = { from: getWeek(addWeeks(today, -3)).start, to: today };
   const role = active.role;
-  const isManager = role === "manager" || role === "admin" || role === "owner";
-  const isPrincipal = role === "admin" || role === "owner";
 
   const data = await runWithUser(ctx.authUser.id, async (tx) => {
     const dashWeek = await firmDashboard(tx, active.entityId, { from: week.start, to: week.end }, today);
@@ -113,28 +107,18 @@ export default async function DashboardPage() {
   ).size;
   const hoursById = new Map(data.weekHours.map((w) => [w.resourceId, w.total]));
   const missingTime = data.activeResources.filter((r) => (hoursById.get(r.id) ?? 0) < 40).length;
-  const effRate =
-    data.dashWeek.billableHours > 0
-      ? Math.round(data.dashWeek.billable / data.dashWeek.billableHours)
-      : 0;
-
-  // Burn: projects with a fee, by % of fee consumed.
-  const burn = data.profit
-    .filter((p) => p.contractValue && p.contractValue > 0)
-    .map((p) => ({
-      code: p.code,
-      name: p.name,
-      pct: p.pctFeeUsed ?? 0,
-      figure: `${p.pctFeeUsed ?? 0}%`,
-    }))
-    .sort((a, b) => b.pct - a.pct)
-    .slice(0, 6);
+  // Burn: % of fee consumed for owners and admins, % of budgeted hours for
+  // everyone else. The database gives nobody else the dollars a fee
+  // percentage is made of (lib/dashboard-view.ts).
+  const burnAll = projectBurn(role, data.profit);
+  const burn = burnAll.rows.slice(0, 6);
+  const burnOf = burnAll.basis === "fee" ? "fee" : "budgeted hours";
 
   // Needs attention.
   const attention: { color: "cyan" | "blaze" | "acid"; text: string; tag: string }[] = [];
-  for (const p of data.profit) {
-    if (p.pctFeeUsed !== null && p.pctFeeUsed >= 90) {
-      attention.push({ color: "blaze", text: `${p.code} ${p.name} is at ${p.pctFeeUsed}% of its fee.`, tag: "OVER" });
+  for (const b of burnAll.rows) {
+    if (b.pct >= 90) {
+      attention.push({ color: "blaze", text: `${b.code} ${b.name} is at ${b.figure} of its ${burnOf}.`, tag: "OVER" });
     }
   }
   for (const r of data.util4) {
@@ -144,71 +128,21 @@ export default async function DashboardPage() {
   }
   const attentionTop = attention.slice(0, 6);
 
-  // Role-specific header + stats + spec card.
-  const header = isPrincipal
-    ? { eyebrow: "principal view", title: "Venture returns from simple businesses." }
-    : isManager
-      ? { eyebrow: "manager view", title: "Owned together, run better." }
-      : { eyebrow: "my week", title: "Build cool shit. Make it pay." };
-
-  const stats = isPrincipal
-    ? [
-        { label: "Backlog (WIP)", value: formatCents(data.dashWeek.wip), accent: "cyan" as const },
-        { label: "Utilization", value: pct(data.dashWeek.utilizationPct), accent: "acid" as const },
-        { label: "Effective rate", value: effRate ? `${formatCents(effRate)}/h` : "—", accent: "cyan" as const },
-        { label: "Pushed to Xero", value: formatCents(data.pushed.total), accent: "cyan" as const },
-      ]
-    : isManager
-      ? [
-          { label: "Awaiting review", value: String(submittedWeeks), accent: "blaze" as const },
-          { label: "Team utilization", value: pct(data.dashWeek.utilizationPct), accent: "acid" as const },
-          { label: "Billable this week", value: formatCents(data.dashWeek.billable), accent: "cyan" as const },
-          { label: "Missing time", value: String(missingTime), accent: "blaze" as const },
-        ]
-      : [
-          { label: "Logged this week", value: `${data.myWeek.total.toFixed(2)} h`, accent: "cyan" as const },
-          {
-            label: "Billable share",
-            value: data.myWeek.total > 0 ? `${Math.round((data.myWeek.billable / data.myWeek.total) * 100)}%` : "—",
-            accent: "acid" as const,
-          },
-          { label: "Signals waiting", value: String(data.mySignals), accent: "cyan" as const },
-          { label: "Streak", value: "—", accent: "alum" as const },
-        ];
-
-  const specCard = isPrincipal
-    ? {
-        label: "spec // holdco",
-        title: active.entityName,
-        rows: [
-          { k: "WIP", v: formatCents(data.dashWeek.wip) },
-          { k: "Pushed to Xero (week)", v: formatCents(data.pushed.total) },
-          { k: "Utilization", v: pct(data.dashWeek.utilizationPct) },
-          { k: "Effective rate", v: effRate ? `${formatCents(effRate)}/h` : "—" },
-        ],
-      }
-    : isManager
-      ? {
-          label: "spec // week",
-          title: `Week of ${week.start}`,
-          rows: [
-            { k: "Billable", v: formatCents(data.dashWeek.billable) },
-            { k: "Cost", v: formatCents(data.dashWeek.cost) },
-            { k: "Margin", v: formatCents(data.dashWeek.margin) },
-            { k: "Utilization", v: pct(data.dashWeek.utilizationPct) },
-          ],
-        }
-      : {
-          label: "spec // me",
-          title: data.myRes?.name ?? ctx.appUser.name ?? "You",
-          rows: [
-            { k: "Bill rate", v: data.myRes ? `${formatCents(data.myRes.billRate)}/h` : "—" },
-            { k: "Cost rate", v: data.myRes ? `${formatCents(data.myRes.costRate)}/h` : "—" },
-            { k: "Target util", v: data.myRes?.targetUtilization ? `${data.myRes.targetUtilization}%` : "—" },
-          ],
-        };
-
-  const burnTitle = isPrincipal ? "Contract burn" : isManager ? "Budget burn by project" : "My projects";
+  // Role-specific header, stats and spec card. Only owners and admins get a
+  // view with rates or dollars in it (lib/dashboard-view.ts).
+  const { header, stats, specCard, burnTitle } = dashboardView({
+    role,
+    entityName: active.entityName,
+    weekStart: week.start,
+    userName: data.myRes?.name ?? ctx.appUser.name ?? "You",
+    week: data.dashWeek,
+    pushedTotal: data.pushed.total,
+    submittedWeeks,
+    missingTime,
+    myWeek: data.myWeek,
+    mySignals: data.mySignals,
+    myTargetUtilization: data.myRes?.targetUtilization ?? null,
+  });
 
   return (
     <div className="flex flex-col gap-7">
@@ -225,10 +159,12 @@ export default async function DashboardPage() {
       </div>
 
       <div className="grid gap-[13px] lg:grid-cols-[1.45fr_1fr]">
-        <Panel title={burnTitle} right="% of fee">
+        <Panel title={burnTitle} right={burnAll.basis === "fee" ? "% of fee" : "% of hours"}>
           {burn.length === 0 ? (
             <div className="px-4 py-6 text-[13px] text-alum-2">
-              No fee-based projects with logged time yet.
+              {burnAll.basis === "fee"
+                ? "No fee-based projects with logged time yet."
+                : "No projects with an hour budget yet."}
             </div>
           ) : (
             burn.map((b) => (

@@ -44,6 +44,7 @@ export async function loadCrosswalks(
         mondayBoardId: crosswalkProject.mondayBoardId,
         sharepointFolder: crosswalkProject.sharepointFolder,
         hubspotDealId: crosswalkProject.hubspotDealId,
+        miroBoardId: crosswalkProject.miroBoardId,
       })
       .from(crosswalkProject)
       .where(

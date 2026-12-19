@@ -9,6 +9,7 @@ import {
   project,
   resource,
   timeEntry,
+  timeEntryMoney,
 } from "@/db/schema";
 import { expenseBillableValue } from "@/lib/expenses";
 import { type GroupBy, agingBucket, invoiceNumber } from "@/lib/invoicing";
@@ -409,15 +410,21 @@ export async function voidInvoice(
 
 // --- WIP & AR ---------------------------------------------------------------
 
+// These two run under the caller's login as well as on the server's own
+// connection, so they read dollars the way every read does: time amounts from
+// the time_entry_money view, expenses and invoices under their owner-and-admin
+// row policy (migration 0022). For anyone else both come back as zero.
+
 export async function computeWip(
   db: QueryDb,
   entityId: string,
 ): Promise<{ time: number; expense: number; total: number }> {
   const [t] = await db
     .select({
-      s: sql<number>`coalesce(sum(${timeEntry.billableAmount}), 0)::int`,
+      s: sql<number>`coalesce(sum(${timeEntryMoney.billableAmount}), 0)::int`,
     })
     .from(timeEntry)
+    .innerJoin(timeEntryMoney, eq(timeEntryMoney.id, timeEntry.id))
     .where(
       and(
         eq(timeEntry.entityId, entityId),

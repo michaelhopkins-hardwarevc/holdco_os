@@ -28,6 +28,10 @@ export function SidebarEntitySwitcher({
         {"// entity"}
       </div>
       <Select
+        items={memberships.map((m) => ({
+          value: m.entityId,
+          label: m.entityName,
+        }))}
         value={activeEntityId ?? undefined}
         onValueChange={(value) =>
           startTransition(() => selectEntity(String(value)))

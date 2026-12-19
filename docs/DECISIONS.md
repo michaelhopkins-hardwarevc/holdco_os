@@ -2,6 +2,152 @@
 
 Short notes on non-obvious choices. Newest first.
 
+## 2026-12-03: The database enforces the money rule (migration 0022)
+
+Operator approval, December 3, 2026: column grants plus owner-only money views
+("A plus C"). This closes the gap the entry below left open.
+
+- **Why the app rule was not enough.** Every login is the same Postgres role
+  (`authenticated`), and migration 0001 granted it SELECT on whole tables. Row
+  policies filter rows, not columns. A member with their own session token and
+  the public API key could read `resource.bill_rate` from the Supabase REST API.
+  The browser never does this (it uses Supabase for sign-in and file storage
+  only), but nothing stopped it.
+- **Shared tables: column grants.** On `resource`, `time_entry`, `assignment`,
+  `project` and `phase` the login role keeps SELECT on every column except the
+  rates and dollar amounts. Selecting one of those, or `select *`, is refused
+  for every login, owners included.
+- **Money is read through five views.** `resource_money`, `time_entry_money`,
+  `assignment_money`, `project_money`, `phase_money`. Each returns a row only
+  where the caller is owner or admin of the row's entity
+  (`app_money_entity_ids()`). Loaders left-join the view on `id`, so a
+  non-admin gets the row with null money and the page still loads. The views
+  are read-only for logins and closed to visitors who are not signed in.
+- **One loader, two connections.** The views also return every row to a caller
+  who could read the column directly, which is the server's own connection.
+  Without that, a loader shared by a page and a server job would silently
+  return blanks on the server side.
+- **Money-only tables: role-aware row policy.** `invoice`, `invoice_line`,
+  `payment`, `expense` and `rate_override` are readable by owners and admins of
+  the entity only. A staff member cannot read an expense row, their own
+  included. The app already answers 404 on those pages for them.
+- **The rule is per entity.** Admin in one entity and staff in another sees
+  money for the first only.
+- **New columns are closed by default.** A column added to one of the five
+  shared tables is not readable by a login until a migration grants it.
+  `db/money-privacy.test.ts` fails with the table and column name when a grant
+  is missing, and when the database's role list drifts from `MONEY_ROLE_NAMES`.
+- **Rule for new reads.** Never select a rate or dollar column of those five
+  tables from the base table in a read. Join the money view
+  (`db/schema/money.ts`; the column sets at the top of `lib/queries.ts` show
+  the pattern). Writes run on the server's connection and are unaffected.
+- **Dollar sums are 0, not an error, for a non-admin.** `projectProfitability`,
+  `firmDashboard`, `openWipByClient` and `computeWip` still run for any member:
+  hours are real, dollar sums are 0, contract values and dollar budgets are
+  null. Pages hide those figures already.
+- **Dashboard burn is in hours for non-admins.** Percent of fee is made of
+  dollars, so a manager or staff dashboard can no longer compute it. Their burn
+  panel and "needs attention" list now show percent of budgeted hours
+  (`projectBurn` in `lib/dashboard-view.ts`). Owners and admins still see
+  percent of fee. On the Projects list, a project with no hour budget shows a
+  dash for a non-admin instead of a fee percentage.
+- **"Security definer view" warnings are expected.** Supabase's advisor will
+  flag the five views. They are meant to read with their owner's rights: the
+  login role cannot read the columns itself, so the view's WHERE clause is the
+  only door. They are `security_barrier` views.
+- **Not verified from here: production grants.** Supabase can also grant new
+  tables to the logged-out role (`anon`) by default. The migration revokes
+  from `anon` as well as `authenticated`. Check
+  `information_schema.role_table_grants` for the five tables before and after
+  applying it.
+- **Ship the code and the migration together.** The old loaders are refused
+  once the grants are revoked, and the new loaders need the views. Apply the
+  migration as the new build goes live, at a quiet hour. Pages that read the
+  five shared tables fail during any gap between the two.
+- **Not changed.** INSERT, UPDATE and DELETE privileges. Row-level security
+  already blocks them for logins (there are no write policies), and all writes
+  go through role-checked server actions.
+
+## 2026-12-03: Only owners and admins see rates or dollars
+
+- **One rule, one place.** `lib/access.ts` holds `canSeeMoney(role)`: owner and
+  admin, nobody else. Operator instruction, December 3, 2026: "non-admin views,
+  no one should see rates or $." Managers are non-admins, so a manager now works
+  in hours too. Changing who sees money is a one-line edit to `MONEY_ROLE_NAMES`.
+- **What a staff or manager login no longer gets.** Their own bill and cost rate
+  on the dashboard; the Bill and Cost columns on Resources; contract value and
+  budget amounts on Projects; open WIP on Clients; value columns on
+  Assignments; the firm dashboard and profitability report (Reports sends them
+  to utilization, which is hours only); Invoices and Expenses (404, and gone
+  from the sidebar); every CSV that carries a rate or amount (403).
+- **Hidden means not sent.** The timesheet grid is a client component, so its
+  rows used to carry `billRate` and `costRate` to every browser. They are now
+  left out of the page data unless the viewer may see money. The save action
+  drops any rate a non-admin sends (`withoutRates`), and `applyTimesheet` keeps
+  the rate already on an entry when a cell carries none, so an admin's per-row
+  override survives the person's next save.
+- **Managers keep the Billable checkbox.** Billable is not a dollar figure, and
+  setting it is a manager job. Only the rate inputs moved behind the money rule.
+- **The database was closed the same day.** This change alone left rates and
+  amounts readable straight from the database by any entity member. Migration
+  0022 closes that. See the entry above.
+- **A guard test.** `lib/money-gate.test.ts` scans every screen file: one that
+  formats money without asking the gate fails the suite.
+- **Project names lead.** `lib/labels.ts` renders a project as
+  `Name (P-6025)` on the timesheet: grid rows, signals, charge pickers, daily
+  notes. The number alone meant nothing to the people logging time.
+- **Dropdowns showed internal ids.** The Base UI `Select` shows the raw value
+  unless it is given `items`. The timesheet pickers and the entity switcher now
+  pass them. Other admin screens still have this and are not changed here.
+- **White-on-white lists.** The app is dark only but never said so to the
+  browser, so native `<select>` lists drew white under near-white text.
+  `color-scheme: dark` on `:root` fixes every native control at once.
+
+## 2026-12-03: Miro board edits become proposed time
+
+Ryan Hahn manages work on Miro boards. Michael chose (December 3, 2026) that
+edits there become Signals on the timesheet to confirm, the same way Outlook
+does. He approved three things with it: migration `0021_miro_source`, a new
+line on "What is not tracked", and matching Miro people in Crosswalks.
+
+- **Built as one more capture source** (`integrations/miro.ts`) feeding the
+  existing capture, draft and signal pipeline. No new tables. Migration 0021
+  adds `miro` to the `source_system` enum and `crosswalk_project.miro_board_id`.
+- **What is kept:** board id, board name, person, and the minute. Nothing
+  written or drawn on a board is stored, not even in `raw_payload`. A test
+  fails if item content ever reaches the captured events.
+- **One event per person, board and minute.** Pasting 200 items is one moment
+  of work, not 200. The minute is also the event's id, so a re-sync refreshes
+  the same row. A minute in which something new was made is a hard signal;
+  moving or changing things is soft. The evidence line counts minutes
+  ("14 minutes of Miro edits"), and Draft turns the first-to-last span into
+  proposed hours.
+- **Limits that come from Miro, not from us** (checked against the live
+  account). Miro keeps only the LAST change to each item, so repeat edits to
+  one item collapse, and hours are a coarse estimate that the person corrects
+  when confirming. There is no "changed since" filter and no newest-first
+  order, so a board edited in the window is read whole. The real project
+  boards hold 4,483 and 6,616 items; a full read is about 90 seconds. Full
+  edit history is Enterprise-only.
+- **So Miro looks back 2 days, not 7,** and the sync routes allow 300 seconds.
+  If a board cannot be read in time, the sync says so beside its errors
+  (the items missed would be the newest ones, so silence would hide the very
+  edits we want).
+- **A person confirming a block does NOT bind a Miro board to that project.**
+  Every other source learns from one confirmation ("tap once, never asks
+  twice"). A Miro board can hold several projects ("sprint planning" has a
+  frame per sprint, not per project), and one confirmation would have bound it
+  for everyone, for good. A manager maps a board on purpose instead, on
+  Crosswalks or in the Queue. Unmapped boards still arrive; the person picks
+  the project each time.
+- **Crosswalks matches by name.** The Miro panel lists the people and the 50
+  most recently edited boards by the names Miro shows, so nobody pastes an id.
+  Its "match board" action sets only the Miro board. The older project form
+  rewrites every column, which would blank a project's Xero link.
+- **Not done:** the timesheet's own intro sentence still lists only mail,
+  calendar, Monday and HubSpot (that file is being changed in another open
+  PR). The contract page is correct.
+
 ## 2026-12-02 — Xero is the master list of projects
 
 Operator decision, December 2: the options on the Xero `Project` tracking
@@ -631,3 +777,100 @@ works).
 - **The check is not required yet.** Making it block a merge is a repository
   setting (Settings, Branches, require status checks on `main`), which is the
   operator's call and was left alone.
+
+## Ops team design lives in `ops/` (2026-12-07)
+
+A documents-only addition. No app code, schema or dependency changed.
+
+- **What it is.** The design for an AI operations team that records what
+  happened in the business into the systems of record (HubSpot, Xero,
+  monday.com, OneDrive, Outlook calendar). Eight audits of how the work is
+  done today (`ops/audit/`), the operating model (`ops/OPS_OS.md`), the chains
+  each event sets off (`ops/CHAINS.md`), the roster (`ops/ROLES.md`), a job
+  catalog (`ops/JOBS.md`, `ops/jobs/`) and one buildable spec per role
+  (`ops/roles/<name>/`).
+- **Why it sits in this repo.** It is the same job the capture spine does
+  (`activity_event`), reached from the other side. Two pairs are held open on
+  purpose until one proves better: the agent-written event ledger against the
+  `activity_event` table, and the daily ops digest against the `/today`
+  morning read. Neither is decided here.
+- **Nothing was written to any outside system.** Every audit and every first
+  run was read-only. No scheduled task was created. Role prompts start in
+  `MODE: SHADOW`.
+- **Write authority is a ladder, not a queue.** The first draft sent every
+  proposal to one person. The audit of the existing agents showed that is the
+  pattern that already failed (observers flag, one approver never answers), so
+  proposals route to the Lead who owns the record, the digest is capped, and
+  the team pauses itself when answers stop coming.
+- **The firm's canon is the home of record for these files**, not this repo.
+  They are drafted here so they are versioned and reviewable. Copying them to
+  `_PROJECTS\_SHARED\OPS\` and updating `AGENT_REGISTRY.md` is a separate,
+  approved step.
+
+## Ops team: the operator's seven answers applied (2026-12-07, docs only)
+
+- **What changed.** The operator answered the seven decisions in
+  `ops/DECISIONS_FOR_YOU.md`. The design files now say what was decided, and
+  `ops/answers/APPLIED_2026-12-07.md` lists every write made outside the repo
+  with before, after and how to undo it. No app code changed.
+- **Apply-when-nobody-says-no stays off.** `ops/QUICK_ACCEPT.md` replaces it:
+  an urgent lane (one item, one change, raised once), one daily reply, and
+  `always` per write type. A write type stops asking only because the operator
+  said so, never because time passed.
+- **The operator holds the Bookkeeper seat for the catch-up.** `books-recorder`
+  does the data entry as Xero drafts only, once a write path is connected. It
+  never approves, sends, pays, voids or reconciles.
+- **Scheduled tasks are created but paused.** A task created from a cloud
+  session carries no connectors in this organization, so the operator attaches
+  them in the app. Their prompts are in `ops/scheduled/`. The prompt carries
+  the hard limits; the role's steps are read from the OneDrive copy.
+- **The OneDrive copy at `_PROJECTS\_SHARED\OPS\` is now the working copy.**
+  This repo keeps the design history.
+
+## Ops team: prompts for every scheduled role, created by the operator (2026-12-07, docs only)
+
+- `ops/scheduled/` now holds a prompt for every role. Only the first four tasks exist. The session's permission check refused creating more, and that refusal was left in place rather than worked around.
+- The operator creates the remaining tasks in the app from those prompts. A task made in the app carries connectors from the start, which a task made from a cloud session cannot.
+- The digest role's scheduled prompt forbids rewriting `OPS_REGISTRY.md`. An `always` reply is recorded in the answers file and the registry line is printed for a person to apply. The registry sits close to its size limit and the connector replaces whole files.
+- `ops/WHEN_YOU_RETURN.md` is the operator's ordered list of steps.
+
+## Ops team: the presentation of the design (2026-12-08, docs only)
+
+- `ops/presentation/index.html` is a 25-slide deck of the design in one file: why it was built, what it does, when it runs, the workflows, what the first pass found, and what the operator is asked to do. It opens in any browser. `ops/presentation/deck/` holds the slide sources it is built from.
+- Every figure on a slide comes from a file under `ops/` and each chart names its source. Nothing new was measured for the deck.
+- Charts use one color for the thing the headline is about and grays for the rest, with every mark labelled. The brand blue-to-cyan ramp did not pass the palette check for telling series apart, so color carries emphasis only.
+- The deck states the current state plainly: nothing runs on a schedule yet, and no prompt has fired as a scheduled run.
+
+## Ops team: first scheduled morning, and what it changed (2026-12-08, docs only)
+
+- The operator created and switched on all 13 scheduled tasks. Nine ran on the morning of 2026-12-08 and the digest was filed and answered. The team is in shadow: nothing was written to an outside system.
+- The digest role's files told it to write the registry's `always` list and to apply an urgent yes. Its scheduled prompt forbids both, and the prompt is the later decision. `ops/roles/ops-lead/SKILL.md`, `ops/roles/ops-lead/TASK.md` and `ops/QUICK_ACCEPT.md` now say the same as the prompt: the digest role prints the registry line for a person to apply, and carries a yes to the role that owns the write.
+- Two Xero actions are on in Zapier, Create Bill and Create Sales Invoice, each with Status locked to Draft. No role uses them until a dated registry line says so. `ops/answers/APPLIED_2026-12-08.md` has the detail.
+- Found, not yet changed: four schedules differ from the design, `ops-intake` has no Xero connector, the first digest took 20 minutes against a ceiling of ten, and three Lead seats have no holder.
+
+## Ops team: registry brought up to date, and what the first two weeks showed (2026-12-17, docs only)
+
+- `ops/OPS_REGISTRY.md` had grown past its 20,000 byte limit on OneDrive and still described every task as paused or not scheduled. It now states what was read from the scheduled tasks: rows 1 to 12 on from 2026-12-08, the auditor's third run filed on 2026-12-14, the four schedules corrected on 2026-12-17. It is 19,922 bytes. The repo copy now carries the three `meeting-archive` lines another session added on 2026-12-16.
+- The Zapier Xero line states the two draft-only actions exist and that no role may use them. A dated line in the registry is still what connects them. That decision stays with the operator.
+- Friday 2026-12-11: the digest, `obligations-keeper` and the 12:10 intake sweep did not run, and two other runs filed six to seven hours late. The cause cannot be established from the team's files.
+- The auditor's run of 2026-12-14 graded 4,329 claims in the team's files: 136 contradicted, 276 unresolvable. That one run cost about $92 at list price.
+- The operator confirmed on 2026-12-17 that the HubSpot, monday and Xero changes the auditor could not attribute were his own. `ops/answers/ATTRIBUTION_2026-12-17.md` records what was asked and what was not.
+- As of the digest of 2026-12-17 the team is paused by its own rule: no digest has been answered since 2026-12-08. It still reads and files. It asks nothing new.
+- Decided by the operator on 2026-12-17: every scheduled task keeps running through his break of 2026-12-19 to 2027-01-01. The narrower team recommended by the design session was declined. `HOLIDAYS` stays unset and the registry says why. The team stays paused, by its own rule, until digests are answered.
+- The operator accepted the clearance list of 2026-12-17 as written (`ops/digest/CLEARANCE_2026-12-17.md`). Recorded for the team in `ops/answers/ANSWERS_2026-12-17.md`: the word that lifts the pause and an answer to each of the nine held questions. On OneDrive the urgent list was split: thirteen overtaken lines moved to a closed file, with a copy of the list as it stood kept in `runs/`. In shadow every yes is recorded and not applied.
+
+## Ops team: the firm's holidays (2026-12-19, docs only)
+
+- The operator pointed to the Employee Handbook (v4.0, 2021, page 20) as the holiday list: New Year's Eve and Day, Good Friday, Memorial Day, Independence Day, Labor Day, Thanksgiving and the Friday after, Christmas Eve and Day. Weekend holidays move to the nearest weekday. He added bridge days for New Year's and the Fourth of July.
+- He first described the list as the government holidays. The handbook differs: it has Good Friday and none of MLK Day, Presidents' Day, Juneteenth, Columbus Day or Veterans Day. The handbook is used because it is the written policy he pointed to.
+- The roles read only the dates in `ops/OPS_REGISTRY.md`. `ops/HOLIDAYS.md` holds the rule, so next year's dates can be added the same way. This partly supersedes the note of 2026-12-17: the roles now skip 24, 25 and 31 December and 1 January, and run the other weekdays of the break.
+- To keep the registry under its size limit, its section 9 now points to `ops/answers/APPLIED_2026-12-07.md` instead of repeating the seven answers.
+- The same day he decided that when Christmas Day or New Year's Day falls on a Saturday, the Thursday before is off too, since the Friday is already Christmas Eve or New Year's Eve. 2027-12-23 and 2027-12-30 are added.
+
+## Ops team: the digest capped to fit ten minutes (2026-12-19, docs only)
+
+- The operator asked for the digest's lists to be capped so it fits ten minutes. The digest of 2026-12-18 ran to about 17,000 bytes, with 59 dated lines, most of them repeated unchanged from day to day.
+- New caps: 1,000 words header to reply line; three urgent lines; ten dated lines; ten yes-or-no items of at most 40 words; three only-you items of at most 50 words; part 2 as one count per system. Everything past a cap goes to the day's held file, counted. Nothing is dropped.
+- An unchanged dated item is no longer repeated in full. The same-morning classes (failed payments, lender, tax and court notices, security notices, lookalikes) are shown in full when new or changed, and named on one "Still open, unchanged" line every day until they close.
+- The overflow goes to the held file because the digest role's scheduled prompt allows it to write only the digest and the held file.
+- Changed: `ops/roles/ops-lead/TASK.md`, `SKILL.md`, `DIGEST_TEMPLATE.md` and `ops/QUICK_ACCEPT.md`.

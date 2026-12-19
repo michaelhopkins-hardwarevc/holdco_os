@@ -57,6 +57,11 @@
 }
 
 :root {
+  /* Dark only. Without this, the browser draws native controls (the option
+     list of a <select>, date pickers, scrollbars) for a light page: a white
+     list under our near-white text. */
+  color-scheme: dark;
+
   /* Marmik palette */
   --carbon: #0c0e10;
   --graphite: #16191d;

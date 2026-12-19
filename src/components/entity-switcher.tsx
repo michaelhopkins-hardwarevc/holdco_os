@@ -22,6 +22,10 @@ export function EntitySwitcher({
 
   return (
     <Select
+      items={memberships.map((m) => ({
+        value: m.entityId,
+        label: m.entityName,
+      }))}
       value={activeEntityId ?? undefined}
       onValueChange={(value) =>
         startTransition(() => selectEntity(String(value)))

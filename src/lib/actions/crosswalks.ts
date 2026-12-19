@@ -15,6 +15,7 @@ import { normalizeDomain, normalizeName } from "@/lib/crosswalk-map";
 import { draftForEntity } from "@/lib/draft-db";
 import { formEnum, formRequired, formStr } from "@/lib/form";
 import { type LearnTarget, mapSourceRef, mapSourceRefToProject } from "@/lib/learn-db";
+import { setMiroBoardForProject } from "@/lib/miro-db";
 
 // Crosswalks are reference data (no money): manager/admin/owner may edit them.
 async function requireManager(entityId: string) {
@@ -87,7 +88,7 @@ export async function addPersonCrosswalk(formData: FormData): Promise<void> {
   const sourceSystem = formEnum(
     formData,
     "sourceSystem",
-    ["microsoft", "google", "monday", "hubspot"] as const,
+    ["microsoft", "google", "monday", "hubspot", "miro"] as const,
     "monday",
   );
   const sourceUserId = formRequired(formData, "sourceUserId", "External user id");
@@ -167,6 +168,19 @@ export async function upsertProjectCrosswalk(formData: FormData): Promise<void> 
       target: [crosswalkProject.entityId, crosswalkProject.projectId],
       set: { clientId: p.clientId, ...values, deletedAt: null, updatedBy: actor.actorId },
     });
+  await redraftRecent(entityId, actor);
+  refresh();
+}
+
+/** Crosswalks: say which project a Miro board belongs to (an empty board
+ *  clears the project's board). Touches only the Miro board, never the
+ *  project's Monday, HubSpot, SharePoint or Xero mapping. */
+export async function mapMiroBoardAction(formData: FormData): Promise<void> {
+  const entityId = formRequired(formData, "entityId", "Entity");
+  const actor = await requireManager(entityId);
+  const projectId = formRequired(formData, "projectId", "Project");
+  const boardId = formStr(formData, "boardId");
+  await setMiroBoardForProject(db, actor, entityId, projectId, boardId);
   await redraftRecent(entityId, actor);
   refresh();
 }

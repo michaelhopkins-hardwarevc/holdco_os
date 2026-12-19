@@ -3,6 +3,7 @@ import { auditLog, signal, timeEntry } from "@/db/schema";
 import { learnFromAcceptance } from "@/lib/learn-db";
 import type { QueryDb } from "@/lib/queries";
 import { recordRule } from "@/lib/rules-db";
+import { learnsOnAcceptance } from "@/lib/source-ref";
 import { computeAmounts, getWeek } from "@/lib/timesheet";
 import {
   type Actor,
@@ -207,7 +208,10 @@ export async function acceptSignal(
   //    (a board, a deal, a domain), which is what resolves future events;
   //  - a titled single-source signal (a calendar item) teaches a subject rule.
   if (sig.provider === "activity") {
-    if (sig.learnHints && sig.learnHints.length > 0) {
+    // A Miro board is never learned from one confirmation (see
+    // learnsOnAcceptance): a board can hold several projects.
+    const hints = (sig.learnHints ?? []).filter(learnsOnAcceptance);
+    if (hints.length > 0) {
       const target = isProject
         ? projectId
           ? ({ kind: "project", projectId } as const)
@@ -219,7 +223,7 @@ export async function acceptSignal(
         await learnFromAcceptance(
           db,
           { orgId: actor.orgId, actorId: actor.actorId },
-          { entityId: sig.entityId, hints: sig.learnHints, target },
+          { entityId: sig.entityId, hints, target },
         );
       }
     }
