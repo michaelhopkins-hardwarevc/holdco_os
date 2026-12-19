@@ -38,6 +38,12 @@ From `OPS_REGISTRY.md` section 5 and `WHEN_YOU_RETURN.md` section 6:
 5. Confirm or move the end of `COMPROMISE_WINDOW`.
 6. Teams channels and transcripts refuse the connector (403). Decide whether to grant them.
 7. Start the runbook and the incident record for November.
+8. **Spoofed mail as the firm's own address.** On 2026-10-02 and 10-06 two "Remittance Receipt" emails arrived from "Printer" and "E-Remittance" <michael.hopkins@brooksstevens.com>, with buttons that send the reader through login.microsoft.com to outside apps `ebe678e2-e1c9-4e86-8ebf-eb4035d1b2c5` and `c26c0812-c69a-4de3-94d3-6c4064ce5299`. The pattern fits Microsoft 365 Direct Send abuse. Work these four, in order:
+   a. In Microsoft Entra, Enterprise applications: look for either app id; revoke any consent. Review sign-ins for 2026-10-02 to 10-07, and set them beside the November compromise.
+   b. In Exchange Online, turn on the setting that rejects Direct Send, so outsiders cannot send as @brooksstevens.com through the tenant.
+   c. Set SPF for brooksstevens.com to end in `-all` and publish DMARC at quarantine or reject, after listing every service that sends as the domain.
+   d. Read the `Authentication-Results` header of both emails (Outlook, View message source) and record the result in the incident record.
+   Detail: `proposed/BOOKS_AUDIT_2026-12-19.md` section E.
 
 ## What the seat never hands to an agent
 
@@ -64,7 +70,7 @@ Every change above. Agents route, list and remind. They never reset, reconnect, 
 
 ## First thirty days
 
-1. Week 1: admin access set up under a named account. The seven open items above worked, each closed with a line in the runbook.
+1. Week 1: admin access set up under a named account. The eight open items above worked, item 8 first, each closed with a line in the runbook.
 2. Week 1: the November incident record written from the evidence on file.
 3. Week 2: every staff account checked for two-step sign-in and every admin role listed.
 4. Weeks 2 to 4: renewals for the next twelve months listed with `obligations-keeper`.

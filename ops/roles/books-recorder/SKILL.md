@@ -97,7 +97,7 @@ Backfill and the shadow week: every row is A0. The table is where each starts af
 | `books.contact.new`. New contact a draft needs | Xero | A1 | none | Matched on exact name and domain first, with the lookalike check. Never carries bank details |
 | `books.payment.apply`. A deposit paying one known invoice | Xero | A1, live | none | Only by `RECEIPTS.md`. Every other payment is listed |
 | Payroll run record | Packet | A2 | ASK | A written account mapping for wages, taxes and benefits first. Then 4 runs keyed unchanged. The role enters nothing in payroll |
-| Card charge record | Xero | A1, live, a draft bill | none | `RECEIPTS.md` section 2. No personal charge |
+| Card charge record | Packet | Listed | none | Never a bill: through the card account (2026-12-19) |
 | New tracking option | Packet | A2 | ASK | 10 accepted unchanged, none duplicate or renamed |
 | Repeating invoice proposal | Packet | A3, Commercial Lead | ASK | None. It commits a client to a recurring charge |
 | Repeating bill proposal | Packet | A2 | ASK | First three generated bills match the supplier invoice to the cent |

@@ -119,7 +119,7 @@ The Bookkeeper seat (section 2) approves, reconciles and closes the month. The r
 | `books.payment.apply`. A Chase deposit alert matching one open invoice to the cent | A1, LIVE | none | reported | Listed-only on the first reversal. Any other payment is listed, never applied |
 | Catch-up batch, August to December backlog | As its draft type | none | Bookkeeper approves a batch in one sitting | At most 25 drafts a run, oldest first, each batch listed in the packet |
 | Payroll run record, packet line only | A2 | ASK | Bookkeeper | A written account mapping first. The role enters nothing in payroll |
-| Card charge record | As `books.bill.draft` | none | reported | No personal charge |
+| Card charge record | Listed | none | Bookkeeper | Never a bill: card account (2026-12-19) |
 | New tracking option | A2 | ASK | Bookkeeper | 10 accepted unchanged, none duplicate or renamed |
 | Repeating invoice proposal | A3 | ask | Commercial Lead | Fixed |
 | Repeating bill proposal | A2 | ASK | Bookkeeper | First three generated bills match the supplier invoice to the cent |
@@ -258,6 +258,7 @@ A stage, a level, a mode or a schedule changes only by a line here: date, what c
 - 2026-12-08. The Operations Lead created and switched on the scheduled tasks for rows 1 to 12. Stage 1, shadow on schedule. He holds the Commercial, Engagement and Technical Lead seats, interim.
 - 2026-12-17. Four schedules set to the design by the Operations Lead: Friday closure 15:50. `records-clerk`, `books-recorder` and the digest on weekdays only.
 - 2026-12-19. `HOLIDAYS` set from the Employee Handbook, with bridge days for New Year's and the Fourth of July. Operations Lead.
+- 2026-12-19. Card and PayPal charges go through the card account, never bills. Operations Lead.
 - 2026-12-19. `KEEP_CURRENT_START` set to 2026-12-19. Operations Lead.
 - 2026-12-19. `books-recorder` LIVE for `books.bill.draft` and `books.payment.apply`, daily. Operations Lead.
 - 2026-12-16. `meeting-archive` built on the Operations Lead's request: weekly meeting record from Granola to `_SHARED\MEETINGS\`. Monday task and a one-off backfill, both live. Operations Lead.
