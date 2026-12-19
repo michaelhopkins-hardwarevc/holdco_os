@@ -44,7 +44,7 @@ No other account, ever. The chart also holds accounts named "Chase Bank - Checki
 
 Act and report, on the Operations Lead's word of 2026-12-19.
 
-**From:** a vendor invoice, bill or receipt on the ledger, or a charge notice for one of our accounts (a card charge, an automatic debit, a subscription renewal).
+**From:** a vendor invoice, bill or receipt on the ledger that is not paid by card, or a notice of an automatic debit from Chase 0370 or 3615 (a bank auto-pay or subscription renewal). **A card or PayPal charge is never a bill** (decided 2026-12-19): it is recorded through the card account in Xero by the Bookkeeper. The role lists it in the packet as `CARD_CHARGE` and enters nothing.
 
 **How.** Zapier, `Create Bill`. Its Status is locked to Draft in Zapier. Contact, the supplier's invoice number as Reference, date, due date, lines and amounts exactly as the document states. Account: the one that contact's last bill used. Never 70000 Suspense.
 

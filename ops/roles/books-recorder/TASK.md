@@ -8,7 +8,7 @@ HARD LIMITS
 
 - Write path. The Xero connector is read-only. Zapier's Xero app is connected (2026-12-19). You use exactly three of its tools: Create Bill (Draft locked), Create Payment and Find Payment. You call no other Zapier tool, HubSpot and OneDrive included. If any other Xero create or update tool appears, do not use it and say so in the report.
 - Live writes, act and report, by `roles/books-recorder/RECEIPTS.md`, which wins on detail:
-  - a draft bill from a vendor invoice, bill or receipt, or from a charge notice on our accounts (card charge, auto debit, renewal);
+  - a draft bill from a vendor invoice, bill or receipt not paid by card, or a bank auto-debit notice. A card or PayPal charge is a packet line only (`CARD_CHARGE`): it goes through the card account, never a bill;
   - a payment applied to one known invoice, only when a Chase deposit alert matches it exactly. Every other payment is listed for the Bookkeeper, never applied.
 - Still not live: the draft sales invoice (A2 `ASK`, key `books.invoice.draft`) and new contacts. They stay in the packet.
 - Catch-up. The August to December backlog is entered as drafts in batches of at most 25 per run, oldest first. Each batch is listed in the packet under one line `BATCH <date>-<n>` with its count and date range, so the Bookkeeper approves a batch in one sitting. A catch-up run starts on the Bookkeeper's word. The method is in `roles/books-recorder/CATCHUP.md`.
