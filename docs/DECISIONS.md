@@ -862,3 +862,7 @@ A documents-only addition. No app code, schema or dependency changed.
 - Changed: `ops/roles/books-recorder/RECEIPTS.md` (new), `SKILL.md`, `TASK.md`, `ops/scheduled/books-recorder.md`, `ops/OPS_REGISTRY.md`, `ops/ROLES.md`, `ops/CHAINS_B.md`, `ops/WHEN_YOU_RETURN.md`.
 - Same day: the operator chose to keep Chase alerts in his own mailbox, not `accounting@` (which already receives Chase mail and is readable by the connector). The role searches every folder of his mailbox, so a rule moving alerts to a folder does not hide them. The sender check now accepts `chase.com` and its subdomains, since Chase sends from `alertsp.chase.com` too.
 - Same day: the first live-prompt run (10:18, a Saturday) stopped at TASK.md step 2 because there was no ledger file dated today, leaving six Friday-afternoon files unread. Step 2 now works every unread ledger file whatever its date, and on a day with none still runs the Chase deposit check. Found by the role itself and raised in its run log.
+
+## Ops team: books keep-current start date (2026-12-19, docs only)
+
+- Set to 2026-12-19, the day `books-recorder` went live, on the operator's word. Everything dated 2026-08-04 to 2026-12-18 is catch-up, entered as draft batches on the Bookkeeper's word; the shadow packets of 12-08 to 12-18 are its first batch. 2026-12-08, the day the task was first scheduled, was not used because nothing was entered in Xero between 12-08 and 12-18.
