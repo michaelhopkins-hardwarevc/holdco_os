@@ -244,11 +244,10 @@ Outlook mail and calendar, OneDrive, HubSpot, monday and Miro were read by the h
 
 ## 7. Still open
 
-1. Fill or assign the IT provider seat. The steps still owed by the seat holder in section 5.
+1. Fill or assign the IT provider seat: draft in `seats/IT_PROVIDER.md`. A Bookkeeper other than the Operations Lead: draft in `seats/BOOKKEEPER.md`.
 2. Technical Lead answers `roles/board-recorder/TECHNICAL_LEAD_AGREEMENT.md`.
-3. Set `KEEP_CURRENT_START`.
-4. Confirm or move the end of `COMPROMISE_WINDOW`.
-5. Name the private meetings in `ROUTING_RULES.md` section 12. Approve or strike the Luma line.
+3. Confirm or move the end of `COMPROMISE_WINDOW`.
+4. Name the private meetings in `ROUTING_RULES.md` section 12. Approve or strike the Luma line.
 
 ## 8. Dated lines
 
