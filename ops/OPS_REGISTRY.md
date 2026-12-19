@@ -10,14 +10,14 @@ As of 2026-12-17, US Central. The working copy for scheduled runs is `_PROJECTS\
 MODE: SHADOW
 DEFAULT_MODE: OFF (decided 2026-12-07)
 COMPROMISE_WINDOW: 2026-11-15 00:00 to 2026-11-24 23:59 US Central
-KEEP_CURRENT_START: not set
+KEEP_CURRENT_START: 2026-12-19
 HOLIDAYS: 2026-12-24, 2026-12-25, 2026-12-31, 2027-01-01, 2027-03-26, 2027-05-31, 2027-07-05, 2027-09-06, 2027-11-25, 2027-11-26, 2027-12-23, 2027-12-24, 2027-12-30, 2027-12-31
 ```
 
 - `MODE: SHADOW`. Every role in section 3 runs on its schedule. No role writes to a system of record on its own. Every write type below is A0 (proposed only) until a dated line in section 8 says otherwise.
 - `DEFAULT_MODE: OFF`. Decided by the Operations Lead on 2026-12-07. Every A2 write type runs in `ASK`. `QUICK_ACCEPT.md` runs in its place.
 - `COMPROMISE_WINDOW`. Start 2026-11-15, end 2026-11-24. One value, held here. When the intrusion ended cannot be established. The end date is a default and the Operations Lead moves it on evidence.
-- `KEEP_CURRENT_START`. The date `books-recorder` starts keeping current. Set on the day that role is scheduled.
+- `KEEP_CURRENT_START`. The date `books-recorder` starts keeping current: the day it went live. Before it is the catch-up (`CATCHUP.md`), from it is daily entry.
 - `HOLIDAYS`. The firm's paid holidays, set 2026-12-19 from the Employee Handbook. The rule and the source are in `HOLIDAYS.md`. A listed day is not a working day. Every other weekday of the break is.
 - Stage (`OPS_OS.md` section 10): stage 0, backfill, was run once by hand on 2026-12-07, read-only. Stage 1, shadow on schedule, began 2026-12-08.
 
@@ -259,6 +259,7 @@ A stage, a level, a mode or a schedule changes only by a line here: date, what c
 - 2026-12-08. The Operations Lead created and switched on the scheduled tasks for rows 1 to 12. Stage 1, shadow on schedule. He holds the Commercial, Engagement and Technical Lead seats, interim.
 - 2026-12-17. Four schedules set to the design by the Operations Lead: Friday closure 15:50. `records-clerk`, `books-recorder` and the digest on weekdays only.
 - 2026-12-19. `HOLIDAYS` set from the Employee Handbook, with bridge days for New Year's and the Fourth of July. Operations Lead.
+- 2026-12-19. `KEEP_CURRENT_START` set to 2026-12-19. Operations Lead.
 - 2026-12-19. `books-recorder` LIVE for `books.bill.draft` and `books.payment.apply`, daily. Operations Lead.
 - 2026-12-16. `meeting-archive` built on the Operations Lead's request: weekly meeting record from Granola to `_SHARED\MEETINGS\`. Monday task and a one-off backfill, both live. Operations Lead.
 
