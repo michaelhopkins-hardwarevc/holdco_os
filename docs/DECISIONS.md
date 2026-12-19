@@ -866,3 +866,8 @@ A documents-only addition. No app code, schema or dependency changed.
 ## Ops team: books keep-current start date (2026-12-19, docs only)
 
 - Set to 2026-12-19, the day `books-recorder` went live, on the operator's word. Everything dated 2026-08-04 to 2026-12-18 is catch-up, entered as draft batches on the Bookkeeper's word; the shadow packets of 12-08 to 12-18 are its first batch. 2026-12-08, the day the task was first scheduled, was not used because nothing was entered in Xero between 12-08 and 12-18.
+
+## Ops team: Bookkeeper and IT provider seats drafted (2026-12-19, docs only)
+
+- At the operator's request, `ops/seats/BOOKKEEPER.md` and `ops/seats/IT_PROVIDER.md` say what each seat would hand to another person: decisions, what reaches it from the team, what it supplies, access, who can hold it, the handover, the first thirty days. Drafts, not in effect: a seat changes only by the registry seat line on the Operations Lead's word.
+- Both pages give the volume the team has seen instead of an hours estimate. The registry's open list drops `KEEP_CURRENT_START` (set) and points to the drafts.
