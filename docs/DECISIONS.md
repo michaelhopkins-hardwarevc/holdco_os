@@ -754,3 +754,100 @@ works).
   history (P-5620-L, P-5998, P-5999, P-6000); P-6031 has no Ajera record at all
   and is named per MH. The Ajera typo "Soultions" (P-6027) is corrected in the
   Xero option, because that string now reaches clients through the Reference.
+
+## Ops team design lives in `ops/` (2026-12-07)
+
+A documents-only addition. No app code, schema or dependency changed.
+
+- **What it is.** The design for an AI operations team that records what
+  happened in the business into the systems of record (HubSpot, Xero,
+  monday.com, OneDrive, Outlook calendar). Eight audits of how the work is
+  done today (`ops/audit/`), the operating model (`ops/OPS_OS.md`), the chains
+  each event sets off (`ops/CHAINS.md`), the roster (`ops/ROLES.md`), a job
+  catalog (`ops/JOBS.md`, `ops/jobs/`) and one buildable spec per role
+  (`ops/roles/<name>/`).
+- **Why it sits in this repo.** It is the same job the capture spine does
+  (`activity_event`), reached from the other side. Two pairs are held open on
+  purpose until one proves better: the agent-written event ledger against the
+  `activity_event` table, and the daily ops digest against the `/today`
+  morning read. Neither is decided here.
+- **Nothing was written to any outside system.** Every audit and every first
+  run was read-only. No scheduled task was created. Role prompts start in
+  `MODE: SHADOW`.
+- **Write authority is a ladder, not a queue.** The first draft sent every
+  proposal to one person. The audit of the existing agents showed that is the
+  pattern that already failed (observers flag, one approver never answers), so
+  proposals route to the Lead who owns the record, the digest is capped, and
+  the team pauses itself when answers stop coming.
+- **The firm's canon is the home of record for these files**, not this repo.
+  They are drafted here so they are versioned and reviewable. Copying them to
+  `_PROJECTS\_SHARED\OPS\` and updating `AGENT_REGISTRY.md` is a separate,
+  approved step.
+
+## Ops team: the operator's seven answers applied (2026-12-07, docs only)
+
+- **What changed.** The operator answered the seven decisions in
+  `ops/DECISIONS_FOR_YOU.md`. The design files now say what was decided, and
+  `ops/answers/APPLIED_2026-12-07.md` lists every write made outside the repo
+  with before, after and how to undo it. No app code changed.
+- **Apply-when-nobody-says-no stays off.** `ops/QUICK_ACCEPT.md` replaces it:
+  an urgent lane (one item, one change, raised once), one daily reply, and
+  `always` per write type. A write type stops asking only because the operator
+  said so, never because time passed.
+- **The operator holds the Bookkeeper seat for the catch-up.** `books-recorder`
+  does the data entry as Xero drafts only, once a write path is connected. It
+  never approves, sends, pays, voids or reconciles.
+- **Scheduled tasks are created but paused.** A task created from a cloud
+  session carries no connectors in this organization, so the operator attaches
+  them in the app. Their prompts are in `ops/scheduled/`. The prompt carries
+  the hard limits; the role's steps are read from the OneDrive copy.
+- **The OneDrive copy at `_PROJECTS\_SHARED\OPS\` is now the working copy.**
+  This repo keeps the design history.
+
+## Ops team: prompts for every scheduled role, created by the operator (2026-12-07, docs only)
+
+- `ops/scheduled/` now holds a prompt for every role. Only the first four tasks exist. The session's permission check refused creating more, and that refusal was left in place rather than worked around.
+- The operator creates the remaining tasks in the app from those prompts. A task made in the app carries connectors from the start, which a task made from a cloud session cannot.
+- The digest role's scheduled prompt forbids rewriting `OPS_REGISTRY.md`. An `always` reply is recorded in the answers file and the registry line is printed for a person to apply. The registry sits close to its size limit and the connector replaces whole files.
+- `ops/WHEN_YOU_RETURN.md` is the operator's ordered list of steps.
+
+## Ops team: the presentation of the design (2026-12-08, docs only)
+
+- `ops/presentation/index.html` is a 25-slide deck of the design in one file: why it was built, what it does, when it runs, the workflows, what the first pass found, and what the operator is asked to do. It opens in any browser. `ops/presentation/deck/` holds the slide sources it is built from.
+- Every figure on a slide comes from a file under `ops/` and each chart names its source. Nothing new was measured for the deck.
+- Charts use one color for the thing the headline is about and grays for the rest, with every mark labelled. The brand blue-to-cyan ramp did not pass the palette check for telling series apart, so color carries emphasis only.
+- The deck states the current state plainly: nothing runs on a schedule yet, and no prompt has fired as a scheduled run.
+
+## Ops team: first scheduled morning, and what it changed (2026-12-08, docs only)
+
+- The operator created and switched on all 13 scheduled tasks. Nine ran on the morning of 2026-12-08 and the digest was filed and answered. The team is in shadow: nothing was written to an outside system.
+- The digest role's files told it to write the registry's `always` list and to apply an urgent yes. Its scheduled prompt forbids both, and the prompt is the later decision. `ops/roles/ops-lead/SKILL.md`, `ops/roles/ops-lead/TASK.md` and `ops/QUICK_ACCEPT.md` now say the same as the prompt: the digest role prints the registry line for a person to apply, and carries a yes to the role that owns the write.
+- Two Xero actions are on in Zapier, Create Bill and Create Sales Invoice, each with Status locked to Draft. No role uses them until a dated registry line says so. `ops/answers/APPLIED_2026-12-08.md` has the detail.
+- Found, not yet changed: four schedules differ from the design, `ops-intake` has no Xero connector, the first digest took 20 minutes against a ceiling of ten, and three Lead seats have no holder.
+
+## Ops team: registry brought up to date, and what the first two weeks showed (2026-12-17, docs only)
+
+- `ops/OPS_REGISTRY.md` had grown past its 20,000 byte limit on OneDrive and still described every task as paused or not scheduled. It now states what was read from the scheduled tasks: rows 1 to 12 on from 2026-12-08, the auditor's third run filed on 2026-12-14, the four schedules corrected on 2026-12-17. It is 19,922 bytes. The repo copy now carries the three `meeting-archive` lines another session added on 2026-12-16.
+- The Zapier Xero line states the two draft-only actions exist and that no role may use them. A dated line in the registry is still what connects them. That decision stays with the operator.
+- Friday 2026-12-11: the digest, `obligations-keeper` and the 12:10 intake sweep did not run, and two other runs filed six to seven hours late. The cause cannot be established from the team's files.
+- The auditor's run of 2026-12-14 graded 4,329 claims in the team's files: 136 contradicted, 276 unresolvable. That one run cost about $92 at list price.
+- The operator confirmed on 2026-12-17 that the HubSpot, monday and Xero changes the auditor could not attribute were his own. `ops/answers/ATTRIBUTION_2026-12-17.md` records what was asked and what was not.
+- As of the digest of 2026-12-17 the team is paused by its own rule: no digest has been answered since 2026-12-08. It still reads and files. It asks nothing new.
+- Decided by the operator on 2026-12-17: every scheduled task keeps running through his break of 2026-12-19 to 2027-01-01. The narrower team recommended by the design session was declined. `HOLIDAYS` stays unset and the registry says why. The team stays paused, by its own rule, until digests are answered.
+- The operator accepted the clearance list of 2026-12-17 as written (`ops/digest/CLEARANCE_2026-12-17.md`). Recorded for the team in `ops/answers/ANSWERS_2026-12-17.md`: the word that lifts the pause and an answer to each of the nine held questions. On OneDrive the urgent list was split: thirteen overtaken lines moved to a closed file, with a copy of the list as it stood kept in `runs/`. In shadow every yes is recorded and not applied.
+
+## Ops team: the firm's holidays (2026-12-19, docs only)
+
+- The operator pointed to the Employee Handbook (v4.0, 2021, page 20) as the holiday list: New Year's Eve and Day, Good Friday, Memorial Day, Independence Day, Labor Day, Thanksgiving and the Friday after, Christmas Eve and Day. Weekend holidays move to the nearest weekday. He added bridge days for New Year's and the Fourth of July.
+- He first described the list as the government holidays. The handbook differs: it has Good Friday and none of MLK Day, Presidents' Day, Juneteenth, Columbus Day or Veterans Day. The handbook is used because it is the written policy he pointed to.
+- The roles read only the dates in `ops/OPS_REGISTRY.md`. `ops/HOLIDAYS.md` holds the rule, so next year's dates can be added the same way. This partly supersedes the note of 2026-12-17: the roles now skip 24, 25 and 31 December and 1 January, and run the other weekdays of the break.
+- To keep the registry under its size limit, its section 9 now points to `ops/answers/APPLIED_2026-12-07.md` instead of repeating the seven answers.
+- The same day he decided that when Christmas Day or New Year's Day falls on a Saturday, the Thursday before is off too, since the Friday is already Christmas Eve or New Year's Eve. 2027-12-23 and 2027-12-30 are added.
+
+## Ops team: the digest capped to fit ten minutes (2026-12-19, docs only)
+
+- The operator asked for the digest's lists to be capped so it fits ten minutes. The digest of 2026-12-18 ran to about 17,000 bytes, with 59 dated lines, most of them repeated unchanged from day to day.
+- New caps: 1,000 words header to reply line; three urgent lines; ten dated lines; ten yes-or-no items of at most 40 words; three only-you items of at most 50 words; part 2 as one count per system. Everything past a cap goes to the day's held file, counted. Nothing is dropped.
+- An unchanged dated item is no longer repeated in full. The same-morning classes (failed payments, lender, tax and court notices, security notices, lookalikes) are shown in full when new or changed, and named on one "Still open, unchanged" line every day until they close.
+- The overflow goes to the held file because the digest role's scheduled prompt allows it to write only the digest and the held file.
+- Changed: `ops/roles/ops-lead/TASK.md`, `SKILL.md`, `DIGEST_TEMPLATE.md` and `ops/QUICK_ACCEPT.md`.
