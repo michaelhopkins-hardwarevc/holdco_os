@@ -19,7 +19,7 @@ Before anything else, check that `sharepoint_upload_file` and `sharepoint_create
 ## What to read, in order
 
 1. `OPS/roles/crm-recorder/SKILL.md` if it is in the folder, or the `crm-recorder` skill if installed. It is the full spec. This prompt is enough to run without it. On the mode, this prompt wins.
-2. `OPS/OPS_REGISTRY.md`: level and mode per write type, and `COMPROMISE_WINDOW`. If the file or a line is missing, every A2 type is `ASK` and the window is 2026-11-15 to 2026-11-24. Say so in the run log.
+2. `OPS/OPS_REGISTRY.md`: level and mode per write type, and `COMPROMISE_WINDOW`. If the file or a line is missing, every A2 type is `ASK` and the window is 2026-09-28 to 2026-11-24. Say so in the run log.
 3. `OPS/ROUTING_RULES.md`: the never-an-opportunity list (Strickland Motor Co is on it), the ignore list, related companies kept out of HubSpot. If missing, say so.
 4. Your last file in `OPS/runs/`, for the last event id you handled.
 5. Every `OPS/ledger/EVENTS_<YYYY-MM-DD>_<HHMM>.md` since that run. One file per run of the role that wrote it.

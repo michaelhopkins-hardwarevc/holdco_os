@@ -99,7 +99,7 @@ A surface's line advances only when its counts reconcile with U at zero. A PARTI
 - **Collapse.** Repeat notices on one reference are one event carrying the count, the first and last time, and the unread count.
 - **Signature requests.** A signing notice is an event only when the envelope sender is the signing service's own domain and the requesting party is a known counterparty. A request by attachment is an event only from an exact known address. Anything else is dropped under `sig-unverified` and counted.
 - **Lookalikes.** Every external domain, on mail received and sent, is compared with the known domains: one or two characters added, dropped or swapped, or the same name on another ending. A hit is never the known counterparty. `Counterparty` carries the lookalike as written and `Kind` is `security.notice`.
-- **Contaminated window.** Any item dated inside `COMPROMISE_WINDOW` (default 2026-11-15 to 2026-11-24) is `Weight: intention` and `Confidence: low, inside the contaminated window`, whatever it says.
+- **Contaminated window.** Any item dated inside `COMPROMISE_WINDOW` (default 2026-09-28 to 2026-11-24) is `Weight: intention` and `Confidence: low, inside the contaminated window`, whatever it says.
 - **Never-content classes.** Privileged legal, creditor and lender, partner-private: counts and class only. HR, payroll, credentials and banking: the event exists with the class and no detail. Personal and family: an event id, `Entity: Personal`, no `What` line.
 
 The tests and lists behind these four are in `ROUTING_RULES.md` sections 5 to 9.

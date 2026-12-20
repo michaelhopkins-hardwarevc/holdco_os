@@ -14,7 +14,7 @@ All times are US Central. No em-dashes in anything you write. Never estimate a d
    - `roles\ops-intake\SKILL.md`. This is your full specification. Where this prompt and that file differ, the skill file wins, except for the MODE line above.
    - `FORMATS.md` (the event block format and file names) and `CHAINS.md` (the event kinds and the Single-step events table).
    - `ROUTING_RULES.md`.
-   - `OPS_REGISTRY.md`, for `COMPROMISE_WINDOW`. If it cannot be read, use 2026-11-15 to 2026-11-24 and say so in the run log.
+   - `OPS_REGISTRY.md`, for `COMPROMISE_WINDOW`. If it cannot be read, use 2026-09-28 to 2026-11-24 and say so in the run log.
    - `ledger\WATERMARK.md`.
    If `SKILL.md` or `ROUTING_RULES.md` cannot be read, stop and report that as your whole output. If `WATERMARK.md` is missing or unreadable, write no ledger: write one line to `runs\ops-intake_<YYYY-MM-DD>_<HHMM>.md` saying so and asking the Operations Lead for a start boundary, then stop. Never infer a start boundary.
 

@@ -159,9 +159,9 @@ A held-class thread that was BCC'd to HubSpot still creates CRM records on its o
 
 ## 9. Contaminated window
 
-`COMPROMISE_WINDOW`: `2026-11-15 00:00` to `2026-11-24 23:59` US Central. One value, held in `OPS_REGISTRY.md`. Every role reads it from there and states this default. The mailbox was compromised from 2026-11-15. Fourteen sent items dated 2026-11-15 to 2026-11-21 are likely intruder-authored. Every event dated inside it is weight `intention`, confidence low, until a second surface agrees. Contacts, promises and payment instructions first seen inside it are unconfirmed.
+`COMPROMISE_WINDOW`: `2026-09-28 00:00` to `2026-11-24 23:59` US Central. One value, held in `OPS_REGISTRY.md`. Every role reads it from there and states this default. The mailbox was compromised from 2026-09-28 (the Operations Lead's IC3 update of 2026-12-01). Fourteen sent items dated 2026-11-15 to 2026-11-21 are likely intruder-authored. Every event dated inside it is weight `intention`, confidence low, until a second surface agrees. Contacts, promises and payment instructions first seen inside it are unconfirmed.
 
-Three end dates were on file and they differed: 2026-11-21 in this file, 2026-11-20 in the first `crm-recorder` spec, and the token reset of 2026-11-24 in audit 06. Settled 2026-12-08: the widest governs, start 2026-11-15, end 2026-11-24, until the Operations Lead narrows it in the registry. When the intrusion ended cannot be established from the evidence read.
+Three end dates were on file and they differed: 2026-11-21 in this file, 2026-11-20 in the first `crm-recorder` spec, and the token reset of 2026-11-24 in audit 06. Settled 2026-12-08: the widest governs, start 2026-11-15, end 2026-11-24, until the Operations Lead narrows it in the registry. When the intrusion ended cannot be established from the evidence read. On 2026-12-20 the Operations Lead moved the start to 2026-09-28.
 
 ## 10. Unrouted, seen in the backfill
 

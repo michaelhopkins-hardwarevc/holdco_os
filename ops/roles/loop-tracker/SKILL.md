@@ -133,7 +133,7 @@ Draft rules. The signer's voice. For the current holder that is `mh-writing-styl
    - **Teams.** Staff asking the holder opens an internal `OWE`. The holder asking staff opens an internal `OWED`. Partner chat on legal or creditor matters opens a no-content row.
    - **One row per closing act.** Before adding, match counterparty and act against open rows. A repeat promise updates the row.
 6. **Guards.**
-   - Contaminated window. A promise whose only evidence is mail dated inside `COMPROMISE_WINDOW` (default 2026-11-15 to 2026-11-24) is `HOLD-CONFIRM` until a calendar entry, a note, Teams, HubSpot or later mail from the recorded address confirms it. A hold ten working days old goes to Only you once.
+   - Contaminated window. A promise whose only evidence is mail dated inside `COMPROMISE_WINDOW` (default 2026-09-28 to 2026-11-24) is `HOLD-CONFIRM` until a calendar entry, a note, Teams, HubSpot or later mail from the recorded address confirms it. A hold ten working days old goes to Only you once.
    - Address. Match the full address against the known record. A mismatch is not a loop. It is a `security.notice` event for `ops-lead`.
    - No content. Privileged and creditor rows carry dates and a reminder, nothing else.
 7. **Cadence.**
