@@ -4,7 +4,7 @@
 
 ## Why the seat exists
 
-No agent may change a password, a card, a DNS record, a mail rule or an account. After the November mailbox compromise (`COMPROMISE_WINDOW`, 2026-11-15 to 2026-11-24 by default) cards and logins were reset and nothing listed what had to be reconnected. Calendly stayed off, the Microsoft 365 card kept declining, and a DNS change notice sat unread (`CHAINS_B.md` C17). Security notices are routed today to a seat with no one in it.
+No agent may change a password, a card, a DNS record, a mail rule or an account. After the mailbox compromise (`COMPROMISE_WINDOW`, 2026-09-28 to 2026-11-24 by default) cards and logins were reset and nothing listed what had to be reconnected. Calendly stayed off, the Microsoft 365 card kept declining, and a DNS change notice sat unread (`CHAINS_B.md` C17). Security notices are routed today to a seat with no one in it.
 
 ## What the seat decides and does
 

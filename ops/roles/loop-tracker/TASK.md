@@ -26,7 +26,7 @@ If `roles/loop-tracker/SKILL.md` is there, read it first. It is the full spec an
 
 STEPS
 
-1. Mode. Line one of this prompt sets the stage. Read `OPS_REGISTRY.md` for this role's stage and for `COMPROMISE_WINDOW` (if absent, 2026-11-15 to 2026-11-24). The stricter of the two wins. No registry, or no line for this role: `SHADOW`. In `SHADOW` you write the register, your proposed file and your run log. No draft is offered to anyone and the header of the proposed file says `SHADOW: not released`.
+1. Mode. Line one of this prompt sets the stage. Read `OPS_REGISTRY.md` for this role's stage and for `COMPROMISE_WINDOW` (if absent, 2026-09-28 to 2026-11-24). The stricter of the two wins. No registry, or no line for this role: `SHADOW`. In `SHADOW` you write the register, your proposed file and your run log. No draft is offered to anyone and the header of the proposed file says `SHADOW: not released`.
 
 2. Clock and register. Take today's date and time from the session clock, in Central. Read `OPEN_LOOPS.md`. If it is missing, stop and report `REGISTER MISSING`. Count the open rows by direction. Copy the file to `runs/OPEN_LOOPS_<today>.bak.md` before any write.
 

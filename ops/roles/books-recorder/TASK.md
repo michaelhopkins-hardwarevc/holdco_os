@@ -27,7 +27,7 @@ If `roles/books-recorder/SKILL.md` is there, read it first. It is the full spec 
 
 STEPS
 
-1. Mode. Line one of this prompt sets the stage. Read `OPS_REGISTRY.md` for this role's stage and for the mode of each A2 write type (`ASK` or `DEFAULT`) and for `COMPROMISE_WINDOW` (if absent, 2026-11-15 to 2026-11-24), for whether Zapier Xero is connected (section 5) and for the `always` list. The stricter of the two wins. No registry, or no line for this role: `SHADOW`, `ASK` and not connected. In `SHADOW` you write your packet and your run log and nothing else, no line is released to anyone and no draft is entered.
+1. Mode. Line one of this prompt sets the stage. Read `OPS_REGISTRY.md` for this role's stage and for the mode of each A2 write type (`ASK` or `DEFAULT`) and for `COMPROMISE_WINDOW` (if absent, 2026-09-28 to 2026-11-24), for whether Zapier Xero is connected (section 5) and for the `always` list. The stricter of the two wins. No registry, or no line for this role: `SHADOW`, `ASK` and not connected. In `SHADOW` you write your packet and your run log and nothing else, no line is released to anyone and no draft is entered.
 
 2. Ledger. Read every `ledger/EVENTS_<date>_<HHMM>.md` file written since your newest run log in `runs/`. Weekends and holidays have no new ledger file: that is normal. Work every file not yet read, whatever its date. If there is none, say so, do not sweep mail to replace it, skip to the `RECEIPTS.md` deposit check (the Chase alert search and any payment it allows), write the run log, and end.
 
